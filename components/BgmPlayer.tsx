@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * **루프는 소리가 날 때만, 그리고 화면에 보일 때만 돈다.** 정지 중이거나
  * 히어로가 스크롤로 화면 밖에 나가면 requestAnimationFrame을 끊는다.
  *
- * 곡은 8곡 재생목록을 순서대로 돌고 마지막 곡 다음에 1번으로 돌아간다.
+ * 곡은 재생목록(현재 9곡)을 순서대로 돌고 마지막 곡 다음에 1번으로 돌아간다.
  * **<audio> 요소는 하나뿐이고 src만 바꾼다** — 새 Audio 객체를 만들면
  * iOS Safari에서 첫 클릭으로 얻은 재생 권한이 그 객체에는 없어서 소리가
  * 나지 않는다. 같은 이유로 AudioContext와 분석기도 한 번 만든 뒤 계속 쓴다
@@ -35,14 +35,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * 순서를 손볼 때 헷갈리지 않도록 적어 둔 것이다.
  */
 const PLAYLIST = [
-  { title: "가을비가 내리면", src: "/bgm/01-autumn-rain.mp3" },
-  { title: "낙엽이 지면", src: "/bgm/02-falling-leaves.mp3" },
-  { title: "노을이 물든 길", src: "/bgm/03-sunset-road.mp3" },
-  { title: "마른 잎", src: "/bgm/04-dry-leaf.mp3" },
-  { title: "바람은 네 이름을 데려와", src: "/bgm/05-wind-brings-your-name.mp3" },
-  { title: "비 오는 가을", src: "/bgm/06-rainy-autumn.mp3" },
-  { title: "아침 햇살", src: "/bgm/07-morning-sunlight.mp3" },
-  { title: "지는 노을처럼", src: "/bgm/08-like-a-fading-sunset.mp3" },
+  { title: "가을 (피아노)", src: "/bgm/01-autumn-piano.mp3" },
+  { title: "가을 (바이올린)", src: "/bgm/02-autumn-violin.mp3" },
+  { title: "가을 (첼로)", src: "/bgm/03-autumn-cello.mp3" },
+  { title: "가을 (통기타)", src: "/bgm/04-autumn-guitar.mp3" },
+  { title: "가을 (클라리넷)", src: "/bgm/05-autumn-clarinet.mp3" },
+  { title: "가을 (플룻)", src: "/bgm/06-autumn-flute.mp3" },
+  { title: "가을 (색소폰)", src: "/bgm/07-autumn-saxophone.mp3" },
+  { title: "가을 (단소)", src: "/bgm/08-autumn-danso.mp3" },
+  { title: "가을 (피리)", src: "/bgm/09-autumn-piri.mp3" },
 ] as const;
 
 const VOLUME = 0.6;
