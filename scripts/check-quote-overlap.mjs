@@ -32,6 +32,7 @@ const TARGETS = {
   "colonoscopy-bowel-prep": ["5254"],
   "mental-health-checkup": ["6788"],
   "colorectal-cancer-screening": ["3435"],
+  "bone-density-test": ["5833", "1738"],
 };
 
 function stripTags(html) {

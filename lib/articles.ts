@@ -106,6 +106,14 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         publishedAt: "2026-11-18",
         updatedAt: "2026-11-18",
       },
+      // 2026-11-28 공개 (사용자 사실 확인 후 push)
+      {
+        title: "골밀도검사, 국가건강검진에서 언제 받나",
+        summary: "54·60·66세 여성, 고시가 정한 검사 방법 다섯 가지, 정상A·정상B(경계)·질환의심 기준",
+        slug: "bone-density-test",
+        publishedAt: "2026-11-28",
+        updatedAt: "2026-11-28",
+      },
     ],
   },
   {
