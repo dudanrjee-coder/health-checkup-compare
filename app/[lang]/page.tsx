@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import IntlHospitalList, { type IntlCard } from "@/components/IntlHospitalList";
 import { detailPath } from "@/lib/detailPages";
 import { districtEn, enHospitals } from "@/lib/international";
-import { fill, INTL_LABELS, INTL_LOCALES, intlLocaleFrom } from "@/lib/intlLocales";
+import { fill, INTL_LABELS, INTL_LOCALES, intlLocaleFrom, LANGUAGE_ALTERNATES } from "@/lib/intlLocales";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -25,12 +25,6 @@ export function generateStaticParams() {
   return INTL_LOCALES.map((lang) => ({ lang }));
 }
 
-/** hreflang: 한국어 홈 + 모든 외국어 페이지 */
-const LANGUAGE_ALTERNATES: Record<string, string> = {
-  ko: "/",
-  ...Object.fromEntries(INTL_LOCALES.map((l) => [INTL_LABELS[l].langTag, `/${l}`])),
-};
-
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   const locale = intlLocaleFrom(params.lang);
   if (!locale) return {};
@@ -38,6 +32,12 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
   return {
     title: { absolute: t.title },
     description: t.description,
+    /**
+     * 루트 레이아웃(app/layout.tsx)의 한국어 keywords가 외국어 페이지까지 따라 나왔다.
+     * Next의 metadata는 필드 단위로 덮어쓰고 `null`은 "지운다"는 뜻이라, 여기서 비운다.
+     * 외국어용 keywords는 따로 넣지 않는다(구글이 keywords를 랭킹에 쓰지 않는다).
+     */
+    keywords: null,
     alternates: { canonical: `/${locale}`, languages: LANGUAGE_ALTERNATES },
     openGraph: { type: "website", locale: t.ogLocale, url: `${SITE_URL}/${locale}`, title: t.title, description: t.description },
     twitter: { card: "summary", title: t.title, description: t.description },

@@ -6,7 +6,8 @@ import dynamic from "next/dynamic";
  * Leaflet은 `window`에 의존하므로 서버 렌더링에서 제외한다.
  *
  * **`dynamic()` 호출을 페이지가 아니라 이 전용 모듈에 둔다.** `dynamic()`은 부를
- * 때마다 새 컴포넌트 타입을 만들어 내는데, 이 호출이 `app/page.tsx`의 모듈
+ * 때마다 새 컴포넌트 타입을 만들어 내는데, 이 호출이 홈 화면 모듈
+ * (`components/HomeView.tsx`, 예전 `app/page.tsx`)의 모듈
  * 스코프에 있으면 페이지 파일을 고칠 때마다(개발 모드 Fast Refresh) 지도의
  * 컴포넌트 타입이 새로 만들어진다. 그러면 react-leaflet v4의 `MapContainer`가
  * **이미 지도가 붙어 있는 같은 `<div>`** 에 ref를 다시 붙이려다

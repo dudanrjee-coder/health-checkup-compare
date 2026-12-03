@@ -668,6 +668,21 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
   },
 };
 
+/**
+ * hreflang 묶음 — 한국어 홈(`/`) + 외국어 페이지 7개 + `x-default`.
+ *
+ * 한국어 홈(app/page.tsx)과 외국어 페이지(app/[lang]/page.tsx)가 **같은 값을 쓴다.**
+ * hreflang은 서로를 가리켜야 하므로(한쪽만 걸면 구글이 묶음으로 보지 않는다)
+ * 두 곳에 따로 적지 않고 여기 한 곳에 둔다.
+ *
+ * `x-default`는 다른 언어가 없을 때 보낼 곳이다. 이 사이트의 기본은 한국어라 `/`로 둔다.
+ */
+export const LANGUAGE_ALTERNATES: Record<string, string> = {
+  ko: "/",
+  ...Object.fromEntries(INTL_LOCALES.map((l) => [INTL_LABELS[l].langTag, `/${l}`])),
+  "x-default": "/",
+};
+
 /** URL 경로 → 언어. 없으면 null */
 export function intlLocaleFrom(value: string): IntlLocale | null {
   return (INTL_LOCALES as readonly string[]).includes(value) ? (value as IntlLocale) : null;

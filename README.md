@@ -3794,7 +3794,7 @@ node scripts/build-public-note.mjs --all            # 전체 적용
 
 **수익·법적 경계** — 광고만 한다. 병원 소개비, 예약 대행, 병원 유료 등록은 하지 않는다. 외국인환자 유치는 의료해외진출법 제6조에 따라 등록(유치업자: 자본금 1억 원·보증보험·국내 사무소)해야 하고, 무등록 유치는 같은 법 제28조로 3년 이하 징역 또는 3천만 원 이하 벌금이다. 그래서 버튼은 병원 공식 페이지로 바로 보내고, 화면에 "병원에서 돈을 받지 않는다"를 적어 둔다.
 
-**화면** — `app/[lang]/page.tsx`(서버, `/en /zh /zh-tw /ja /ru /mn /ar`, 목록 밖 경로는 404) + `components/IntlHospitalList.tsx`(지역·언어 필터). 문구는 `lib/intlLocales.ts` 한 곳에 언어별로 두고, 영어 원문을 바꾸면 모든 언어를 같이 고친다. 병원명·센터명은 공식 영문 표기를 그대로 두고 한글명을 함께 보인다. 아랍어는 `dir="rtl"`(전화번호·영문명은 `dir="ltr"`로 고정). 상단 메뉴에 `English`, sitemap에 언어별 주소. 각 언어 페이지는 `alternates.languages`로 서로와 한국어 홈을 가리킨다. 홈(`app/page.tsx`)은 클라이언트 컴포넌트라 hreflang 메타를 못 단다. 하단 운영 안내(SiteFooter)는 한국어 그대로다.
+**화면** — `app/[lang]/page.tsx`(서버, `/en /zh /zh-tw /ja /ru /mn /ar`, 목록 밖 경로는 404) + `components/IntlHospitalList.tsx`(지역·언어 필터). 문구는 `lib/intlLocales.ts` 한 곳에 언어별로 두고, 영어 원문을 바꾸면 모든 언어를 같이 고친다. 병원명·센터명은 공식 영문 표기를 그대로 두고 한글명을 함께 보인다. 아랍어는 `dir="rtl"`(전화번호·영문명은 `dir="ltr"`로 고정). 상단 메뉴에 `English`, sitemap에 언어별 주소. 각 언어 페이지는 `alternates.languages`로 서로와 한국어 홈을 가리킨다. 하단 운영 안내(SiteFooter)는 한국어 그대로다.
 
 **번역** — 영어 원문을 Claude가 옮기고 별도 검수(에이전트)를 거친다. 의학 판단을 담은 문장은 없고 절차 안내뿐이다. 병원별 메모(`notes`)는 international.json의 `noteEn` 번역이다.
 
@@ -3826,3 +3826,22 @@ node scripts/build-public-note.mjs --all            # 전체 적용
 **판단 기준** — 병원 공식 외국어(영어 등) 페이지에 **검진 서비스를 설명하는 문장이나 페이지가 실제로 있을 때만** 넣었다. 국제진료센터 연락처 표에 검진센터 전화번호만 적혀 있는 경우는 넣지 않았다. 개인 메일(gmail 등)은 싣지 않아 부산대병원(global7472@gmail.com)과 조선대병원의 gmail 주소는 뺐고, 조선대는 기관 메일 imac@chosun.ac.kr만 넣었다.
 
 **순천향대 부천병원은 `englishUrl`을 비웠다(2026-12-03 사용자 대조).** 영문 국제 사이트(`bucheonEng`)에는 검진 안내도 국제 창구 번호(+82-32-621-6933)도 없어서, "Official international page" 버튼이 검진과 무관한 페이지로 보내게 된다. 근거는 러시아어 사이트 쪽이므로 `noteEn`(러시아어 사이트에 검진 안내가 있다)과 `phone`만 남기고 버튼은 띄우지 않는다. 영문 사이트는 "훑었는데 없었다"는 기록으로 `sourceUrls`에 그대로 둔다.
+
+#### hreflang 양방향화와 `<html lang>` 보류 (2026-12-03)
+
+**문제.** 라이브 HTML을 `curl`로 확인해 보니 `/en` `/zh` `/ja` `/ru` `/mn` `/ar` `/zh-tw` 전부 `<html lang="ko">`로 나갔고(루트 레이아웃 `app/layout.tsx`가 하드코딩), hreflang은 **외국어 → 한국어 단방향**이었다. `x-default`도 없었다. `lang`/`dir`은 `<main>`에만 올바르게 붙어 있었다.
+
+**`<html lang>` 루트 레이아웃 분리는 보류한다.** App Router에서 `<html>`을 그리는 건 루트 레이아웃 하나뿐이라, 경로별로 `lang`을 바꾸려면 route group으로 루트 레이아웃을 2개(`app/(ko)/layout.tsx` + `app/[lang]/layout.tsx`)로 쪼개고 `app/layout.tsx`를 지워야 한다. 보류 사유는 셋이다.
+
+1. 구글 Search Central은 **`<html lang>` 속성을 페이지 언어 판단에 쓰지 않는다**고 명시한다. 언어 판단은 본문과 hreflang으로 한다
+2. `<main lang dir>`은 이미 언어별로 맞게 나가고 있어, 스크린 리더·브라우저 번역 쪽 실익도 이미 확보돼 있다
+3. **애드센스 재검토 중이다.** 루트 레이아웃을 쪼개면 `app/layout.tsx`가 삭제되고 애드센스 스크립트(`ca-pub-7557818401283330`)를 두 레이아웃에 복사해야 한다. 심사 중에 질 위험이 아니다
+
+**애드센스 승인 후 재검토한다.** 그때 참고할 것: Next 14 공식 문서가 route group 다중 루트 레이아웃과 `app/[lang]/layout.js`를 루트 레이아웃으로 쓰는 i18n 예제를 모두 싣고 있어 방식 자체는 가능하다. 다만 ① 루트에 route group과 동적 세그먼트를 나란히 두는 조합은 빌드로 먼저 확인해야 하고, ② `dir="rtl"`을 `<html>`로 올리면 `<main>` 밖의 **한국어 SiteFooter까지 뒤집히므로** `dir="ltr"`로 감싸야 하며, ③ 한국어 ↔ 외국어 이동이 전체 새로고침이 된다.
+
+**대신 이번에 한 것.**
+
+- `lib/intlLocales.ts`에 `LANGUAGE_ALTERNATES`(한국어 `/` + 7개 언어 + `x-default: "/"`)를 두고 **한국어 홈과 외국어 페이지가 같이 쓴다.** 두 곳에 따로 적으면 한쪽만 고쳐져 묶음이 깨진다
+- **한국어 홈을 서버/클라이언트로 쪼갰다.** 화면은 `components/HomeView.tsx`(`"use client"`, 내용 그대로 이동), `app/page.tsx`는 metadata만 내보내는 얇은 서버 컴포넌트. 클라이언트 컴포넌트가 `metadata`를 못 내보내 홈에 hreflang을 못 달던 제약이 이걸로 없어졌다. 화면 결과는 쪼개기 전과 같다
+- 외국어 페이지 metadata에 `keywords: null`을 넣어 **루트 레이아웃의 한국어 keywords가 `/en` 등으로 따라 나가지 않게** 했다(Next metadata는 필드 단위로 덮어쓰고 `null`이 "지운다"는 뜻이다)
+- 중국어 hreflang·`lang`은 `zh-Hans` / `zh-Hant`를 **그대로 둔다.** 간체/번체는 지역이 아니라 문자 체계 구분이라 `zh-CN` / `zh-TW`보다 맞고, 이미 쓰던 값이라 바꿀 이유가 없다
