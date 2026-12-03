@@ -3846,6 +3846,19 @@ node scripts/build-public-note.mjs --all            # 전체 적용
 - 외국어 페이지 metadata에 `keywords: null`을 넣어 **루트 레이아웃의 한국어 keywords가 `/en` 등으로 따라 나가지 않게** 했다(Next metadata는 필드 단위로 덮어쓰고 `null`이 "지운다"는 뜻이다)
 - 중국어 hreflang·`lang`은 `zh-Hans` / `zh-Hant`를 **그대로 둔다.** 간체/번체는 지역이 아니라 문자 체계 구분이라 `zh-CN` / `zh-TW`보다 맞고, 이미 쓰던 값이라 바꿀 이유가 없다
 
+#### 외국어 페이지도 방문자 수 집계에 포함 (2026-12-03)
+
+지금까지 방문자 수는 **홈에서만** 셌다. 카운터 컴포넌트가 `/api/visit`를 부르는 것이 곧 집계였는데, 그 컴포넌트가 홈에만 있어서 외국인용 페이지(`/en` 등)만 보고 나간 사람은 한 명도 세지 않았다.
+
+- `lib/useVisitCount.ts` — `/api/visit` 호출을 훅으로 뺐다. `components/VisitorCounter.tsx` 안에 있던 코드를 그대로 옮긴 것이다. **홈과 외국어 페이지가 같은 호출을 쓰게** 하려는 것으로, 호출 방식이 갈라지면 한쪽만 고쳐져 집계가 어긋난다
+- `components/VisitPing.tsx` — 훅만 부르고 `null`을 그리는 컴포넌트. `app/[lang]/page.tsx`가 쓴다
+- **외국어 페이지에 숫자는 표시하지 않는다.** 카운터 문구("오늘 N명 · 누적 N명 방문")가 한국어라 7개 언어 번역이 따로 필요한데, 지금 필요한 건 집계뿐이다
+- 홈 표시는 그대로다. `VisitorCounter`가 돌려주는 JSX는 손대지 않았고, 홈의 서버 렌더 HTML이 바꾸기 전과 완전히 같은 것을 확인했다
+
+**중복은 기존 쿠키가 그대로 막는다.** `app/api/visit/route.ts`는 건드리지 않았다. `hc_visited` 쿠키의 path가 `/`라서 한국어 페이지와 외국어 페이지가 **같은 쿠키를 공유한다** — 같은 사람이 `/en`을 보고 이어서 `/`를 봐도 그날 한 번만 센다. 라이브에서 쿠키를 들고 두 번 호출해 카운트가 올라가지 않는 것을 확인했다(2026-12-03).
+
+**로컬에서는 쿠키 동작을 확인할 수 없다.** KV가 없으면 라우트가 `{total: null, today: null}`을 돌려주고 **그 전에 return 하므로 쿠키를 심지 않는다**(route.ts의 catch). 로컬에서는 호출 횟수만 확인하고, 쿠키·카운트는 라이브에서 본다.
+
 ### 78. Google 애널리틱스(GA4) 설치 (2026-12-03)
 
 **측정 ID `G-CPBPZTYGC8`** (GA4, 계정 dudanrjee@gmail.com). ID는 `components/GoogleAnalytics.tsx`의 `GA_MEASUREMENT_ID` 상수 **한 곳**에만 있다.

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import IntlHospitalList, { type IntlCard } from "@/components/IntlHospitalList";
+import VisitPing from "@/components/VisitPing";
 import { detailPath } from "@/lib/detailPages";
 import { districtEn, enHospitals } from "@/lib/international";
 import { fill, INTL_LABELS, INTL_LOCALES, intlLocaleFrom, LANGUAGE_ALTERNATES } from "@/lib/intlLocales";
@@ -145,6 +146,9 @@ export default function IntlHome({ params }: { params: { lang: string } }) {
           <h2 className="m-0 mb-1.5 text-base font-bold">{t.independentTitle}</h2>
           <p className="m-0">{t.independentBody}</p>
         </section>
+
+        {/* 방문자 수 집계만 한다(화면에는 아무것도 안 나온다) — 홈과 같은 호출을 쓴다 */}
+        <VisitPing />
       </div>
     </main>
   );
