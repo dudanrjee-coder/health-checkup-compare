@@ -32,6 +32,8 @@ export interface IntlLabels {
   all: string;
   countHospitals: string;
   tertiary: string;
+  /** 지방의료원(tier "의료원") 배지 */
+  publicMedicalCenter: string;
   intlCenterBadge: string;
   officialButton: string;
   languagesLabel: string;
@@ -81,6 +83,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
     all: "All",
     countHospitals: "{n} hospitals",
     tertiary: "Tertiary hospital",
+    publicMedicalCenter: "Public medical center",
     intlCenterBadge: "International center",
     officialButton: "Official international page ↗",
     languagesLabel: "Languages",
@@ -130,6 +133,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
     all: "全部",
     countHospitals: "共 {n} 家医院",
     tertiary: "三级综合医院",
+    publicMedicalCenter: "地方公立医院",
     intlCenterBadge: "国际医疗中心",
     officialButton: "官方国际页面 ↗",
     languagesLabel: "语言",
@@ -195,6 +199,10 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "gwangju-chosun": "英文网站设有个人体检页面，列出基本套餐的检查项目；健康增进中心电话 +82-62-220-3030。",
       "ulsan-uuh": "英文网站设有体检栏目，介绍健康增进中心的体检套餐和就业体检。",
       "chungnam-dankook": "英文网站设有体检中心入口，并介绍健康增进中心的综合体检；国际网站另有中文、日文和蒙古文版本。",
+      "chungbuk-chungju-medical-center":
+        "医院英文网站的“Health Screening”页面介绍了定制型及癌症专项体检项目。上方电话为健康增进中心；总机：+82-43-871-0114。",
+      "chungbuk-cheongju-medical-center":
+        "医院设有英文和俄文网站；英文网站的“Comprehensive examination”栏目列有 VIP、Premium 综合体检项目、检查说明及检查前注意事项。上方电话为医疗翻译协调员；总机：+82-43-279-0114。",
     },
   },
 
@@ -217,6 +225,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
     all: "全部",
     countHospitals: "共 {n} 家醫院",
     tertiary: "醫學中心級醫院",
+    publicMedicalCenter: "地方公立醫院",
     intlCenterBadge: "國際醫療中心",
     officialButton: "官方國際頁面 ↗",
     languagesLabel: "語言",
@@ -282,6 +291,10 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "gwangju-chosun": "英文網站設有個人健檢頁面，列出基本方案的檢查項目；健康增進中心電話 +82-62-220-3030。",
       "ulsan-uuh": "英文網站設有健檢欄目，介紹健康增進中心的健檢方案與就業體檢。",
       "chungnam-dankook": "英文網站設有健檢中心入口，並介紹健康增進中心的綜合健檢；國際網站另有中文、日文與蒙古文版本。",
+      "chungbuk-chungju-medical-center":
+        "醫院英文網站的「Health Screening」頁面介紹了客製化及癌症專項健檢項目。上方電話為健康增進中心；總機：+82-43-871-0114。",
+      "chungbuk-cheongju-medical-center":
+        "醫院設有英文與俄文網站；英文網站的「Comprehensive examination」欄目列有 VIP、Premium 綜合健檢項目、檢查說明及檢查前注意事項。上方電話為醫療口譯協調員；總機：+82-43-279-0114。",
     },
   },
 
@@ -304,6 +317,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
     all: "すべて",
     countHospitals: "{n}病院",
     tertiary: "上級総合病院",
+    publicMedicalCenter: "公立病院",
     intlCenterBadge: "国際診療センター",
     officialButton: "公式の国際診療ページ ↗",
     languagesLabel: "対応言語",
@@ -369,6 +383,10 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "gwangju-chosun": "英語サイトに個人健診のページがあり、基本コースの検査項目が掲載されています。健康増進センター：+82-62-220-3030。",
       "ulsan-uuh": "英語サイトに健診のセクションがあり、健康増進センターのコースと雇用時健診が紹介されています。",
       "chungnam-dankook": "英語サイトから健診センターへのリンクがあり、健康増進センターの総合健診が紹介されています。国際サイトは中国語・日本語・モンゴル語版もあります。",
+      "chungbuk-chungju-medical-center":
+        "英語サイトの「Health Screening」ページで、オーダーメイド健診やがん重点の健診プログラムを紹介しています。上記の番号は健康増進センター、代表番号は+82-43-871-0114です。",
+      "chungbuk-cheongju-medical-center":
+        "英語とロシア語のサイトがあり、英語サイトの「Comprehensive examination」メニューにVIP・Premium総合健診の項目、検査案内、検査前の注意事項が掲載されています。上記の番号は医療通訳コーディネーター、代表番号は+82-43-279-0114です。",
     },
   },
 
@@ -392,6 +410,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
     all: "Все",
     countHospitals: "Больниц: {n}",
     tertiary: "Больница высшего уровня",
+    publicMedicalCenter: "Государственная больница",
     intlCenterBadge: "Международный центр",
     officialButton: "Официальная страница для иностранцев ↗",
     languagesLabel: "Языки",
@@ -468,6 +487,10 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
         "На английском сайте есть раздел о чекапе с программами Центра укрепления здоровья и профосмотрами при трудоустройстве.",
       "chungnam-dankook":
         "С английского сайта есть ссылка на центр чекапа и описан комплексный чекап Центра укрепления здоровья; международный сайт доступен также на китайском, японском и монгольском.",
+      "chungbuk-chungju-medical-center":
+        "На английском сайте на странице «Health Screening» описаны индивидуальные программы чекапа и программы, ориентированные на выявление рака. Номер выше — Центр укрепления здоровья; основной номер: +82-43-871-0114.",
+      "chungbuk-cheongju-medical-center":
+        "У больницы есть сайты на английском и русском языках; в разделе «Comprehensive examination» английского сайта перечислены пункты комплексного чекапа VIP и Premium, описание обследований и рекомендации перед их прохождением. Номер выше — координатор по медицинскому переводу; основной номер: +82-43-279-0114.",
     },
   },
 
@@ -491,6 +514,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
     all: "Бүгд",
     countHospitals: "{n} эмнэлэг",
     tertiary: "Гуравдугаар шатлалын эмнэлэг",
+    publicMedicalCenter: "Төрийн эмнэлэг",
     intlCenterBadge: "Олон улсын төв",
     officialButton: "Албан ёсны олон улсын хуудас ↗",
     languagesLabel: "Хэл",
@@ -567,6 +591,10 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
         "Англи сайтад үзлэгийн хэсэг байх ба Эрүүл мэндийг дэмжих төвийн багц болон ажилд орох үзлэгийг тайлбарласан.",
       "chungnam-dankook":
         "Англи сайтаас үзлэгийн төв рүү холбоос бий бөгөөд Эрүүл мэндийг дэмжих төвийн иж бүрэн үзлэгийг тайлбарласан; олон улсын сайт хятад, япон, монгол хэлээр бас бий.",
+      "chungbuk-chungju-medical-center":
+        "Англи сайтын «Health Screening» хуудсанд хувь хүнд тохирсон болон хорт хавдрын чиглэлийн үзлэгийн хөтөлбөрүүдийг танилцуулсан. Дээрх дугаар нь Эрүүл мэндийг дэмжих төв; үндсэн дугаар: +82-43-871-0114.",
+      "chungbuk-cheongju-medical-center":
+        "Эмнэлэг англи, орос хэлний сайттай; англи сайтын «Comprehensive examination» цэсэнд VIP, Premium иж бүрэн үзлэгийн бүрэлдэхүүн, шинжилгээний заавар, шинжилгээний өмнөх анхааруулгыг оруулсан. Дээрх дугаар нь эмнэлгийн орчуулгын зохицуулагч; үндсэн дугаар: +82-43-279-0114.",
     },
   },
 
@@ -590,6 +618,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
     all: "الكل",
     countHospitals: "عدد المستشفيات: {n}",
     tertiary: "مستشفى رعاية ثالثية",
+    publicMedicalCenter: "مستشفى حكومي",
     intlCenterBadge: "مركز المرضى الدوليين",
     officialButton: "الصفحة الدولية الرسمية ↗",
     languagesLabel: "اللغات",
@@ -664,6 +693,10 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
         "يحتوي الموقع الإنجليزي على قسم للفحص الطبي يشرح باقات مركز تعزيز الصحة وفحوص ما قبل التوظيف.",
       "chungnam-dankook":
         "يربط الموقع الإنجليزي بمركز الفحص الطبي ويصف الفحوص الشاملة في مركز تعزيز الصحة، كما يتوفر الموقع الدولي بالصينية واليابانية والمنغولية.",
+      "chungbuk-chungju-medical-center":
+        "تعرض صفحة «Health Screening» في الموقع الإنجليزي برامج فحص مخصّصة وبرامج تركّز على السرطان. الرقم أعلاه لمركز تعزيز الصحة، والرقم الرئيسي ⁦+82-43-871-0114⁩.",
+      "chungbuk-cheongju-medical-center":
+        "للمستشفى موقعان باللغتين الإنجليزية والروسية، وتعرض قائمة «Comprehensive examination» في الموقع الإنجليزي بنود الفحص الشامل VIP وPremium وإرشادات الفحوص والتعليمات قبل الفحص. الرقم أعلاه لمنسق الترجمة الشفوية الطبية، والرقم الرئيسي ⁦+82-43-279-0114⁩.",
     },
   },
 };

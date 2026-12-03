@@ -589,5 +589,38 @@
       "https://www.dkuh.co.kr/html_2016/03/05_03.php"
     ],
     "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "chungbuk-chungju-medical-center",
+    "nameEn": "Chungju Medical Center",
+    "languages": [],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-43-871-0242",
+    "englishUrl": "https://www.cjmct.or.kr/language/eng/screening.php",
+    "noteEn": "The hospital's English Health Screening page introduces customized and cancer-focused checkup programs. The number above is the Health Promotion Center; main switchboard: +82-43-871-0114.",
+    "sourceUrls": [
+      "https://www.cjmct.or.kr/language/eng/screening.php",
+      "https://www.cjmct.or.kr/language/eng/telephone.php"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "chungbuk-cheongju-medical-center",
+    "nameEn": "Cheongju Medical Center",
+    "languages": [],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-43-279-0493",
+    "englishUrl": "https://www.cjmc.or.kr/eng_sub5_1.php",
+    "noteEn": "The hospital runs English and Russian websites; the English site's Comprehensive examination menu lists VIP and Premium checkup items, test guides and pre-test precautions. The number above is the medical interpretation coordinator; main switchboard: +82-43-279-0114.",
+    "sourceUrls": [
+      "https://www.cjmc.or.kr/eng_sub5_1.php",
+      "https://www.cjmc.or.kr/eng_sub5_2.php",
+      "https://www.cjmc.or.kr/eng_sub5_3.php",
+      "https://www.cjmc.or.kr/eng_sub2_1.php",
+      "https://www.cjmc.or.kr/rus_sub1_1.php"
+    ],
+    "checkedAt": "2026-12-03"
   }
 ]

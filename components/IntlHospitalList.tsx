@@ -13,6 +13,8 @@ export interface IntlCard {
   id: string;
   nameEn: string;
   nameKo: string;
+  /** 등급 배지: 상급종합병원 → "tertiary", 지방의료원 → "publicMedicalCenter" */
+  tierBadge: "tertiary" | "publicMedicalCenter";
   sidoEn: string;
   district: string;
   centerNameEn?: string;
@@ -96,7 +98,7 @@ export default function IntlHospitalList({ cards, t }: { cards: IntlCard[]; t: I
                 <div className="min-w-0">
                   <div className="mb-1.5 flex flex-wrap gap-1.5">
                     <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-[12.5px] font-semibold text-violet-800">
-                      {t.tertiary}
+                      {t[c.tierBadge]}
                     </span>
                     {c.centerNameEn && (
                       <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[12.5px] font-semibold text-sky-900">

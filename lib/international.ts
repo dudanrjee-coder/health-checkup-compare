@@ -28,7 +28,7 @@ export const SIDO_EN: Record<Sido, string> = {
 
 /**
  * 시·군·구 영문 표기(국어의 로마자 표기법, 행정구역 공식 영문 표기 관례).
- * 영어 페이지에 실리는 병원(상급종합병원)의 시·군·구만 둔다. 없으면 한글 그대로 보인다.
+ * 영어 페이지에 실리는 병원(상급종합병원·의료원)의 시·군·구만 둔다. 없으면 한글 그대로 보인다.
  */
 const DISTRICT_EN: Record<string, string> = {
   강남구: "Gangnam-gu",
@@ -62,6 +62,7 @@ const DISTRICT_EN: Record<string, string> = {
   진주시: "Jinju-si",
   "천안시 동남구": "Dongnam-gu, Cheonan-si",
   "청주시 서원구": "Seowon-gu, Cheongju-si",
+  충주시: "Chungju-si",
   화순군: "Hwasun-gun",
 };
 

@@ -54,6 +54,7 @@ export default function IntlHome({ params }: { params: { lang: string } }) {
     id: hospital.id,
     nameEn: intl.nameEn,
     nameKo: hospital.name,
+    tierBadge: hospital.tier === "의료원" ? "publicMedicalCenter" : "tertiary",
     sidoEn,
     district: districtEn(hospital.region.sigungu),
     centerNameEn: intl.centerNameEn,
