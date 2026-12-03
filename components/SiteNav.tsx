@@ -20,6 +20,8 @@ const MENU: { label: string; href?: string; also?: string[] }[] = [
   { label: "병원 찾기", href: "/hospitals", also: ["/hospital/"] },
   { label: "검진 안내", href: "/checkup" },
   { label: "이용 안내", href: "/guide" },
+  // 외국인용 영어 페이지(README 77번). 영어 사용자가 알아보도록 이름도 영어로 둔다
+  { label: "English", href: "/en" },
 ];
 
 /** 통계 배지와 같은 배경·모서리·패딩. 겉모양은 32px 남짓이지만 before로
@@ -47,6 +49,7 @@ export default function SiteNav() {
             <li key={item.label}>
               <Link
                 href={item.href}
+                lang={item.href === "/en" ? "en" : undefined}
                 aria-current={current ? "page" : undefined}
                 className={`${PILL} ${current ? PILL_CURRENT : PILL_IDLE}`}
               >

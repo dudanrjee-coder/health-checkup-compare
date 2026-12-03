@@ -1,0 +1,420 @@
+[
+  {
+    "id": "seoul-snu",
+    "nameEn": "Seoul National University Hospital",
+    "centerNameEn": "International Healthcare Center (IHC)",
+    "languages": [
+      "English",
+      "Chinese",
+      "Mongolian",
+      "Russian",
+      "Arabic",
+      "Spanish"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-2-2072-0505",
+    "englishUrl": "https://en-healthcare.snuh.org/home.do",
+    "noteEn": "Comprehensive checkups for non-Korean speakers are handled at SNUH Gangnam Healthcare Center (+82-2-2112-5503).",
+    "sourceUrls": [
+      "https://www.snuh.org/global/en/find/findDeptView.do?dp_code=IHC",
+      "https://snuh.org/global/en/patients/EN02002001.do",
+      "https://www.snuh.org/global/en/about/faqList.do?cate_cd=63",
+      "https://www.snuh.org/global/en/patients/EN02003004.do",
+      "https://en-healthcare.snuh.org/en/web/main/bbs/enfaq/list",
+      "https://en-healthcare.snuh.org/en/web/main/contents/EN-02-01",
+      "https://en-healthcare.snuh.org/en/web/main/contents/EN-03-01"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-severance",
+    "nameEn": "Severance Hospital",
+    "centerNameEn": "International Health Care Center (IHCC)",
+    "languages": [
+      "English",
+      "Japanese",
+      "Russian",
+      "Chinese"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-2-2228-5800 / 5810",
+    "email": "ihcc@yuhs.ac",
+    "englishUrl": "https://sev.severance.healthcare/sev-en/patients/checkup-service.do",
+    "sourceUrls": [
+      "https://sev.severance.healthcare/sev-en/patients/checkup-service.do",
+      "https://sev.severance.healthcare/sev-en/ihc/overview.do",
+      "https://sev.severance.healthcare/sev-en/ihc/appointment-guide.do",
+      "https://sev.severance.healthcare/sev-en/ihc/medical-service.do",
+      "https://sev.severance.healthcare/sev-en/appointment/status-treatment-checkup.do",
+      "https://sev.severance.healthcare/sev-en/patients/contact.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "incheon-gachon-gil",
+    "nameEn": "Gachon University Gil Hospital",
+    "centerNameEn": "International Healthcare Center",
+    "languages": [
+      "English",
+      "Russian",
+      "Chinese",
+      "Mongolian"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-32-460-3213",
+    "email": "gihc@gilhospital.com",
+    "englishUrl": "https://www.gilhospital.com/en_US/web/foreigner/home",
+    "sourceUrls": [
+      "https://www.gilhospital.com/web/www/-344",
+      "https://www.gilhospital.com/en_US/web/foreigner/medical-health-check-up",
+      "https://www.gilhospital.com/en_US/web/foreigner/home",
+      "https://www.gilhospital.com/en_US/web/foreigner/contact-us"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "gyeonggi-snubh",
+    "nameEn": "Seoul National University Bundang Hospital",
+    "centerNameEn": "International Healthcare Center (IHC)",
+    "languages": [
+      "English",
+      "Russian",
+      "Arabic"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-31-787-2034",
+    "email": "ihsi@snubh.org",
+    "englishUrl": "https://www.snubh.org/dh/main/index.do?DP_CD=EN&MENU_ID=002010",
+    "sourceUrls": [
+      "https://www.snubh.org/dh/sitemap.do?DP_CD=EN",
+      "https://www.snubh.org/dh/main/index.do?DP_CD=EN&MENU_ID=002002001",
+      "https://www.snubh.org/dh/main/index.do?DP_CD=EN&MENU_ID=002002002",
+      "https://www.snubh.org/dh/main/index.do?DP_CD=EN&MENU_ID=002002004",
+      "https://www.snubh.org/dh/main/index.do?DP_CD=EN&MENU_ID=002010034"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-kangbuk-samsung",
+    "nameEn": "Kangbuk Samsung Hospital",
+    "centerNameEn": "International Health Service (checkup center program page)",
+    "languages": [
+      "Russian",
+      "Japanese",
+      "Chinese"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "yes",
+    "englishUrl": "https://kbhealthup.kbsmc.co.kr/main/contents.do?idx=20661",
+    "noteEn": "Interpreting is paid. Report translation into any language is available for a fee (KRW 200,000).",
+    "sourceUrls": [
+      "https://kbhealthup.kbsmc.co.kr/main/contents.do?idx=20634",
+      "https://kbhealthup.kbsmc.co.kr/main/contents.do?idx=20661",
+      "https://www.kbsmc.co.kr/eng/index.jsp",
+      "https://main.kbsmc.co.kr/"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-samsung-medical",
+    "nameEn": "Samsung Medical Center",
+    "centerNameEn": "International Healthcare Center",
+    "languages": [
+      "English",
+      "Russian",
+      "Mongolian",
+      "Chinese",
+      "Arabic",
+      "Japanese",
+      "Vietnamese"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "yes",
+    "phone": "+82-2-3410-0200",
+    "email": "ihs.smc@samsung.com",
+    "englishUrl": "https://www.samsunghospital.com/en/health-promotion-center/screening-packages.do",
+    "noteEn": "Official report in Korean and English. On request, the physician's summary is translated into other languages.",
+    "sourceUrls": [
+      "https://www.samsunghospital.com/en/health-promotion-center/screening-packages.do",
+      "https://www.samsunghospital.com/en/health-promotion-center/screening-tips-and-info.do",
+      "https://www.samsunghospital.com/en/patient-guide.do",
+      "https://www.samsunghospital.com/en/international-healthcare-center.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-gangnam-severance",
+    "nameEn": "Gangnam Severance Hospital",
+    "centerNameEn": "International Health Care Center",
+    "languages": [],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-2-2019-3600 / 3690",
+    "email": "gnseverance2@yuhs.ac",
+    "englishUrl": "https://gs.severance.healthcare/gs-en/patients/checkup-service.do",
+    "sourceUrls": [
+      "https://gs.severance.healthcare/gs-en/ihc/overview.do",
+      "https://gs.severance.healthcare/gs-en/patients/checkup-service.do",
+      "https://gs.severance.healthcare/gs-en/patients/contact.do",
+      "https://gs.severance.healthcare/gs-en/ihc/special.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-asan",
+    "nameEn": "Asan Medical Center",
+    "centerNameEn": "International Healthcare Center (IHC)",
+    "languages": [
+      "English",
+      "Chinese",
+      "Japanese",
+      "Russian",
+      "Arabic",
+      "Vietnamese",
+      "Mongolian"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-2-3010-5005",
+    "email": "hpc_admin@amc.seoul.kr",
+    "englishUrl": "https://eng.amc.seoul.kr/gb/lang/specialities/centers.do?hpCd=D053",
+    "noteEn": "Checkup packages are run by the Health Screening and Promotion Center; the international center handles visa and employment exams.",
+    "sourceUrls": [
+      "https://eng.amc.seoul.kr/gb/lang/specialities/illness.do?code=HC",
+      "https://eng.amc.seoul.kr/gb/lang/patients/contents/ourService.do",
+      "https://eng.amc.seoul.kr/gb/lang/patients/faq/langPatientsFaqList.do",
+      "https://eng.amc.seoul.kr/gb/lang/patients/contents/outpatient.do",
+      "https://eng.amc.seoul.kr/gb/lang/specialities/centers.do?hpCd=D053",
+      "https://eng.amc.seoul.kr/gb/resources/lang/footer/health_screening_promotion_center_en.pdf"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-ewha-mokdong",
+    "nameEn": "Ewha Womans University Mokdong Hospital",
+    "centerNameEn": "International Healthcare Center",
+    "languages": [
+      "English",
+      "Chinese",
+      "Russian",
+      "Arabic"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-2-2650-5890",
+    "englishUrl": "https://mokdong.eumc.ac.kr/eng/main.do",
+    "sourceUrls": [
+      "https://mokdong.eumc.ac.kr/guide/precision.do",
+      "https://mokdong.eumc.ac.kr/guide/internationalMediInfo.do",
+      "https://mokdong.eumc.ac.kr/eng/main.do",
+      "https://mokdong.eumc.ac.kr/eng/inter/introduce.do",
+      "https://mokdong.eumc.ac.kr/eng/guide/internationalGuide.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-chungang-univ",
+    "nameEn": "Chung-Ang University Hospital",
+    "centerNameEn": "International Healthcare Center",
+    "languages": [
+      "English",
+      "Russian"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-2-6299-3025",
+    "email": "cauic@cauhs.or.kr",
+    "englishUrl": "https://ch.cauhs.or.kr/eng/index.do",
+    "noteEn": "Mainly checkups for visa applications and international students.",
+    "sourceUrls": [
+      "https://ch.cauhs.or.kr/health/conts/101001009000000.do",
+      "https://ch.cauhs.or.kr/",
+      "https://ch.cauhs.or.kr/home/medical/deptIntro258.do",
+      "https://ch.cauhs.or.kr/eng/index.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-hanyang-univ",
+    "nameEn": "Hanyang University Hospital",
+    "centerNameEn": "International Healthcare Center (contact listed as 'International Office')",
+    "languages": [],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-2-2290-9553",
+    "email": "international@hyumc.com",
+    "englishUrl": "https://seoul.hyumc.com/eng/conts/104004000000000.do",
+    "sourceUrls": [
+      "https://seoul.hyumc.com/premiumhealth/program/001001000.do",
+      "https://seoul.hyumc.com/eng/main.do",
+      "https://seoul.hyumc.com/eng/conts/104004000000000.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "daejeon-chungnam-univ",
+    "nameEn": "Chungnam National University Hospital",
+    "centerNameEn": "International Healthcare Center",
+    "languages": [
+      "English",
+      "Chinese"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-42-280-8429",
+    "email": "ihcc@cnuh.co.kr",
+    "englishUrl": "https://www.cnuh.co.kr/eng/index.do",
+    "sourceUrls": [
+      "https://www.cnuh.co.kr/home/index.do",
+      "https://www.cnuh.co.kr/eng/index.do",
+      "https://www.cnuh.co.kr/eng/sub03_0101.do",
+      "https://www.cnuh.co.kr/eng/sub03_0201.do",
+      "https://www.cnuh.co.kr/eng/sub01_0101.do",
+      "https://www.cnuh.co.kr/eng/sub03_020201.do",
+      "https://www.cnuh.co.kr/home/sub01_0403.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "busan-inje-paik",
+    "nameEn": "Inje University Busan Paik Hospital",
+    "centerNameEn": "International treatment clinic (International Healthcare Center)",
+    "languages": [
+      "English",
+      "Chinese",
+      "Japanese"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-51-890-6115",
+    "email": "ihs6115@paik.ac.kr",
+    "englishUrl": "https://www.paik.ac.kr/busan_eng/user/main/view.do",
+    "noteEn": "Checkups are offered through the International Clinic's family medicine service, not as a separate package.",
+    "sourceUrls": [
+      "https://www.paik.ac.kr/busan/",
+      "https://www.paik.ac.kr/busan_eng/user/main/view.do",
+      "https://www.paik.ac.kr/busan/user/contents/view.do?menuNo=800044",
+      "https://www.paik.ac.kr/busan_eng/user/contents/view.do?menuNo=1100059",
+      "https://www.paik.ac.kr/busan_eng/user/contents/view.do?menuNo=1100064",
+      "https://www.paik.ac.kr/busan_hpc/user/contents/view.do?menuNo=1400005"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "busan-donga",
+    "nameEn": "Dong-a University Hospital",
+    "centerNameEn": "International Health Care Center (IHCC) / International Medical Center",
+    "languages": [
+      "English",
+      "Russian"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-51-240-2306",
+    "englishUrl": "http://www.damc.or.kr/eng/main/main.php",
+    "sourceUrls": [
+      "https://www.damc.or.kr/",
+      "http://health.damc.or.kr/main/main.php",
+      "http://www.damc.or.kr/eng/main/main.php",
+      "https://www.damc.or.kr/08/sitemap.php",
+      "http://www.damc.or.kr/eng/03/02.php",
+      "http://www.damc.or.kr/eng/02/06.php"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "daegu-knu",
+    "nameEn": "Kyungpook National University Hospital",
+    "centerNameEn": "KNUH International Healthcare Business Center (IHBC)",
+    "languages": [
+      "English",
+      "Chinese"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82.53.200.4554",
+    "englishUrl": "https://global.knuh.kr/eng/content/04health/03_00.asp",
+    "noteEn": "The English checkup price list on the official site is dated 2021, so confirm current prices.",
+    "sourceUrls": [
+      "https://global.knuh.kr/eng/content/04health/03_00.asp",
+      "https://global.knuh.kr/eng/content/01intro/03_01.asp",
+      "https://global.knuh.kr/eng/content/01intro/01_01.asp",
+      "https://global.knuh.kr/eng/content/01intro/02_02.asp",
+      "https://global.knuh.kr/eng/content/02treatment/04_02.asp",
+      "https://global.knuh.kr/eng/content/04health/01_01.asp",
+      "https://global.knuh.kr/eng/content/04health/02_01.asp",
+      "https://global.knuh.kr/eng/content/04health/03_01.asp"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "daegu-keimyung-dongsan",
+    "nameEn": "Keimyung University Dongsan Hospital",
+    "centerNameEn": "International Healthcare Center (IHC)",
+    "languages": [
+      "English",
+      "Russian"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-53-258-4001",
+    "email": "ihc@dsmc.or.kr",
+    "englishUrl": "https://eng.dsmc.or.kr:49910/content/02global/01_01.php",
+    "sourceUrls": [
+      "https://eng.dsmc.or.kr:49910/content/02global/01_01.php",
+      "https://eng.dsmc.or.kr:49910/content/02global/02_0402.php",
+      "https://eng.dsmc.or.kr:49910/img/01dsmc/down/Leaflet_HPC(EN).pdf",
+      "https://eng.dsmc.or.kr:49910/img/01dsmc/down/Leaflet_HPC_VIP(EN).pdf"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "chungbuk-cbnu",
+    "nameEn": "Chungbuk National University Hospital",
+    "centerNameEn": "IHC (full name not stated)",
+    "languages": [],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-43-269-6566",
+    "email": "international@cbnuh.or.kr",
+    "englishUrl": "https://www.cbnuh.or.kr/eng/index.do",
+    "noteEn": "Booking by email with your passport number.",
+    "sourceUrls": [
+      "https://www.cbnuh.or.kr/",
+      "https://www.cbnuh.or.kr/eng/index.do",
+      "https://www.cbnuh.or.kr/eng/sub04_01.do",
+      "https://www.cbnuh.or.kr/eng/sub04_03_01.do",
+      "https://www.cbnuh.or.kr/eng/sub02_02_01.do",
+      "https://www.cbnuh.or.kr/main/sitemap.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "jeonbuk-wonkwang",
+    "nameEn": "Wonkwang University Hospital",
+    "centerNameEn": "International Health Care Center",
+    "languages": [
+      "English",
+      "Chinese",
+      "Russian",
+      "Mongolian"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-63-859-0122",
+    "englishUrl": "https://global.wkuh.org/main.do",
+    "sourceUrls": [
+      "https://www.wkuh.org/main/main.do",
+      "https://www.wkuh.org/health/contents.do?idx=4149",
+      "https://global.wkuh.org/main.do",
+      "https://global.wkuh.org/contents.do?idx=237",
+      "https://global.wkuh.org/contents.do?idx=253",
+      "https://global.wkuh.org/contents.do?idx=258"
+    ],
+    "checkedAt": "2026-12-03"
+  }
+]

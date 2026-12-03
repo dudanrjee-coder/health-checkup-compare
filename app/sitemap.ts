@@ -24,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 1,
     },
+    // 외국인용 영어 페이지(README 77번)
+    {
+      url: `${SITE_URL}/en`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
     {
       url: `${SITE_URL}/guide`,
       changeFrequency: "monthly",
