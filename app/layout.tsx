@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import SiteFooter from "@/components/SiteFooter";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const KEYWORDS = [
   "건강검진",
@@ -79,6 +80,7 @@ export default function RootLayout({
       <body className="bg-white text-slate-900 antialiased">
         {children}
         <SiteFooter />
+        <GoogleAnalytics />
       </body>
     </html>
   );

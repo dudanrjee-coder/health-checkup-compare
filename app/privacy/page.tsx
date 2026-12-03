@@ -6,6 +6,8 @@ import { CONTACT_EMAIL } from "@/lib/useCopyEmail";
 /**
  * 개인정보처리방침. 2번(쿠키)은 app/api/visit/route.ts의 hc_visited 쿠키
  * (값은 KST 날짜뿐, 2일 뒤 만료)와 맞춰 쓴 문장이다 — 카운터가 바뀌면 같이 고친다.
+ * 5번(애널리틱스)은 components/GoogleAnalytics.tsx와 맞춰 쓴 문장이다 — 측정 도구를
+ * 바꾸거나 빼면 같이 고친다.
  */
 
 const TITLE = "개인정보처리방침 | 전국 건강검진 병원";
@@ -76,17 +78,37 @@ export default function PrivacyPage() {
         </p>
       </InfoSection>
 
-      <InfoSection heading="5. 제3자 제공">
+      <InfoSection heading="5. 방문 통계(Google 애널리틱스)">
+        <p className={INFO_P}>
+          어느 페이지를 얼마나 보는지 파악해 사이트를 고쳐 나가기 위해 Google
+          애널리틱스(GA4)를 사용합니다. Google 애널리틱스는 쿠키를 사용해 방문한 페이지,
+          머문 시간, 접속 기기·브라우저, 어디에서 들어왔는지 같은 방문 기록을 수집합니다.
+          이름·연락처 같은 개인정보는 수집하지 않으며, 수집된 기록은 방문 통계를 보는
+          목적으로만 씁니다. Google 애널리틱스의 수집을 원하지 않으면 Google이 제공하는
+          차단 브라우저 부가기능(
+          <a
+            href="https://tools.google.com/dlpage/gaoptout"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#2563eb] underline underline-offset-2 hover:text-blue-700"
+          >
+            tools.google.com/dlpage/gaoptout
+          </a>
+          )을 설치하면 됩니다. 차단해도 사이트 이용에는 문제가 없습니다.
+        </p>
+      </InfoSection>
+
+      <InfoSection heading="6. 제3자 제공">
         <p className={INFO_P}>운영자는 방문자 정보를 다른 곳에 팔거나 제공하지 않습니다.</p>
       </InfoSection>
 
-      <InfoSection heading="6. 문의처">
+      <InfoSection heading="7. 문의처">
         <p className={INFO_P}>
           개인정보 관련 문의: 건강검진병원.com 운영자 · {CONTACT_EMAIL}
         </p>
       </InfoSection>
 
-      <p className={INFO_FINE}>시행일 2026년 10월 1일 · 개정 2026년 11월 21일(4. 광고) · 내용이 바뀌면 이 페이지에 공지합니다.</p>
+      <p className={INFO_FINE}>시행일 2026년 10월 1일 · 개정 2026년 11월 21일(4. 광고) · 개정 2026년 12월 3일(애널리틱스 추가) · 내용이 바뀌면 이 페이지에 공지합니다.</p>
     </InfoPage>
   );
 }

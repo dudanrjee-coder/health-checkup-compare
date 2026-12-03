@@ -3845,3 +3845,21 @@ node scripts/build-public-note.mjs --all            # 전체 적용
 - **한국어 홈을 서버/클라이언트로 쪼갰다.** 화면은 `components/HomeView.tsx`(`"use client"`, 내용 그대로 이동), `app/page.tsx`는 metadata만 내보내는 얇은 서버 컴포넌트. 클라이언트 컴포넌트가 `metadata`를 못 내보내 홈에 hreflang을 못 달던 제약이 이걸로 없어졌다. 화면 결과는 쪼개기 전과 같다
 - 외국어 페이지 metadata에 `keywords: null`을 넣어 **루트 레이아웃의 한국어 keywords가 `/en` 등으로 따라 나가지 않게** 했다(Next metadata는 필드 단위로 덮어쓰고 `null`이 "지운다"는 뜻이다)
 - 중국어 hreflang·`lang`은 `zh-Hans` / `zh-Hant`를 **그대로 둔다.** 간체/번체는 지역이 아니라 문자 체계 구분이라 `zh-CN` / `zh-TW`보다 맞고, 이미 쓰던 값이라 바꿀 이유가 없다
+
+### 78. Google 애널리틱스(GA4) 설치 (2026-12-03)
+
+**측정 ID `G-CPBPZTYGC8`** (GA4, 계정 dudanrjee@gmail.com). ID는 `components/GoogleAnalytics.tsx`의 `GA_MEASUREMENT_ID` 상수 **한 곳**에만 있다.
+
+**설치 위치**
+
+| 파일 | 내용 |
+| --- | --- |
+| `components/GoogleAnalytics.tsx` | gtag.js 로더 + `gtag('config', …)` 초기화. `next/script`의 `strategy="afterInteractive"` |
+| `app/layout.tsx` | import 한 줄과 `<GoogleAnalytics />` 한 줄만 추가(`<body>` 안, SiteFooter 뒤). **애드센스 스크립트는 한 글자도 바꾸지 않았다** |
+| `app/privacy/page.tsx` | 5번 항목 신설(수집 항목·목적·차단 방법). 기존 5·6번은 6·7번으로 밀렸다 |
+
+**왜 애드센스와 다르게 넣었나.** 애드센스는 `app/layout.tsx`의 `<head>`에 평범한 `<script>`로 직접 있어야 한다(`next/script`로 바꾸면 `<head>` 밖으로 빠져 소유권 확인이 깨진다 — 위 애드센스 규칙). GA는 그 제약이 없어서 컴포넌트로 뺐고, `afterInteractive`로 첫 화면 렌더와 애드센스·지도 초기 요청을 방해하지 않게 했다.
+
+**로드 횟수.** 루트 레이아웃에 한 번만 놓으므로 모든 페이지에서 정확히 한 번 로드된다(빌드 결과물에서 `/`·`/en`·`/ar`로 확인: `script[src*="googletagmanager"]` 1개).
+
+**페이지 이동 집계.** App Router의 클라이언트 네비게이션은 `gtag('config')`가 다시 돌지 않지만, GA4 향상된 측정의 "브라우저 기록 이벤트 기반 페이지 변경"이 잡으므로 따로 코드를 넣지 않았다. GA 속성에서 이 옵션이 꺼져 있으면 경로 변경 시 `page_view`를 직접 보내는 코드가 필요하다.
