@@ -83,9 +83,9 @@ export default function PrivacyPage() {
           어느 페이지를 얼마나 보는지 파악해 사이트를 고쳐 나가기 위해 Google
           애널리틱스(GA4)를 사용합니다. Google 애널리틱스는 쿠키를 사용해 방문한 페이지,
           머문 시간, 접속 기기·브라우저, 어디에서 들어왔는지 같은 방문 기록을 수집합니다.
-          이름·연락처 같은 개인정보는 수집하지 않으며, 수집된 기록은 방문 통계를 보는
-          목적으로만 씁니다. Google 애널리틱스의 수집을 원하지 않으면 Google이 제공하는
-          차단 브라우저 부가기능(
+          이름·연락처처럼 개인을 직접 알아볼 수 있는 정보는 수집하지 않으며, 수집된 기록은
+          방문 통계를 보는 목적으로만 씁니다. Google 애널리틱스의 수집을 원하지 않으면
+          Google이 제공하는 차단 브라우저 부가기능(
           <a
             href="https://tools.google.com/dlpage/gaoptout"
             target="_blank"
@@ -94,7 +94,17 @@ export default function PrivacyPage() {
           >
             tools.google.com/dlpage/gaoptout
           </a>
-          )을 설치하면 됩니다. 차단해도 사이트 이용에는 문제가 없습니다.
+          )을 설치하면 됩니다. 차단해도 사이트 이용에는 문제가 없습니다. Google이 이 정보를
+          어떻게 사용하는지는 Google의 안내(
+          <a
+            href="https://policies.google.com/technologies/partner-sites?hl=ko"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#2563eb] underline underline-offset-2 hover:text-blue-700"
+          >
+            policies.google.com/technologies/partner-sites
+          </a>
+          )에서 볼 수 있습니다.
         </p>
       </InfoSection>
 
