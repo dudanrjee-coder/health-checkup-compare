@@ -416,5 +416,179 @@
       "https://global.wkuh.org/contents.do?idx=258"
     ],
     "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-korea-anam",
+    "nameEn": "Korea University Anam Hospital",
+    "centerNameEn": "International Healthcare Center (IHC)",
+    "languages": [
+      "English",
+      "Mongolian",
+      "Russian",
+      "Arabic"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-2-920-5677",
+    "email": "kumcihc@kumc.or.kr",
+    "englishUrl": "https://anam.kumc.or.kr/en/international-healthcare-center/about-healthcare.do",
+    "noteEn": "The International Healthcare Center lists medical examination and evaluation among its services; the checkup itself is run by the Health Promotion Center (+82-2-920-5106).",
+    "sourceUrls": [
+      "https://anam.kumc.or.kr/en/international-healthcare-center/about-healthcare.do",
+      "https://anam.kumc.or.kr/en/international-healthcare-center/Language-services.do",
+      "https://anam.kumc.or.kr/en/international-healthcare-center/contact-us.do",
+      "https://anam.kumc.or.kr/en/international-healthcare-center/Outpatient.do",
+      "https://anam.kumc.or.kr/en/international-healthcare-center/special-services.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "seoul-catholic-seoul-st-marys",
+    "nameEn": "Seoul St. Mary's Hospital",
+    "centerNameEn": "International Healthcare Center",
+    "languages": [
+      "English",
+      "Russian",
+      "Japanese"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-2-2258-5745",
+    "email": "ihcc@catholic.ac.kr",
+    "englishUrl": "https://healthcare.cmcseoul.or.kr/en/personal/sub01_01.do",
+    "noteEn": "The Health Promotion Center's English site lists nine International screening packages. Checkup appointments: +82-2-2258-3030.",
+    "sourceUrls": [
+      "https://healthcare.cmcseoul.or.kr/en/index.do",
+      "https://healthcare.cmcseoul.or.kr/en/personal/sub01_01.do",
+      "https://healthcare.cmcseoul.or.kr/en/personal/sub02.do",
+      "https://healthcare.cmcseoul.or.kr/en/checkup/sub01.do",
+      "https://www.cmcseoul.or.kr/eng.ourservices.international_health_care.sp"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "gyeonggi-schmc-bucheon",
+    "nameEn": "Soonchunhyang University Bucheon Hospital",
+    "languages": [
+      "Russian"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-32-621-6933",
+    "englishUrl": "https://international.schmc.ac.kr/bucheonEng/index.do",
+    "noteEn": "The Russian-language international site has a dedicated health checkup section; the English international site does not. International desk: +82-32-621-6933.",
+    "sourceUrls": [
+      "https://international.schmc.ac.kr/bucheonRus/index.do",
+      "https://international.schmc.ac.kr/bucheonRus/contents.do?key=293",
+      "https://international.schmc.ac.kr/bucheonEng/index.do",
+      "https://international.schmc.ac.kr/bucheonEng/cnter/list.do?key=13"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "busan-pnu",
+    "nameEn": "Pusan National University Hospital",
+    "centerNameEn": "International Health Center (IHC)",
+    "languages": [
+      "English",
+      "Chinese",
+      "Russian"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-51-240-7472",
+    "englishUrl": "https://english.pnuh.or.kr/english/forpatients/ihc-service.do",
+    "noteEn": "The International Health Center lists regular check-ups among its one-stop services and supports document issuance in English.",
+    "sourceUrls": [
+      "https://english.pnuh.or.kr/english/forpatients/ihc-service.do",
+      "https://english.pnuh.or.kr/english/physicians/center/health-promotion.do",
+      "https://english.pnuh.or.kr/english/index.do"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "daegu-yeungnam",
+    "nameEn": "Yeungnam University Medical Center",
+    "centerNameEn": "International Health Service Center (IHS)",
+    "languages": [
+      "English"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-53-620-3500",
+    "email": "international@med.yu.ac.kr",
+    "englishUrl": "https://www.yumc.ac.kr/PageLink.do?link=yumc/12_english/health",
+    "noteEn": "The English medical tourism page lists comprehensive health examination packages including PET-MR; the centre's coordinators work in Korean and English.",
+    "sourceUrls": [
+      "https://www.yumc.ac.kr/PageLink.do?link=yumc/12_english/health",
+      "https://www.yumc.ac.kr/PageLink.do?link=yumc/12_english/tourism",
+      "https://www.yumc.ac.kr/PageLink.do?link=yumc/12_english/welcome"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "gwangju-chosun",
+    "nameEn": "Chosun University Hospital",
+    "centerNameEn": "International Health Care Center",
+    "languages": [
+      "English"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-62-220-3770",
+    "email": "imac@chosun.ac.kr",
+    "englishUrl": "https://hosp.chosun.ac.kr/subpage/?site=hospital_en&mn=1076",
+    "noteEn": "The English site has a Personal Health Check-up page listing the basic package items; the Health Promotion Center is on +82-62-220-3030.",
+    "sourceUrls": [
+      "https://hosp.chosun.ac.kr/subpage/?site=hospital_en&mn=1076",
+      "https://hosp.chosun.ac.kr/subpage/?site=ihcc&mn=618",
+      "https://hosp.chosun.ac.kr/subpage/?site=ihcc&mn=624",
+      "https://hosp.chosun.ac.kr/?site=hospital_en"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "ulsan-uuh",
+    "nameEn": "Ulsan University Hospital",
+    "centerNameEn": "International HealthCare Center (IHC)",
+    "languages": [
+      "English",
+      "Japanese",
+      "Russian"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-52-250-7222",
+    "email": "global@uuh.ulsan.kr",
+    "englishUrl": "https://www.uuh.ulsan.kr/eng/index.php?pCode=about",
+    "noteEn": "The English site has a Health Screening section covering the Health Promotion Center's packages and employment medical examinations.",
+    "sourceUrls": [
+      "https://www.uuh.ulsan.kr/eng/index.php?pCode=about",
+      "https://www.uuh.ulsan.kr/eng/index.php?pCode=service",
+      "https://www.uuh.ulsan.kr/eng/index.php?pCode=screening1",
+      "https://www.uuh.ulsan.kr/eng/index.php?pCode=appointment"
+    ],
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "id": "chungnam-dankook",
+    "nameEn": "Dankook University Hospital",
+    "centerNameEn": "International Healthcare Center",
+    "languages": [
+      "English"
+    ],
+    "checkupForForeigners": "yes",
+    "englishReport": "not stated",
+    "phone": "+82-41-550-7640",
+    "englishUrl": "https://www.dkuh.co.kr/eng/03/01.php",
+    "noteEn": "The English site links to a health checkup centre and describes the Health Promotion Center's comprehensive check-ups; the international site also comes in Chinese, Japanese and Mongolian.",
+    "sourceUrls": [
+      "https://www.dkuh.co.kr/eng/",
+      "https://www.dkuh.co.kr/eng/03/01.php",
+      "https://www.dkuh.co.kr/eng/03/03.php",
+      "https://www.dkuh.co.kr/eng/02/02.php",
+      "https://www.dkuh.co.kr/html_2016/03/05_03.php"
+    ],
+    "checkedAt": "2026-12-03"
   }
 ]
