@@ -101,7 +101,7 @@
   {
     "id": "seoul-kangbuk-samsung",
     "nameEn": "Kangbuk Samsung Hospital",
-    "centerNameEn": "International Health Service (checkup center program page)",
+    "centerNameEn": "International Health Service",
     "languages": [
       "Russian",
       "Japanese",
@@ -241,7 +241,7 @@
   {
     "id": "seoul-hanyang-univ",
     "nameEn": "Hanyang University Hospital",
-    "centerNameEn": "International Healthcare Center (contact listed as 'International Office')",
+    "centerNameEn": "International Healthcare Center",
     "languages": [],
     "checkupForForeigners": "yes",
     "englishReport": "not stated",
@@ -282,7 +282,7 @@
   {
     "id": "busan-inje-paik",
     "nameEn": "Inje University Busan Paik Hospital",
-    "centerNameEn": "International treatment clinic (International Healthcare Center)",
+    "centerNameEn": "International Clinic",
     "languages": [
       "English",
       "Chinese",
@@ -307,7 +307,7 @@
   {
     "id": "busan-donga",
     "nameEn": "Dong-a University Hospital",
-    "centerNameEn": "International Health Care Center (IHCC) / International Medical Center",
+    "centerNameEn": "International Health Care Center (IHCC)",
     "languages": [
       "English",
       "Russian"
@@ -375,7 +375,7 @@
   {
     "id": "chungbuk-cbnu",
     "nameEn": "Chungbuk National University Hospital",
-    "centerNameEn": "IHC (full name not stated)",
+    "centerNameEn": "IHC",
     "languages": [],
     "checkupForForeigners": "yes",
     "englishReport": "not stated",

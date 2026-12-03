@@ -2,17 +2,19 @@
 
 import { useMemo, useState } from "react";
 
+import { fill, type IntlLabels } from "@/lib/intlLocales";
+
 /**
- * 영어 페이지(/en)의 병원 목록 + 지역·언어 필터.
+ * 외국인용 다국어 페이지(/en, /zh …)의 병원 목록 + 지역·언어 필터.
  * 서버 페이지가 필요한 값만 추려서 넘긴다(note 같은 긴 한국어 기록은 넘기지 않는다).
+ * 필터 값은 데이터의 영문 값으로 비교하고, 화면에만 각 언어 이름을 보인다.
  */
-export interface EnCard {
+export interface IntlCard {
   id: string;
   nameEn: string;
   nameKo: string;
   sidoEn: string;
   district: string;
-  tierEn: string;
   centerNameEn?: string;
   languages: string[];
   englishReport: "yes" | "no" | "not stated";
@@ -24,15 +26,16 @@ export interface EnCard {
   checkedAt: string;
 }
 
-const ALL = "All";
+const ALL = "__all__";
 
-const REPORT_LABEL: Record<EnCard["englishReport"], string> = {
-  yes: "English report available",
-  no: "Report in Korean only",
-  "not stated": "Report language not stated",
-};
-
-export default function EnHospitalList({ cards }: { cards: EnCard[] }) {
+export default function IntlHospitalList({ cards, t }: { cards: IntlCard[]; t: IntlLabels }) {
+  const report: Record<IntlCard["englishReport"], string> = {
+    yes: t.reportYes,
+    no: t.reportNo,
+    "not stated": t.reportNotStated,
+  };
+  const langName = (l: string) => t.languageNames[l] ?? l;
+  const regionName = (r: string) => t.regionNames[r] ?? r;
   const regions = useMemo(() => [ALL, ...Array.from(new Set(cards.map((c) => c.sidoEn)))], [cards]);
   const languages = useMemo(
     () => [ALL, ...Array.from(new Set(cards.flatMap((c) => c.languages))).sort()],
@@ -46,40 +49,43 @@ export default function EnHospitalList({ cards }: { cards: EnCard[] }) {
   );
 
   return (
-    <section aria-label="Hospitals" className="flex flex-col gap-4">
+    <section className="flex flex-col gap-4">
       <form
-        aria-label="Filter hospitals"
-        className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2"
+                className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2"
         onSubmit={(e) => e.preventDefault()}
       >
         <label className="flex flex-col gap-1.5 text-sm font-semibold text-slate-700">
-          Region
+          {t.filterRegion}
           <select
             value={region}
             onChange={(e) => setRegion(e.target.value)}
             className="h-11 rounded-xl border border-slate-300 bg-white px-3 font-normal text-slate-900"
           >
             {regions.map((r) => (
-              <option key={r}>{r}</option>
+              <option key={r} value={r}>
+                {r === ALL ? t.all : regionName(r)}
+              </option>
             ))}
           </select>
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold text-slate-700">
-          Language support
+          {t.filterLanguage}
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
             className="h-11 rounded-xl border border-slate-300 bg-white px-3 font-normal text-slate-900"
           >
             {languages.map((l) => (
-              <option key={l}>{l}</option>
+              <option key={l} value={l}>
+                {l === ALL ? t.all : langName(l)}
+              </option>
             ))}
           </select>
         </label>
       </form>
 
       <p className="m-0 text-sm text-slate-600" aria-live="polite">
-        {`${shown.length} hospital${shown.length === 1 ? "" : "s"}`}
+        {fill(t.countHospitals, { n: shown.length })}
       </p>
 
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
@@ -90,19 +96,23 @@ export default function EnHospitalList({ cards }: { cards: EnCard[] }) {
                 <div className="min-w-0">
                   <div className="mb-1.5 flex flex-wrap gap-1.5">
                     <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-[12.5px] font-semibold text-violet-800">
-                      {c.tierEn}
+                      {t.tertiary}
                     </span>
                     {c.centerNameEn && (
                       <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[12.5px] font-semibold text-sky-900">
-                        International center
+                        {t.intlCenterBadge}
                       </span>
                     )}
                   </div>
-                  <h3 className="m-0 text-lg font-bold leading-snug">{c.nameEn}</h3>
+                  <h3 className="m-0 text-lg font-bold leading-snug" lang="en" dir="ltr">
+                    {c.nameEn}
+                  </h3>
                   <p className="m-0 text-sm text-slate-600" lang="ko">
                     {c.nameKo}
                   </p>
-                  <p className="m-0 mt-0.5 text-sm text-slate-600">{`${c.district}, ${c.sidoEn}`}</p>
+                  <p className="m-0 mt-0.5 text-sm text-slate-600"><bdi>{c.district}</bdi>
+                    {t.dir === "rtl" ? "، " : ", "}
+                    {regionName(c.sidoEn)}</p>
                 </div>
                 {c.englishUrl && (
                   <a
@@ -111,41 +121,47 @@ export default function EnHospitalList({ cards }: { cards: EnCard[] }) {
                     rel="noopener noreferrer"
                     className="shrink-0 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
                   >
-                    Official international page ↗
+                    {t.officialButton}
                   </a>
                 )}
               </div>
 
               <dl className="m-0 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <div className="rounded-xl bg-slate-50 p-3">
-                  <dt className="text-[12.5px] text-slate-600">Languages</dt>
+                  <dt className="text-[12.5px] text-slate-600">{t.languagesLabel}</dt>
                   <dd className="m-0 mt-0.5 font-semibold">
-                    {c.languages.length ? c.languages.join(", ") : "Not stated"}
+                    {c.languages.length ? c.languages.map(langName).join(t.listSep) : t.notStated}
                   </dd>
                 </div>
                 <div className="rounded-xl bg-slate-50 p-3">
-                  <dt className="text-[12.5px] text-slate-600">Checkup report</dt>
-                  <dd className="m-0 mt-0.5 font-semibold">{REPORT_LABEL[c.englishReport]}</dd>
+                  <dt className="text-[12.5px] text-slate-600">{t.reportLabel}</dt>
+                  <dd className="m-0 mt-0.5 font-semibold">{report[c.englishReport]}</dd>
                 </div>
                 <div className="rounded-xl bg-slate-50 p-3">
-                  <dt className="text-[12.5px] text-slate-600">International contact</dt>
+                  <dt className="text-[12.5px] text-slate-600">{t.contactLabel}</dt>
                   <dd className="m-0 mt-0.5 break-words font-semibold">
-                    {c.phone ? <a href={`tel:${c.phone.split("/")[0].replace(/[^+\d]/g, "")}`}>{c.phone}</a> : null}
+                    {c.phone ? <a dir="ltr" href={`tel:${c.phone.split("/")[0].replace(/[^+\d]/g, "")}`}>{c.phone}</a> : null}
                     {c.phone && c.email ? <br /> : null}
-                    {c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : null}
-                    {!c.phone && !c.email ? "See official page" : null}
+                    {c.email ? <a dir="ltr" href={`mailto:${c.email}`}>{c.email}</a> : null}
+                    {!c.phone && !c.email ? t.seeOfficial : null}
                   </dd>
                 </div>
               </dl>
 
-              {c.centerNameEn && <p className="m-0 text-sm text-slate-700">{c.centerNameEn}</p>}
-              {c.noteEn && <p className="m-0 text-sm text-slate-700">{c.noteEn}</p>}
+              {c.centerNameEn && (
+                <p className="m-0 text-sm text-slate-700" lang="en" dir="ltr">
+                  {c.centerNameEn}
+                </p>
+              )}
+              {(t.notes[c.id] ?? (t.langTag === "en" ? c.noteEn : undefined)) && (
+                <p className="m-0 text-sm text-slate-700">{t.notes[c.id] ?? c.noteEn}</p>
+              )}
 
               <p className="m-0 flex flex-wrap justify-between gap-2 text-[12.5px] text-slate-500">
                 <a href={c.detailHref} className="font-semibold text-blue-700 hover:underline">
-                  Checkup prices &amp; directions (Korean page) ›
+                  {t.detailLink}
                 </a>
-                <span>{`Checked on ${c.checkedAt} from the hospital's official site`}</span>
+                <span>{fill(t.checkedOn, { date: c.checkedAt })}</span>
               </p>
             </article>
           </li>

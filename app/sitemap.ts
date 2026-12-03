@@ -5,6 +5,7 @@ import { detailPath, isIndexable } from "@/lib/detailPages";
 import { sidosWithHospitals } from "@/lib/regionStats";
 import { sidoPath } from "@/lib/sidoSlugs";
 import { SITE_URL } from "@/lib/site";
+import { INTL_LOCALES } from "@/lib/intlLocales";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // 병원 상세 페이지. lastModified는 그 병원 정보를 마지막으로 확인한 날짜다
@@ -24,12 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 1,
     },
-    // 외국인용 영어 페이지(README 77번)
-    {
-      url: `${SITE_URL}/en`,
-      changeFrequency: "weekly",
+    // 외국인용 다국어 페이지(README 77번)
+    ...INTL_LOCALES.map((lang) => ({
+      url: `${SITE_URL}/${lang}`,
+      changeFrequency: "weekly" as const,
       priority: 0.8,
-    },
+    })),
     {
       url: `${SITE_URL}/guide`,
       changeFrequency: "monthly",

@@ -3794,4 +3794,6 @@ node scripts/build-public-note.mjs --all            # 전체 적용
 
 **수익·법적 경계** — 광고만 한다. 병원 소개비, 예약 대행, 병원 유료 등록은 하지 않는다. 외국인환자 유치는 의료해외진출법 제6조에 따라 등록(유치업자: 자본금 1억 원·보증보험·국내 사무소)해야 하고, 무등록 유치는 같은 법 제28조로 3년 이하 징역 또는 3천만 원 이하 벌금이다. 그래서 버튼은 병원 공식 페이지로 바로 보내고, 화면에 "병원에서 돈을 받지 않는다"를 적어 둔다.
 
-**화면** — `app/en/page.tsx`(서버) + `components/EnHospitalList.tsx`(지역·언어 필터). 상단 메뉴에 `English`, sitemap에 `/en`. 홈(`app/page.tsx`)은 클라이언트 컴포넌트라 hreflang 메타를 못 달아 `/en` 쪽에만 `alternates.languages`를 둔다. 하단 운영 안내(SiteFooter)는 한국어 그대로다.
+**화면** — `app/[lang]/page.tsx`(서버, `/en /zh /zh-tw /ja /ru /mn /ar`, 목록 밖 경로는 404) + `components/IntlHospitalList.tsx`(지역·언어 필터). 문구는 `lib/intlLocales.ts` 한 곳에 언어별로 두고, 영어 원문을 바꾸면 모든 언어를 같이 고친다. 병원명·센터명은 공식 영문 표기를 그대로 두고 한글명을 함께 보인다. 아랍어는 `dir="rtl"`(전화번호·영문명은 `dir="ltr"`로 고정). 상단 메뉴에 `English`, sitemap에 언어별 주소. 각 언어 페이지는 `alternates.languages`로 서로와 한국어 홈을 가리킨다. 홈(`app/page.tsx`)은 클라이언트 컴포넌트라 hreflang 메타를 못 단다. 하단 운영 안내(SiteFooter)는 한국어 그대로다.
+
+**번역** — 영어 원문을 Claude가 옮기고 별도 검수(에이전트)를 거친다. 의학 판단을 담은 문장은 없고 절차 안내뿐이다. 병원별 메모(`notes`)는 international.json의 `noteEn` 번역이다.
