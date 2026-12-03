@@ -514,7 +514,8 @@ export default function HomeView() {
 
         <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
           {/* 모바일에서는 지도가 위, 데스크톱에서는 리스트가 왼쪽 */}
-          <div className="relative order-2 lg:order-1">
+          {/* data-back-to-top-dock: 공용 "맨 위로" 버튼이 이 칸 안으로 들어와 데스크톱에서 리스트 칸 오른쪽 아래에 온다 */}
+          <div className="relative order-2 lg:order-1" data-back-to-top-dock="">
             <section
               data-scroll-to-top=""
               className="flex flex-col gap-4 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-1"
