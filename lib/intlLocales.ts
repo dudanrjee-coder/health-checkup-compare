@@ -52,6 +52,8 @@ export interface IntlLabels {
   independentBody: string;
   preparing: string;
   languageMenu: string;
+  /** "맨 위로" 버튼 라벨(aria-label·title). components/BackToTop.tsx */
+  backToTop: string;
   /** 통역 언어 이름: 데이터의 영문 값 → 이 언어 표기 */
   languageNames: Record<string, string>;
   /** 지역 이름: 영문 시·도 → 이 언어 표기(없으면 영문) */
@@ -109,6 +111,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "We list hospitals for free and never take money from them, and we do not book or arrange treatment. Prices, language support and procedures can change, so please confirm with the hospital before you travel.",
     preparing: "The hospital list is being prepared.",
     languageMenu: "Language",
+    backToTop: "Back to top",
     languageNames: Object.fromEntries(LANGS_EN.map((l) => [l, l])),
     regionNames: {},
     notes: {},
@@ -159,6 +162,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "我们免费收录医院，从不向医院收取任何费用，也不代为预约或安排治疗。价格、语言支持和流程可能会变化，出行前请务必向医院确认。",
     preparing: "医院列表正在准备中。",
     languageMenu: "语言",
+    backToTop: "返回顶部",
     languageNames: {
       Arabic: "阿拉伯语",
       Chinese: "中文",
@@ -251,6 +255,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "我們免費收錄醫院，從不向醫院收取任何費用，也不代為預約或安排治療。價格、語言支援和流程可能會變動，出發前請務必向醫院確認。",
     preparing: "醫院清單準備中。",
     languageMenu: "語言",
+    backToTop: "回到頂端",
     languageNames: {
       Arabic: "阿拉伯語",
       Chinese: "中文",
@@ -343,6 +348,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "当サイトは病院を無料で掲載しており、病院から金銭を受け取ることはありません。予約や治療の手配も行いません。料金・言語サポート・手続きは変わることがあるため、渡航前に必ず病院にご確認ください。",
     preparing: "病院リストを準備中です。",
     languageMenu: "言語",
+    backToTop: "ページの先頭へ",
     languageNames: {
       Arabic: "アラビア語",
       Chinese: "中国語",
@@ -436,6 +442,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "Мы размещаем больницы бесплатно и никогда не берём у них деньги. Мы не записываем на приём и не организуем лечение. Цены, языковая поддержка и процедуры могут меняться, поэтому уточняйте всё в больнице до поездки.",
     preparing: "Список больниц готовится.",
     languageMenu: "Язык",
+    backToTop: "Наверх",
     languageNames: {
       Arabic: "Арабский",
       Chinese: "Китайский",
@@ -540,6 +547,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "Бид эмнэлгүүдийг үнэгүй байршуулдаг, тэднээс хэзээ ч мөнгө авдаггүй, цаг захиалах эсвэл эмчилгээ зохион байгуулдаггүй. Үнэ, хэлний дэмжлэг, журам өөрчлөгдөж болох тул аялахаасаа өмнө эмнэлгээс заавал лавлана уу.",
     preparing: "Эмнэлгийн жагсаалтыг бэлтгэж байна.",
     languageMenu: "Хэл",
+    backToTop: "Дээш буцах",
     languageNames: {
       Arabic: "Араб",
       Chinese: "Хятад",
@@ -644,6 +652,7 @@ export const INTL_LABELS: Record<IntlLocale, IntlLabels> = {
       "نعرض المستشفيات مجانًا ولا نتقاضى منها أي أموال، ولا نحجز المواعيد أو نرتب العلاج. قد تتغير الأسعار والدعم اللغوي والإجراءات، لذا يُرجى التأكد من المستشفى قبل السفر.",
     preparing: "قائمة المستشفيات قيد الإعداد.",
     languageMenu: "اللغة",
+    backToTop: "العودة إلى الأعلى",
     languageNames: {
       Arabic: "العربية",
       Chinese: "الصينية",

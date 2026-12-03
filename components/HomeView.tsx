@@ -67,27 +67,9 @@ export default function HomeView() {
   );
   const [searchInput, setSearchInput] = useState("");
   const [query, setQuery] = useState("");
-  // 리스트 패널(데스크톱) 또는 페이지 전체(모바일)를 300px 이상 내렸을 때만
-  // "맨 위로 가기" 버튼을 보여준다. lg 미만에서는 리스트 패널이 자체 스크롤을
-  // 갖지 않고 페이지 전체(window)가 스크롤되므로 두 소스를 함께 감시해야 한다.
-  const [sectionScrolled, setSectionScrolled] = useState(false);
-  const [windowScrolled, setWindowScrolled] = useState(false);
-  const showBackToTop = sectionScrolled || windowScrolled;
-  const listScrollRef = useRef<HTMLElement | null>(null);
-  const handleListScroll = (event: React.UIEvent<HTMLElement>) => {
-    setSectionScrolled(event.currentTarget.scrollTop > 300);
-  };
-  useEffect(() => {
-    const handleWindowScroll = () => {
-      setWindowScrolled(window.scrollY > 300);
-    };
-    window.addEventListener("scroll", handleWindowScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleWindowScroll);
-  }, []);
-  const scrollListToTop = () => {
-    listScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  // "맨 위로" 버튼은 공용 컴포넌트(components/BackToTop.tsx, SiteFooter가 렌더)로 옮겼다.
+  // 데스크톱(lg)에서는 리스트 패널이 자체 스크롤을 가지므로, 그 섹션에
+  // data-scroll-to-top을 붙여 버튼이 window와 함께 감시·스크롤하게 한다.
   /**
    * 엔터로 확정했는데 지역명도 아니고 병원 검색 결과도 0건일 때만 켠다.
    * 타이핑 도중에는 결과가 잠깐 0건이 되는 일이 흔하므로 그때는 켜지 않는다.
@@ -534,8 +516,7 @@ export default function HomeView() {
           {/* 모바일에서는 지도가 위, 데스크톱에서는 리스트가 왼쪽 */}
           <div className="relative order-2 lg:order-1">
             <section
-              ref={listScrollRef}
-              onScroll={handleListScroll}
+              data-scroll-to-top=""
               className="flex flex-col gap-4 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-1"
             >
             <div className="flex items-center justify-between gap-2">
@@ -625,20 +606,6 @@ export default function HomeView() {
               />
             ))}
             </section>
-
-            <button
-              type="button"
-              onClick={scrollListToTop}
-              aria-label="맨 위로 가기"
-              title="맨 위로 가기"
-              className={`fixed bottom-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border-[0.5px] border-slate-300 bg-white text-slate-600 shadow-md transition-opacity duration-300 hover:bg-slate-50 lg:absolute ${
-                showBackToTop ? "opacity-100" : "pointer-events-none opacity-0"
-              }`}
-            >
-              <span aria-hidden="true" className="text-lg leading-none">
-                ↑
-              </span>
-            </button>
           </div>
 
           <div className="order-1 h-[320px] sm:h-[420px] lg:sticky lg:top-6 lg:order-2 lg:h-[calc(100vh-8rem)]">
