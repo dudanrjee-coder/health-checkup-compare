@@ -49,11 +49,16 @@ export const metadata: Metadata = {
     follow: true,
   },
   verification: {
-    // Vercel 프로젝트 환경변수에 값을 넣으면 자동으로 반영됨(값이 없으면 태그 자체가 생략됨)
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
-    other: process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION
-      ? { "naver-site-verification": process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION }
-      : undefined,
+    // 구글 서치콘솔·네이버 서치어드바이저 소유 확인값. 공개 HTML에 그대로 나가는 값이라
+    // 비밀이 아니다. 예전에는 Vercel 환경변수에만 있어 다른 서버로 옮기면 태그가 빠졌다.
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      "GoWshqmDS6nKL4caU0W0MHjYyA5aqu66KvoyjIzBe8k",
+    other: {
+      "naver-site-verification":
+        process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION ||
+        "d0fc711ad238008eddc6c4c5135a1e566b2b34d5",
+    },
   },
 };
 
