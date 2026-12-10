@@ -27,7 +27,7 @@ import {
   publicNoteParagraphs,
   publicReservationText,
 } from "@/lib/displayMemo";
-import { hospitalSiteUrl } from "@/lib/hospitalLink";
+import { hospitalSiteUrl, sourceLabel } from "@/lib/hospitalLink";
 import { Hospital, hasCoords, toMapHospital } from "@/types/hospital";
 
 /**
@@ -495,7 +495,7 @@ export default async function HospitalDetailPage({
               </time>
             </p>
             <p className="mt-1.5">
-              출처: 병원 공식 홈페이지, 국민건강보험공단 검진기관 조회
+              {`출처: ${sourceLabel(hospital)}`}
             </p>
             <p className="mt-1.5">
               정보가 다르면 알려주세요 —{" "}

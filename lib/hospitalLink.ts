@@ -27,3 +27,23 @@ export function hospitalSiteUrl(
     ? undefined
     : url;
 }
+
+const NHIS_SOURCE = "국민건강보험공단 검진기관 조회";
+
+/**
+ * 상세 페이지 맨 아래 "출처:" 문구. 모든 병원에 "병원 공식 홈페이지"라고 쓰면
+ * 홈페이지가 없거나 열리지 않아 공공기관 조회로만 확인한 병원에서는 사실과 다르므로,
+ * `sourceUrl`이 가리키는 곳에 맞춰 쓴다(2026-12-10).
+ */
+export function sourceLabel(hospital: Pick<Hospital, "sourceUrl">): string {
+  if (hospitalSiteUrl(hospital)) return `병원 공식 홈페이지, ${NHIS_SOURCE}`;
+  const url = hospital.sourceUrl ?? "";
+  if (/hira\.or\.kr/i.test(url)) {
+    return `건강보험심사평가원 병원 정보, ${NHIS_SOURCE}`;
+  }
+  if (/archive\.org/i.test(url)) {
+    return `병원 홈페이지의 이전 저장본, ${NHIS_SOURCE}`;
+  }
+  if (/nhis\.or\.kr/i.test(url)) return NHIS_SOURCE;
+  return `공개된 의료기관 정보, ${NHIS_SOURCE}`;
+}

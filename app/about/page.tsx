@@ -42,7 +42,7 @@ export default function AboutPage() {
           <li>국민건강보험공단 검진기관 명단</li>
           <li>건강보험심사평가원 병원 정보</li>
         </ul>
-        <p className={INFO_P}>병원마다 정보를 확인한 날짜를 상세 페이지에 함께 적어 두었습니다.</p>
+        <p className={INFO_P}>병원마다 정보를 확인한 날짜를 상세 페이지에 함께 적어 두었습니다. 홈페이지가 없거나 열리지 않는 병원은 공공기관 자료로 확인하고, 상세 페이지의 출처에 그렇게 적었습니다.</p>
       </InfoSection>
 
       <InfoSection heading="조사 방법">
