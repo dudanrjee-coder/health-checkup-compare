@@ -6,7 +6,7 @@ const COOKIE_NAME = "hc_visited";
 const TOTAL_KEY = "visitors:total";
 
 /** 자정 기준을 KST로 고정한다(서버 리전과 무관하게 "오늘"이 같아야 함) */
-function todayKST(): string {
+function todayKST() {
   return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
 }
 
@@ -15,14 +15,16 @@ export async function GET() {
   const todayKey = `visitors:${today}`;
   const alreadyVisitedToday = (await cookies()).get(COOKIE_NAME)?.value === today;
 
-  let total: number | null = null;
-  let todayCount: number | null = null;
+  /** @type {number | null} */
+  let total = null;
+  /** @type {number | null} */
+  let todayCount = null;
 
   try {
     if (alreadyVisitedToday) {
       [total, todayCount] = await Promise.all([
-        kv.get<number>(TOTAL_KEY),
-        kv.get<number>(todayKey),
+        kv.get(TOTAL_KEY),
+        kv.get(todayKey),
       ]);
     } else {
       [total, todayCount] = await Promise.all([

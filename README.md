@@ -4043,7 +4043,7 @@ Vercel Hobby(무료)는 비상업적 개인 용도만 허용해 광고를 실을
 
 - **빌드:** `npm run build:cloudflare` → `out/`(2,278개 파일, 117MB. 무료 한도는 2만 개·파일당 25MiB). `npm run build`(Vercel)는 그대로 된다.
 - **방문자 수:** `functions/api/visit.js` + D1(바인딩 이름 `DB`, 표는 `migrations/0001_visitors.sql`). 비밀 키가 필요 없다. 옮기는 날 Vercel 쪽 누적 값을 `key='total'`로, 그날 값을 `key='YYYY-MM-DD'`로 넣는다.
-- **Vercel용 API**는 `app/api/visit/route.vercel.ts`다. 이름의 `.vercel.ts`는 정적 빌드에서 빼기 위한 것이다(`next.config.mjs`의 `pageExtensions`). 동작을 바꾸면 두 파일을 같이 고친다.
+- **Vercel용 API**는 `app/api/visit/route.js`다. 확장자가 `.js`인 것은 정적 빌드에서 빼기 위한 것이다(`next.config.mjs`의 `pageExtensions`). 동작을 바꾸면 두 파일을 같이 고친다.
 - **임시 주소**(`*.pages.dev`)는 `public/_headers`로 noindex 처리한다.
 - **전환(2026-12-10 14:30쯤):** `.com` 네임서버를 Cloudflare로 바꿨다. **`master`에 push하면 Cloudflare Pages가 빌드해 본 사이트에 반영한다.** `cloudflare-move` 브랜치는 `master`에 합쳤고 더 쓰지 않는다.
 - **이동 규칙:** `.com` → `www`는 Cloudflare Redirect Rule("root to www")이 한다. `.net` → `.com`은 아직 Vercel이 하므로 Vercel 프로젝트를 지우면 안 된다. 도메인 두 개의 등록처도 Vercel이다.
@@ -4058,3 +4058,4 @@ Vercel Hobby(무료)는 비상업적 개인 용도만 허용해 광고를 실을
 - **코드:** `params`와 `cookies()`는 `await`로 읽는다. `manifest.ts`·`robots.ts`·`sitemap.ts`에는 `dynamic = "force-static"`이 있어야 Cloudflare 빌드가 된다.
 - **pull 받은 뒤 `npm install`을 한 번 해야 한다.** 안 하면 옛 패키지로 돌아간다.
 - **확인한 것:** 업데이트 전후 정적 페이지 1,103개의 본문·링크·구조화 데이터·애드센스 코드가 같다. 두 서버 방식과 개발 서버에서 지도, 검색, 국가검진 스위치, 음악 버튼이 작동한다.
+- **Vercel 배포 실패와 수정:** 처음에는 API 파일 이름이 `route.vercel.ts`였는데, 로컬 빌드는 통과하고 Vercel 배포만 실패했다(`route_client-reference-manifest.js` 없음). 확장자에 점이 두 개면 Next 15가 만들지 않은 파일을 배포 목록에 적는다. `route.js`로 바꿔 해결했다. 배포 전에 `.next`의 `*.nft.json`에 적힌 파일이 모두 있는지 보면 미리 잡을 수 있다.
