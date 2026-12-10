@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CopyEmail } from "@/components/GuideDemos";
 import InfoPage, { INFO_LIST, INFO_P, InfoSection } from "@/components/InfoPage";
 import { SITE_URL } from "@/lib/site";
 
@@ -27,6 +28,21 @@ export default function AboutPage() {
           방법, 주차 정보를 찾아야 합니다. 건강검진병원.com은 이 정보를 지역별로 모아
           한눈에 비교할 수 있게 정리했습니다.
         </p>
+      </InfoSection>
+
+      <InfoSection heading="운영자 소개">
+        <p className={INFO_P}>
+          이 사이트는 병원이나 기관이 아니라 개인인 「건강검진병원.com 운영자」가
+          만들고 운영합니다. 병원마다 홈페이지를 따로 열어 보지 않아도 지역별 검진
+          정보를 비교할 수 있으면 좋겠다는 생각에서 시작했습니다.
+        </p>
+        <p className={INFO_P}>
+          특정 병원으로부터 대가를 받고 순서나 내용을 정하지 않습니다. 틀린 정보를
+          발견하셨거나 물어보실 것이 있으면 아래 이메일로 알려 주세요.
+        </p>
+        <div className="rounded-[18px] border border-slate-200 bg-white p-5">
+          <CopyEmail />
+        </div>
       </InfoSection>
 
       <InfoSection heading="담고 있는 정보">
@@ -93,13 +109,6 @@ export default function AboutPage() {
         <p className={INFO_P}>
           검진 비용과 운영 방식은 병원 사정에 따라 바뀔 수 있습니다. 예약 전에 반드시
           병원에 직접 확인해 주세요. 이 사이트는 의료 상담을 제공하지 않습니다.
-        </p>
-      </InfoSection>
-
-      <InfoSection heading="운영">
-        <p className={INFO_P}>
-          건강검진병원.com 운영자가 개인적으로 조사하고 운영합니다. 특정 병원으로부터
-          대가를 받고 순서나 내용을 정하지 않습니다.
         </p>
       </InfoSection>
     </InfoPage>
