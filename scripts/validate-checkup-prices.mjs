@@ -33,6 +33,19 @@ if (process.argv[2] === "--hash") {
 
 const REASON_CODES = [
   "notPublished", "noBasic", "publicOnly", "partial", "special", "ambiguous", "event", "outdated",
+  "discount", "source",
+];
+
+/** 이 날짜보다 먼저 정해진 금액은 쓰지 않는다(정리한 날 2026-12-10의 3년 전). 다시 정리할 때 함께 옮긴다 */
+const OLDEST_PRICE_DATE = "2023-12-10";
+
+/** 기본 패키지보다 낮은 금액을 쓰지 않은 이유 */
+const LOWER_WHY = [
+  "blood", "young", "women", "couple", "organ", // 일반 종합검진이 아닌 패키지
+  "national", "addon", // 공단검진에 이어 받거나 항목을 더하는 방식
+  "unit", // 개별 검사 단가
+  "notice", // 프로그램 페이지와 다른 안내에 적힌 금액
+  "unclear", // 종합검진인지, 누구용인지, 무엇이 들었는지 확인되지 않음
 ];
 
 /**
@@ -87,9 +100,35 @@ const weakSrc = read("lib/publicField.ts").match(/const WEAK_SOURCE = \/(.+)\/;/
 if (!weakSrc) fail("-", "lib/publicField.ts에서 WEAK_SOURCE를 찾지 못했습니다");
 const WEAK = weakSrc ? new RegExp(weakSrc[1]) : /$^/;
 
+/**
+ * note에서 **검진 금액을 어디서 봤는지** 적은 문장이 병원의 현재 홈페이지가 아닌 곳을 가리키는지 본다.
+ * 저장된 옛 화면(웨이백·스냅샷)과 심사평가원 고지 화면이 대상이다(README 5번·80번).
+ */
+const ARCHIVE = /웨이백|Wayback|스냅샷|web\.archive|검색 스니펫|검색 요약 기반|캐시된 (?:화면|페이지)/;
+function weakPriceSource(note) {
+  const sentences = (note ?? "").split(/(?<=다\.)\s+|\n+/);
+  for (const t of sentences) {
+    if (ARCHIVE.test(t) && !/국민건강보험공단/.test(t)) return t;
+    if (/심사평가원[^.]*고지 화면/.test(t) && /priceRange에 넣었다/.test(t)) return t;
+  }
+  return null;
+}
+
+/** 근거 문장을 어느 필드에서 옮겼는지 확인하고, 글자 그대로 있는지 본다 */
+const SOURCES = ["priceRange", "publicNote", "note"];
+function checkQuote(h, label, q) {
+  if (!q?.quote) return fail(h.id, `${label} 근거가 없습니다`);
+  if (!SOURCES.includes(q.source)) return fail(h.id, `${label} source가 잘못됐습니다: ${q.source}`);
+  if (!(h[q.source] ?? "").includes(q.quote))
+    fail(h.id, `${label} 근거가 ${q.source}에 글자 그대로 없습니다: ${q.quote}`);
+  if (WEAK.test(q.quote)) fail(h.id, `${label} 근거의 출처가 병원 자료가 아닙니다: ${q.quote}`);
+}
+
 /** 남·여 금액이 인용문에서 그대로 나오는지 */
 function checkPackage(id, label, pkg, source) {
-  const { name, male, female, quote } = pkg;
+  if (pkg.nameQuote && !(byId.get(id).publicNote ?? "").includes(pkg.nameQuote))
+    fail(id, `${label} nameQuote가 publicNote에 없습니다: ${pkg.nameQuote}`);
+  const { name, male, female, quote, nameQuote } = pkg;
   if (typeof quote !== "string" || !quote) return fail(id, `${label} quote가 없습니다`);
   if (!source.includes(quote)) fail(id, `${label} quote가 priceRange에 글자 그대로 없습니다: ${quote}`);
   if (WEAK.test(quote)) fail(id, `${label} quote의 출처가 병원 자료가 아닙니다`);
@@ -97,7 +136,7 @@ function checkPackage(id, label, pkg, source) {
     if (typeof name !== "string" || !name.trim()) fail(id, `${label} name이 비어 있습니다`);
     else
       for (const word of name.split(/\s+/))
-        if (word !== "/" && !quote.includes(word)) fail(id, `${label} name의 "${word}"가 quote에 없습니다`);
+        if (word !== "/" && !quote.includes(word) && !(nameQuote ?? "").includes(word)) fail(id, `${label} name의 "${word}"가 quote에 없습니다`);
   }
   if (!male && !female) return fail(id, `${label} 남·여 금액이 모두 비었습니다`);
 
@@ -154,21 +193,65 @@ for (const p of prices) {
       if (p.top[sex] && p.basic[sex] && p.top[sex].max <= p.basic[sex].min)
         fail(p.id, `상위 패키지(${sex}) 금액이 기본보다 크지 않습니다`);
   } else if (p.top !== null) fail(p.id, "top은 객체 또는 null이어야 합니다");
-  // 수면내시경 추가 금액(병원이 적어 둔 곳만)
+  const weak = weakPriceSource(h.note);
+  if (weak) fail(p.id, `검진 금액의 출처가 병원의 현재 홈페이지가 아닙니다: ${weak.slice(0, 90)}`);
+
+  // 할인: 원문에 정가와 할인가가 같이 있으면 정가를 써야 한다
+  const list = source.match(/정가 ([\d.]+)만원/g);
+  if (list && !p.discount) fail(p.id, "정가가 따로 적혀 있는데 discount 표시가 없습니다");
+  if (/할인율을 적용한/.test(source)) fail(p.id, "할인 금액만 있는 병원은 비교에 넣지 않습니다");
+  const listInQuote = p.basic.quote.match(/정가 ([\d.]+)만원/);
+  if (listInQuote && p.basic.male && p.basic.male.min !== Math.round(Number(listInQuote[1]) * 10000))
+    fail(p.id, "기본 금액이 정가와 다릅니다");
+
   if (p.sedation) {
-    const { min, max, quote } = p.sedation;
-    if (!quote || !source.includes(quote)) fail(p.id, `수면 추가 금액 quote가 priceRange에 없습니다: ${quote}`);
-    else
-      for (const won of [min, max])
-        if (!amountsIn(quote).some((a) => a.won === won))
-          fail(p.id, `수면 추가 금액 ${won}원을 quote에서 읽을 수 없습니다: ${quote}`);
+    const s = p.sedation;
+    if (!["extra", "included"].includes(s.kind)) fail(p.id, `sedation.kind가 잘못됐습니다: ${s.kind}`);
+    checkQuote(h, "수면 비용", s);
+    if (s.min !== undefined)
+      for (const won of [s.min, s.max])
+        if (!amountsIn(s.quote ?? "").some((a) => a.won === won))
+          fail(p.id, `수면 비용 ${won}원을 근거에서 읽을 수 없습니다: ${s.quote}`);
   }
-  if (!Array.isArray(p.caveats)) fail(p.id, "caveats는 배열이어야 합니다");
-  else
-    for (const c of p.caveats) {
-      if (!source.includes(c)) fail(p.id, `caveat이 priceRange에 글자 그대로 없습니다: ${c}`);
-      if (WEAK.test(c)) fail(p.id, `caveat의 출처가 병원 자료가 아닙니다: ${c}`);
+  if (p.biopsy) checkQuote(h, "조직검사 비용", p.biopsy);
+  if (p.otherNotice) checkQuote(h, "다른 안내", p.otherNotice);
+  if (p.priceDate) {
+    checkQuote(h, "금액 기준일", p.priceDate);
+    const { date, quote } = p.priceDate;
+    if (!/^\d{4}(-\d{2}){0,2}$/.test(date)) fail(p.id, `금액 기준일 형식이 잘못됐습니다: ${date}`);
+    else {
+      if (date < OLDEST_PRICE_DATE.slice(0, date.length)) fail(p.id, `금액 기준일이 3년보다 오래됐습니다: ${date}`);
+      const digits = (t) => (t.match(/\d+/g) ?? []).map(Number);
+      if (!digits(date).every((n) => digits(quote ?? "").includes(n)))
+        fail(p.id, `금액 기준일 ${date}을 근거에서 읽을 수 없습니다: ${quote}`);
     }
+  }
+
+  // 카드에 적는 말: 근거가 원문에 있고, 문장 속 숫자가 전부 근거에 있어야 한다
+  for (const n of p.notes ?? []) {
+    if (!["basic", "top", "other"].includes(n.to)) fail(p.id, `notes.to가 잘못됐습니다: ${n.to}`);
+    if (n.to === "top" && !p.top) fail(p.id, `상위 패키지가 없는데 설명이 있습니다: ${n.text}`);
+    checkQuote(h, "설명", n);
+    if (/추천|저렴|최저가|최고/.test(n.text)) fail(p.id, `쓰지 않는 말이 들어 있습니다: ${n.text}`);
+    const known = new Set(amountsIn(n.quote ?? "").map((a) => a.won));
+    for (const a of amountsIn(n.text)) if (!known.has(a.won)) fail(p.id, `설명의 ${a.won}원이 근거에 없습니다: ${n.text}`);
+  }
+
+  // 기본보다 낮은 10만원 이상 금액은 전부 왜 쓰지 않았는지 적혀 있어야 한다
+  const floor = Math.min(...[p.basic.male, p.basic.female].filter(Boolean).map((r) => r.min));
+  const spans = [...(p.lower ?? []), ...(p.sedation ? [{ ...p.sedation, why: "unit" }] : [])].flatMap((l) => {
+    if (!LOWER_WHY.includes(l.why)) fail(p.id, `lower.why가 잘못됐습니다: ${l.why}`);
+    const at = source.indexOf(l.quote);
+    if (at < 0 && l.source !== "publicNote" && l.source !== "note") fail(p.id, `lower 구절이 priceRange에 없습니다: ${l.quote}`);
+    return at < 0 ? [] : [[at, at + l.quote.length]];
+  });
+  for (const pkg of [p.basic, p.top].filter(Boolean)) {
+    const at = source.indexOf(pkg.quote);
+    spans.push([at, at + pkg.quote.length]);
+  }
+  for (const a of amountsIn(source))
+    if (a.won >= 100000 && a.won < floor && !spans.some(([from, to]) => a.at >= from && a.at < to))
+      fail(p.id, `기본(${floor}원)보다 낮은 ${a.won}원을 쓰지 않은 이유가 없습니다: …${source.slice(Math.max(0, a.at - 20), a.end)}`);
 }
 for (const h of hospitals)
   if (h.priceRange?.trim() && !seen.has(h.id)) fail(h.id, "priceRange가 있는데 분류가 없습니다");

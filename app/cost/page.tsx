@@ -18,6 +18,7 @@ import {
   verifiedYear,
   type Stat,
 } from "@/lib/checkupPrices";
+import { sidoShort } from "@/lib/detailPages";
 import { formatWon, formatWonRange } from "@/lib/formatWon";
 import { sidosWithHospitals } from "@/lib/regionStats";
 import { sidoPath } from "@/lib/sidoSlugs";
@@ -58,7 +59,7 @@ function StatCell({ stat }: { stat: Stat }) {
   return (
     <td className="px-2 py-2.5 text-right align-top tabular-nums last:pr-4 sm:px-4 sm:last:pr-5">
       <b className="block whitespace-nowrap text-[15px] text-slate-900">{formatWon(stat.median)}</b>
-      <span className="block break-keep text-[12px] leading-snug text-slate-500">
+      <span className="block whitespace-nowrap text-[11px] leading-snug tracking-tight text-slate-500 sm:text-[12px] sm:tracking-normal">
         {formatWonRange({ min: stat.low, max: stat.high })}
       </span>
     </td>
@@ -91,7 +92,7 @@ export default function CostPage() {
   const articles = READ_MORE.map(articleBySlug).filter((a): a is Article => Boolean(a));
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-slate-50 px-4 pb-16 text-[15px] leading-relaxed text-slate-900">
+    <main className="min-h-screen overflow-x-hidden break-keep bg-slate-50 px-4 pb-16 text-[15px] leading-relaxed text-slate-900">
       <div className="mx-auto flex max-w-[960px] flex-col gap-5 pt-5">
         <SiteNav />
 
@@ -136,7 +137,7 @@ export default function CostPage() {
                 <tr key={r.sido} className="border-b border-slate-100 last:border-b-0">
                   <th scope="row" className="py-2.5 pl-5 pr-2 text-left align-top font-normal">
                     <Link href={r.href} className={`${A} break-keep text-[15px] font-bold`}>
-                      {r.sido}
+                      {sidoShort(r.sido)}
                     </Link>
                     <span className="block text-[12px] tabular-nums text-slate-500">{`병원 ${r.n}곳`}</span>
                   </th>
@@ -157,7 +158,7 @@ export default function CostPage() {
               <tr className="border-t border-slate-200 bg-slate-50">
                 <th scope="row" className="py-2.5 pl-5 pr-2 text-left align-top">
                   <span className="text-[15px]">전국</span>
-                  <span className="block text-[12px] font-normal tabular-nums text-slate-500">{`병원 ${priced.length}곳`}</span>
+                  <span className="block whitespace-nowrap text-[12px] font-normal tabular-nums text-slate-500">{`병원 ${priced.length}곳`}</span>
                 </th>
                 <StatCell stat={male} />
                 <StatCell stat={female} />
@@ -198,14 +199,14 @@ export default function CostPage() {
             </p>
             <p className="m-0">
               <b>수면내시경 비용을 따로 받는 곳이 있습니다.</b>{" "}
-              {`금액 옆에 수면 비용이 별도이거나 추가된다고 적힌 병원이 ${sedation}곳입니다.`}
+              {`기본 패키지에 수면내시경 비용이 따로 붙는다고 안내한 병원이 ${sedation}곳입니다.`}
               {sedationWon &&
                 ` 추가 금액까지 적은 ${sedationWon.n}곳은 ${formatWon(sedationWon.low)}에서 ${formatWon(sedationWon.high)} 사이였습니다.`}{" "}
               아무 말이 없는 병원도 따로 받을 수 있으니 예약할 때 물어보세요.
             </p>
             <p className="m-0">
               <b>조직검사나 용종 제거도 검사 중에 더해질 수 있습니다.</b>{" "}
-              {`금액 옆에 조직검사 비용이 별도라고 적힌 병원은 ${biopsy}곳입니다.`}
+              {`조직검사 비용이 별도라고 안내한 병원은 ${biopsy}곳입니다.`}
             </p>
             <p className="m-0">
               <b>여성 금액이 더 높은 곳이 있습니다.</b>{" "}
@@ -232,14 +233,33 @@ export default function CostPage() {
               게시되지 않은 금액을 추정하거나 다른 병원 값으로 채우지 않았습니다.
             </p>
             <ul className="m-0 flex list-disc flex-col gap-1 pl-5">
-              <li>성인이 받는 일반 종합검진 가운데 병원이 기본으로 둔 패키지를 골랐습니다.</li>
               <li>
-                혈액검사만 하는 패키지, 20·30대 전용, 예비부부·여성 전용, 뇌·심장 같은
-                부위별 패키지, 채용검진은 넣지 않았습니다.
+                성인이 받는 일반 종합검진 가운데 금액이 가장 낮은 패키지를 기본 패키지로
+                삼았습니다. 이름이 실속·알뜰이어도 종합검진이면 넣었습니다.
               </li>
               <li>
-                나이나 선택 검사에 따라 금액이 범위로 적힌 곳은 낮은 쪽으로 계산했고,
-                화면에는 범위를 그대로 보여 줍니다.
+                혈액검사만 하는 패키지, 20·30대 전용, 예비부부·여성 전용, 뇌·심장 같은
+                부위별 패키지, 공단검진에 이어 받는 패키지, 채용검진은 넣지 않았습니다.
+                더 낮은 패키지가 있어도 누구를 위한 것인지, 무엇이 들었는지 알 수 없으면
+                비교에서 빼고 병원 카드에 따로 적었습니다.
+              </li>
+              <li>
+                40대도 받을 수 있는 패키지면 나이 조건이 있어도 넣고, 병원이 밝힌 나이
+                조건을 카드에 적었습니다.
+              </li>
+              <li>
+                할인 금액이 함께 안내된 곳은 정가로 비교했습니다. 할인 금액만 있고 정가를
+                알 수 없는 곳은 넣지 않았습니다.
+              </li>
+              <li>
+                금액이 정해진 지 3년이 넘은 곳(기준일이나 변경일이 2023년 12월 10일
+                전)은 넣지 않았습니다. 병원이 날짜를 적어 둔 곳은 카드에 그 날짜를 보여
+                줍니다.
+              </li>
+              <li>
+                나이나 선택 검사에 따라 한 패키지의 금액이 달라지면 범위로 보여 주고,
+                낮은 쪽으로 계산했습니다. 여러 단계의 금액을 한 줄로 묶어 적은 병원은 첫
+                단계 금액을 쓰고, 묶여 있던 범위를 카드에 적었습니다.
               </li>
               <li>{`병원이 ${MIN_SAMPLE}곳보다 적은 묶음은 중앙값을 내지 않았습니다.`}</li>
             </ul>
