@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import SeniorSiteLinks from "@/components/SeniorSiteLinks";
 import InfoPage, { INFO_ARTICLE, INFO_FINE, InfoSection } from "@/components/InfoPage";
 import { ARTICLE_GROUPS, articleBySlug, articlePath, formatArticleDate } from "@/lib/articles";
 
@@ -67,6 +68,8 @@ export default function ArticleLayout({
               지역별 국가검진 지정 병원 보기 ›
             </Link>
           </div>
+
+          <SeniorSiteLinks slug={slug} />
 
           <div className={`${INFO_FINE} flex flex-col gap-1`}>
             <p className="m-0">출처: {sources}</p>
