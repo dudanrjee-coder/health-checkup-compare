@@ -141,6 +141,9 @@ function checkPackage(id, label, pkg, source) {
   if (!male && !female) return fail(id, `${label} 남·여 금액이 모두 비었습니다`);
 
   const found = amountsIn(quote);
+  // "45세 이하는 각 5만원 차감"처럼 빼는 금액이 적혀 있으면 낮은 쪽은 뺀 값이다
+  const cut = pkg.deduct ?? 0;
+  if (cut && !found.some((a) => a.won === cut)) fail(id, `${label} 빼는 금액 ${cut}원이 quote에 없습니다`);
   const same = male && female && male.min === female.min && male.max === female.max;
   for (const [sex, range] of [["남", male], ["여", female]]) {
     if (range === null) continue;
@@ -151,7 +154,8 @@ function checkPackage(id, label, pkg, source) {
     if (range.min > range.max) fail(id, `${label} ${sex} min이 max보다 큽니다`);
     if (range.min < 10000 || range.max > 20000000) fail(id, `${label} ${sex} 금액이 상식 밖입니다: ${range.min}`);
     for (const won of new Set([range.min, range.max])) {
-      const hits = found.filter((a) => a.won === won);
+      const target = cut && won === range.min ? won + cut : won;
+      const hits = found.filter((a) => a.won === target);
       if (hits.length === 0) fail(id, `${label} ${sex} ${won}원을 quote에서 읽을 수 없습니다: ${quote}`);
       else if (!same) {
         const other = sex === "남" ? "여" : "남";

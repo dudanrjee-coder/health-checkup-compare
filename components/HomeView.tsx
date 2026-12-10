@@ -60,7 +60,7 @@ export default function HomeView() {
   const [selectedSido, setSelectedSido] = useState<Sido | null>(null);
   // 등급 필터는 단일 선택이다(라디오 버튼처럼) — null이면 "전체".
   const [selectedTier, setSelectedTier] = useState<Tier | null>(null);
-  // 기본 정렬은 가나다순(병원명 오름차순). "추천순"은 등급 우선순위 정렬이다.
+  // 기본 정렬은 가나다순(병원명 오름차순). "등급순"은 상급종합병원부터 등급 순서로 놓는 정렬이다.
   const [sortBy, setSortBy] = useState<SortOption>("name");
   const [selectedHospitalId, setSelectedHospitalId] = useState<string | null>(
     null
@@ -563,7 +563,7 @@ export default function HomeView() {
 
               {/*
                 정렬 드롭다운 — 기본값은 "가나다순"(병원명 오름차순, lib/hospitalSearch.ts의
-                SortOption "name"). "추천순"은 filterHospitals의 등급 우선순위 정렬이다.
+                SortOption "name"). "등급순"은 filterHospitals의 등급 우선순위 정렬이다.
               */}
               <select
                 aria-label="정렬 기준"
@@ -572,7 +572,7 @@ export default function HomeView() {
                 className="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               >
                 <option value="name">가나다순</option>
-                <option value="recommended">추천순</option>
+                <option value="recommended">등급순</option>
               </select>
             </div>
 

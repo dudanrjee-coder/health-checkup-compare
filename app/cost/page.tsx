@@ -32,7 +32,7 @@ import { SITE_URL } from "@/lib/site";
 const priced = pricedHospitals();
 const year = verifiedYear(priced);
 const TITLE = `지역별 건강검진 비용 비교 — 병원 ${priced.length}곳${year ? ` (${year})` : ""} | 전국 건강검진 병원`;
-const DESCRIPTION = `병원 홈페이지에 게시된 기본 종합검진 금액을 시·도별로 모았습니다. 병원 ${priced.length}곳의 남성·여성 중앙값과 금액 범위, 따로 붙는 비용을 볼 수 있습니다.`;
+const DESCRIPTION = `병원 홈페이지나 병원이 연결한 예약 페이지에 게시된 기본 종합검진 금액을 시·도별로 모았습니다. 병원 ${priced.length}곳의 남성·여성 중앙값과 금액 범위, 따로 붙는 비용을 볼 수 있습니다.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -103,8 +103,8 @@ export default function CostPage() {
             지역별 건강검진 비용
           </h1>
           <p className="m-0 max-w-[60ch] text-slate-600">
-            병원이 홈페이지에 올린 종합검진 금액 가운데 기본 패키지만 골라 지역별로
-            모았습니다. 지역을 누르면 병원마다 얼마인지, 무엇이 따로 붙는지 볼 수
+            병원 홈페이지나 병원이 연결한 예약 페이지에 올라온 종합검진 금액 가운데
+            기본 패키지만 골라 지역별로 모았습니다. 지역을 누르면 병원마다 얼마인지, 무엇이 따로 붙는지 볼 수
             있습니다.
           </p>
           <div className="mt-1 flex flex-wrap gap-1.5">
@@ -229,7 +229,7 @@ export default function CostPage() {
           <h2 className={H2}>금액을 모은 방법</h2>
           <div className={BODY}>
             <p className="m-0">
-              {`병원 홈페이지의 검진 안내와 비급여 고지에 게시된 금액을 ${formatArticleDate(span.from)}부터 ${formatArticleDate(span.to)} 사이에 확인했습니다.`}{" "}
+              {`병원 홈페이지의 검진 안내와 비급여 고지, 병원이 연결한 예약 페이지에 게시된 금액을 ${formatArticleDate(span.from)}부터 ${formatArticleDate(span.to)} 사이에 확인했습니다.`}{" "}
               게시되지 않은 금액을 추정하거나 다른 병원 값으로 채우지 않았습니다.
             </p>
             <ul className="m-0 flex list-disc flex-col gap-1 pl-5">

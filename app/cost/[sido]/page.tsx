@@ -53,7 +53,7 @@ export async function generateMetadata({
   const male = basicStat(list, "male")!;
   const female = basicStat(list, "female")!;
   const title = `${short} 건강검진 비용 비교 — 병원 ${list.length}곳${year ? ` (${year})` : ""}`;
-  const description = `${short} 병원 ${list.length}곳이 홈페이지에 게시한 기본 종합검진 금액입니다. 중앙값은 남성 ${formatWon(male.median)}, 여성 ${formatWon(female.median)}이고, 병원별 금액과 따로 붙는 비용, 전화번호를 함께 볼 수 있습니다.`.replace(/\u00a0/g, " ");
+  const description = `${short} 병원 ${list.length}곳의 기본 종합검진 금액입니다. 중앙값은 남성 ${formatWon(male.median)}, 여성 ${formatWon(female.median)}이고, 병원별 금액과 따로 붙는 비용, 전화번호를 함께 볼 수 있습니다.`.replace(/\u00a0/g, " ");
   const canonical = costPath(sido);
   return {
     title: { absolute: title },
@@ -142,7 +142,7 @@ export default async function SidoCostPage({ params }: { params: Promise<{ sido:
             {`${short} 건강검진 비용 비교`}
           </h1>
           <p className="m-0 max-w-[60ch] text-slate-600">
-            {`${sido} 병원 ${list.length}곳이 홈페이지에 올린 기본 종합검진 금액입니다. 병원마다 들어가는 검사가 다르니 검사 항목도 함께 확인하세요.`}
+            {`${sido} 병원 ${list.length}곳의 기본 종합검진 금액입니다. 병원 홈페이지나 병원이 연결한 예약 페이지에서 확인했습니다. 병원마다 들어가는 검사가 다르니 검사 항목도 함께 확인하세요.`}
           </p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             <StatPill>{`병원 ${list.length}곳`}</StatPill>

@@ -1,3 +1,4 @@
+import { publicReservationText } from "@/lib/displayMemo";
 import { Hospital } from "@/types/hospital";
 
 /**
@@ -103,7 +104,50 @@ const NEGATED_LOGIN_RE =
 /** 경로는 있는데 어디로 가는지 확인하지 못한 경우(55번 항목의 이대목동 유형) */
 const UNVERIFIED_RE = /확인하지 못|확인 불가|확인되지 않/;
 
-export type OnlineBookingState = "available" | "memberOnly" | "unverified" | "none";
+export type OnlineBookingState =
+  | "available"
+  | "listed"
+  | "memberOnly"
+  | "unverified"
+  | "none";
+
+/**
+ * 예약 방법(`reservationMethod`)이 온라인 예약을 뭐라고 적었는지 읽는다(README 81번).
+ *
+ * 상세 페이지 "예약 방법" 칸에 그대로 나오는 글이라, 카드 칩이 이 글과 다른 말을 하면
+ * 안 된다. `bookingUrl`은 비었지만 예약 방법에는 "온라인 예약(…)"이 적힌 병원이 많아
+ * 칩이 "미제공"이라고 잘못 단정했었다. 빈칸·마침표·"또는"으로 나눈 **구절마다** 본다.
+ *
+ * - `denied` 온라인 예약이 없거나, 막혀 있거나, 검진용이 아니라고 적힌 구절이 있다
+ * - `member` 온라인 예약이 있는데 로그인·회원가입이 필요하다고 적혀 있다
+ * - `listed` 온라인 예약·신청 방법이 적혀 있다
+ * - `silent` 온라인 이야기가 없다
+ */
+/** 예약·신청을 받는 온라인 수단. "온라인 상담"·"카카오톡 상담"·"온라인 문진표"는 예약이 아니다 */
+const ONLINE_WAY_RE =
+  /(온라인|인터넷|네이버|모바일|홈페이지|앱)[^/]{0,30}?(예약(?! ?(안내|문의| ?또는| ?후))|상담신청|신청 팝업)|(간편|빠른) ?예약|예약앱|앱(으로만|을 통한|\(|에서)|똑닥/;
+/** 온라인 예약을 부정하는 말. "당일예약 불가"·"전화 예약 불가"는 여기 들지 않는다 */
+const ONLINE_DENY_RE =
+  /(온라인|인터넷|네이버|홈페이지|앱)[^/]{0,60}?(예약 ?(은|은 이용)? ?불가|이용 ?불가|이용할 수 없|중단|준비 ?중|없(음|고|다|어)(?!이)|동작하지|해당하지 않|경로가 아|창구가 아|제외|진료용|진료 예약용|외래 진료 ?예약|외래 경로|외래 전용|진료 예약 전용|입력 폼이 없|예약은 불가|있지 않|항목만 있다|네이버 지도 플레이스|재진 환자의|진료예약이다|진료 상담 경로)|검진 온라인 예약은 없|진료 상담 경로|외래는 온라인/;
+/** 온라인 예약이 있다는 구절에 붙어 있어도 부정이 아닌 말 */
+const NOT_A_DENIAL_RE =
+  /(당일|전화)[^/(]{0,12}예약( 모두)? ?불가|검진 전용 (예약 )?(번호|경로·전용 전화|예약 경로·전용 전화|예약 페이지|예약 경로)[^/,]*|'반드시 [^']*/g;
+const NEEDS_LOGIN_RE = /로그인|회원가입|본인인증|회원 전용/;
+
+export function reservationOnlineState(
+  text?: string
+): "denied" | "member" | "listed" | "silent" {
+  const clauses = (text ?? "").split(/ \/ |\. | 또는 (?=홈페이지|대표|온라인|검진센터|전화|방문)/);
+  let found: "member" | "listed" | "silent" = "silent";
+  for (const raw of clauses) {
+    const clause = raw.replace(NOT_A_DENIAL_RE, "");
+    if (ONLINE_DENY_RE.test(clause)) return "denied";
+    if (!ONLINE_WAY_RE.test(clause)) continue;
+    if (!NEEDS_LOGIN_RE.test(clause)) found = "listed";
+    else if (found === "silent") found = "member";
+  }
+  return found;
+}
 
 /**
  * 온라인 예약 칩이 어느 갈래인지 정한다.
@@ -114,6 +158,11 @@ export type OnlineBookingState = "available" | "memberOnly" | "unverified" | "no
  */
 export function onlineBookingState(hospital: Hospital): OnlineBookingState {
   if (hospital.bookingUrl) return "available";
+  // 예약 방법 칸에 적힌 말이 먼저다. 거기에 온라인 이야기가 없을 때만 note를 본다.
+  const stated = reservationOnlineState(publicReservationText(hospital));
+  if (stated === "listed") return "listed";
+  if (stated === "member") return "memberOnly";
+  if (stated === "denied") return "none";
   const booking = splitNoteParagraphs(hospital.note)
     .filter((p) => p.topic === "booking")
     .filter((p) => !p.text.includes("미게시"));
@@ -214,6 +263,14 @@ export function deriveChips(hospital: Hospital): Chip[] {
           : hospital.bookingType === "자율예약"
           ? "달력에서 날짜를 골라 바로 확정합니다"
           : "예약 방식(즉시 확정/상담원 확정)은 확인하지 못했습니다",
+    });
+  } else if (onlineBookingState(hospital) === "listed") {
+    chips.push({
+      key: "online",
+      kind: "reservation",
+      active: false,
+      label: "온라인예약 (상세 안내 참고)",
+      tooltip: "병원이 온라인 예약을 안내합니다. 방법은 병원 이름을 눌러 예약 방법을 확인하세요",
     });
   } else if (onlineBookingState(hospital) === "memberOnly") {
     chips.push({

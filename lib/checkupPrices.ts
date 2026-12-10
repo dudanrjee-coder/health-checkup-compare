@@ -28,6 +28,8 @@ export interface PricePackage {
   female: Won | null;
   /** priceRange에서 그대로 옮긴 근거 구절 */
   quote: string;
+  /** "45세 이하는 5만원 차감"처럼 적힌 빼는 금액. 이때 min은 뺀 값이다 */
+  deduct?: number;
 }
 
 /** 제외 이유의 갈래 */
@@ -58,11 +60,11 @@ interface Included {
   /** 비교에는 정가를 썼고, 병원이 할인 금액을 따로 안내하는 경우 */
   discount?: true;
   /** 기본 패키지의 수면(진정)내시경 비용. 병원이 적어 둔 곳만 있고, 없으면 "모름"이다 */
-  sedation?: Evidence & { kind: "extra" | "included"; min?: number; max?: number };
+  sedation?: Evidence & { kind: "extra" | "included"; min?: number; max?: number; scope?: string };
   /** 조직검사 비용이 따로라고 병원이 적어 둔 경우 */
   biopsy?: Evidence;
   /** 병원이 금액 옆에 적은 기준일·변경일 (YYYY, YYYY-MM, YYYY-MM-DD) */
-  priceDate?: Evidence & { date: string };
+  priceDate?: Evidence & { date: string; only?: "basic" };
   /** 같은 병원의 다른 안내에 다른 금액이 적혀 있는 경우 */
   otherNotice?: Evidence;
   /** 카드에 적는 말. 무엇에 대한 말인지(to)를 함께 둔다 */
@@ -242,12 +244,12 @@ export function cardNotes(price: Included): { label: string; text: string }[] {
       label: NOTE_LABEL.basic,
       text:
         s.min !== undefined && s.max !== undefined
-          ? `수면내시경 추가 비용 ${formatWonRange({ min: s.min, max: s.max })}`
+          ? `수면내시경 추가 비용 ${formatWonRange({ min: s.min, max: s.max })}${s.scope ? `(${s.scope})` : ""}`
           : "수면내시경 비용 별도",
     });
   if (biopsy && !basic.some((t) => t.includes("조직검사"))) out.push({ label: NOTE_LABEL.basic, text: "조직검사 비용 별도" });
   for (const n of price.notes) if (n.to !== "basic") out.push({ label: NOTE_LABEL[n.to], text: n.text });
-  if (price.priceDate) out.push({ label: "금액 기준", text: formatPriceDate(price.priceDate.date) });
+  if (price.priceDate) out.push({ label: price.priceDate.only ? "기본 금액 기준" : "금액 기준", text: formatPriceDate(price.priceDate.date) });
   if (price.discount) out.push({ label: "참고", text: "정가 기준이며, 홈페이지에 할인 금액이 따로 안내돼 있음" });
   if (price.otherNotice) out.push({ label: "참고", text: "병원의 다른 안내에는 금액이 다르게 적혀 있음" });
   return out;
