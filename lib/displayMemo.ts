@@ -18,6 +18,7 @@ import { Hospital } from "@/types/hospital";
  */
 
 const RESERVATION: Record<string, string[]> = memos.reservationMethod;
+const PUBLIC_NOTE: Record<string, string[]> = memos.publicNote;
 
 /** 예약 방법 칸에 보여 줄 글. 메모뿐이면 undefined(화면은 "병원문의") */
 export function publicReservationText(
@@ -26,4 +27,25 @@ export function publicReservationText(
   let text = hospital.reservationMethod ?? "";
   for (const cut of RESERVATION[hospital.id] ?? []) text = text.replace(cut, "");
   return text.trim() || undefined;
+}
+
+/**
+ * 검진 안내 본문 문단들. 목록에 적힌 문장만 빼고 나머지는 글자 그대로다.
+ * 문장이 다 빠진 문단은 없어지고, 문단이 하나도 없으면 빈 배열이다(화면은 섹션을 안 그린다).
+ */
+export function publicNoteParagraphs(
+  hospital: Pick<Hospital, "id" | "publicNote">
+): string[] {
+  let text = hospital.publicNote ?? "";
+  for (const sentence of PUBLIC_NOTE[hospital.id] ?? []) {
+    const at = text.indexOf(sentence);
+    if (at === -1) continue;
+    // 문장과 바로 뒤 빈칸만 들어낸다. 문단 구분(줄바꿈)은 남긴다.
+    const rest = text.slice(at + sentence.length).replace(/^[ \t]+/, "");
+    text = text.slice(0, at) + rest;
+  }
+  return text
+    .split(/\n\s*\n/)
+    .map((t) => t.trim())
+    .filter(Boolean);
 }

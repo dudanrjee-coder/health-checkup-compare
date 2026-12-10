@@ -23,7 +23,7 @@ import { tierBadgeStyle } from "@/lib/tierColors";
 import BoldText from "@/components/BoldText";
 import { displayAddress } from "@/lib/displayAddress";
 import { publicFieldText } from "@/lib/publicField";
-import { publicReservationText } from "@/lib/displayMemo";
+import { publicNoteParagraphs, publicReservationText } from "@/lib/displayMemo";
 import { Hospital, hasCoords, toMapHospital } from "@/types/hospital";
 
 /**
@@ -180,10 +180,8 @@ export default async function HospitalDetailPage({
 
   // 화면용 문장(publicNote)은 note에서 방문자용 문장만 그대로 옮겨 둔 필드다.
   // 아직 만들지 않은 병원은 값이 없고, 그러면 아래 섹션이 그려지지 않는다.
-  const publicParagraphs = (hospital.publicNote ?? "")
-    .split(/\n\s*\n/)
-    .map((t) => t.trim())
-    .filter(Boolean);
+  // 조사 메모로 읽히는 문장은 여기서만 뺀다(lib/displayMemo.ts, README 81번).
+  const publicParagraphs = publicNoteParagraphs(hospital);
   // 국가검진 상자는 note 원문이 아니라 정해진 문장으로 쓴다(조사 과정 비노출).
   const national = nationalStatement(hospital);
   const extras = nationalExtras(hospital);
