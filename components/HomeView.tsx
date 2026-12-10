@@ -337,8 +337,8 @@ export default function HomeView() {
         <HeroBackdrop />
         <div className="relative mx-auto flex max-w-7xl flex-col gap-6">
           {/*
-            상단 네비게이션 — 병원 찾기(/hospitals)·검진 안내(/checkup)·이용 안내
-            (/guide) 세 항목 모두 실제 페이지로 연결된다. 항목 목록과 링크·알약·
+            상단 네비게이션 — 병원 찾기(/hospitals)·검진 비용(/cost)·검진 안내(/checkup)·
+            이용 안내(/guide) 등 모든 항목이 실제 페이지로 연결된다. 항목 목록과 링크·알약·
             현재 페이지 스타일 규칙은 components/SiteNav.tsx에 있다. 로고 텍스트와 검진예약
             버튼을 걷어낸 뒤로는 좌우에 짝이 되는 요소가 없어서, 그리드 대신
             가운데 정렬 한 줄로 둔다. 모바일에서는 nav가 통째로 비지 않도록

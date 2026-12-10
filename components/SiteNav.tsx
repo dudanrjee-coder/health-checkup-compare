@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /**
- * 상단 메뉴. 지금은 세 항목 모두 실제 페이지가 있다("비용 비교"는 데이터가 부족해
- * 뺐고, "검진 항목"은 "검진 안내"(/checkup)로 바꿨다).
+ * 상단 메뉴. 모든 항목에 실제 페이지가 있다. "검진 비용"(/cost)은 처음에 데이터가
+ * 부족해 뺐다가, 병원별 금액을 분류한 뒤 넣었다(README 80번). "검진 항목"은
+ * "검진 안내"(/checkup)로 바꿨다.
  *
  * 스타일 규칙(항목별로 자동 적용 — href만 채우면 된다):
  *  - href가 없는 항목: 글자만. 눌러도 아무 동작이 없는 순수 시각 요소다.
@@ -18,6 +19,7 @@ import { usePathname } from "next/navigation";
 const MENU: { label: string; href?: string; also?: string[] }[] = [
   // 병원 상세(/hospital/[id])도 병원 찾기에 속한다
   { label: "병원 찾기", href: "/hospitals", also: ["/hospital/"] },
+  { label: "검진 비용", href: "/cost" },
   { label: "검진 안내", href: "/checkup" },
   { label: "이용 안내", href: "/guide" },
   // 외국인용 영어 페이지(README 77번). 영어 사용자가 알아보도록 이름도 영어로 둔다

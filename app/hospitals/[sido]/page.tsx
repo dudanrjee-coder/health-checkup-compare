@@ -6,6 +6,7 @@ import SiteNav from "@/components/SiteNav";
 import SidoDistrictList, { type DistrictData } from "@/components/SidoDistrictList";
 import { DesignatedPill, TierStatPills } from "@/components/RegionBits";
 import { articlePath, basicArticles } from "@/lib/articles";
+import { costPath, hasCostPage, pricedHospitals } from "@/lib/checkupPrices";
 import { detailPath, sidoShort } from "@/lib/detailPages";
 import {
   countByTier,
@@ -102,6 +103,14 @@ export default async function SidoPage({ params }: { params: Promise<{ sido: str
               </p>
             ))}
           </div>
+          {hasCostPage(sido) && (
+            <Link
+              href={costPath(sido)}
+              className="mt-2.5 inline-block text-[14px] font-bold text-blue-600 hover:underline"
+            >
+              {`${sidoShort(sido)} 병원 ${pricedHospitals(sido).length}곳 검진 비용 비교 →`}
+            </Link>
+          )}
         </section>
         <SidoDistrictList
           districts={districts}

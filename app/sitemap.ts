@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { articlePath, publishedArticleSlugs } from "@/lib/articles";
 import { hospitals } from "@/lib/hospitals";
 import { detailPath, isIndexable } from "@/lib/detailPages";
+import { costPath, costSidos } from "@/lib/checkupPrices";
 import { sidosWithHospitals } from "@/lib/regionStats";
 import { sidoPath } from "@/lib/sidoSlugs";
 import { SITE_URL } from "@/lib/site";
@@ -61,6 +62,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...sidosWithHospitals().map((sido) => ({
       url: `${SITE_URL}${sidoPath(sido)}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    // 검진 비용: 전국 요약과 비교할 병원이 3곳 이상인 시·도(README 80번)
+    {
+      url: `${SITE_URL}/cost`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...costSidos().map((sido) => ({
+      url: `${SITE_URL}${costPath(sido)}`,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),

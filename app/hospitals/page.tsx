@@ -57,6 +57,12 @@ export default function HospitalsPage() {
           </div>
         </header>
 
+        <p className="m-0 text-[14px]">
+          <Link href="/cost" className="font-bold text-blue-600 hover:underline">
+            지역별 검진 비용 비교 보기 →
+          </Link>
+        </p>
+
         <TierLegend />
 
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3 p-0">

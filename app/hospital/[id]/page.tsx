@@ -10,7 +10,9 @@ import {
   detailPath,
   detailTitle,
   isIndexable,
+  sidoShort,
 } from "@/lib/detailPages";
+import { costPath, isOnCostPage } from "@/lib/checkupPrices";
 import { INFO_ICONS } from "@/lib/infoIcons";
 import { sidoPath } from "@/lib/sidoSlugs";
 import { splitAccessInfo } from "@/lib/noteChips";
@@ -293,6 +295,15 @@ export default async function HospitalDetailPage({
               「{EMPTY_TEXT}」는 병원 홈페이지에서 확인하지 못한 항목입니다.
               정확한 내용은 병원에 문의해 주세요.
             </p>
+            {/* 금액이 있는 병원이면 같은 시·도의 비용 비교로(README 80번) */}
+            {isOnCostPage(hospital) && (
+              <Link
+                href={costPath(sido)}
+                className="mt-2 inline-block text-sm font-medium text-blue-600 hover:underline"
+              >
+                {`${sidoShort(sido)} 지역 검진 비용 비교 보기 →`}
+              </Link>
+            )}
           </section>
 
           {/*
