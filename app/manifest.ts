@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_NAME } from "@/lib/site";
 
+// 정적 빌드(Cloudflare)에서는 Next 15부터 이 값이 있어야 한다
+export const dynamic = "force-static";
+
 /**
  * Next.js가 app/manifest.ts를 자동으로 /manifest.webmanifest로 내보내고
  * <link rel="manifest">도 알아서 <head>에 넣어준다.

@@ -4048,3 +4048,13 @@ Vercel Hobby(무료)는 비상업적 개인 용도만 허용해 광고를 실을
 - **전환(2026-12-10 14:30쯤):** `.com` 네임서버를 Cloudflare로 바꿨다. **`master`에 push하면 Cloudflare Pages가 빌드해 본 사이트에 반영한다.** `cloudflare-move` 브랜치는 `master`에 합쳤고 더 쓰지 않는다.
 - **이동 규칙:** `.com` → `www`는 Cloudflare Redirect Rule("root to www")이 한다. `.net` → `.com`은 아직 Vercel이 하므로 Vercel 프로젝트를 지우면 안 된다. 도메인 두 개의 등록처도 Vercel이다.
 - **되돌리기:** Vercel → Domains → `.com` → Nameservers → Restore Original Nameservers.
+
+### 83. 보안 업데이트 — Next.js 15 (2026-12-10)
+
+`npm audit` 취약점 17건(치명 2건)을 0건으로 줄였다. Next 14에는 더 이상 고친 버전이 나오지 않아, 알려진 문제가 모두 고쳐진 가장 낮은 버전인 15.5.29로 올렸다.
+
+- **함께 올린 것:** React 19, react-leaflet 5, ESLint 9. Tailwind 3과 TypeScript 5는 그대로다.
+- **`overrides`:** Next 안에 딸린 postcss가 옛 버전이라 `package.json`에서 우리 postcss를 쓰게 했다. Next를 올릴 때 아직 필요한지 확인한다.
+- **코드:** `params`와 `cookies()`는 `await`로 읽는다. `manifest.ts`·`robots.ts`·`sitemap.ts`에는 `dynamic = "force-static"`이 있어야 Cloudflare 빌드가 된다.
+- **pull 받은 뒤 `npm install`을 한 번 해야 한다.** 안 하면 옛 패키지로 돌아간다.
+- **확인한 것:** 업데이트 전후 정적 페이지 1,103개의 본문·링크·구조화 데이터·애드센스 코드가 같다. 두 서버 방식과 개발 서버에서 지도, 검색, 국가검진 스위치, 음악 버튼이 작동한다.

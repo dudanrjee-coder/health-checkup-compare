@@ -8,6 +8,9 @@ import { sidoPath } from "@/lib/sidoSlugs";
 import { SITE_URL } from "@/lib/site";
 import { INTL_LOCALES } from "@/lib/intlLocales";
 
+// 정적 빌드(Cloudflare)에서는 Next 15부터 이 값이 있어야 한다
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // 병원 상세 페이지. lastModified는 그 병원 정보를 마지막으로 확인한 날짜다
   // (빌드 시각을 넣으면 내용이 안 바뀌어도 매번 갱신된 것처럼 보인다).

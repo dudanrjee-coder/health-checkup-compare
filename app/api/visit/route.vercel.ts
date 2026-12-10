@@ -13,7 +13,7 @@ function todayKST(): string {
 export async function GET() {
   const today = todayKST();
   const todayKey = `visitors:${today}`;
-  const alreadyVisitedToday = cookies().get(COOKIE_NAME)?.value === today;
+  const alreadyVisitedToday = (await cookies()).get(COOKIE_NAME)?.value === today;
 
   let total: number | null = null;
   let todayCount: number | null = null;

@@ -26,8 +26,13 @@ export function generateStaticParams() {
   return INTL_LOCALES.map((lang) => ({ lang }));
 }
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
-  const locale = intlLocaleFrom(params.lang);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const locale = intlLocaleFrom(lang);
   if (!locale) return {};
   const t = INTL_LABELS[locale];
   return {
@@ -45,8 +50,9 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
   };
 }
 
-export default function IntlHome({ params }: { params: { lang: string } }) {
-  const locale = intlLocaleFrom(params.lang);
+export default async function IntlHome({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  const locale = intlLocaleFrom(lang);
   if (!locale) notFound();
   const t = INTL_LABELS[locale];
 

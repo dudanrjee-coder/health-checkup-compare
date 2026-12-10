@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import InfoPage, { INFO_LIST, INFO_P, InfoSection } from "@/components/InfoPage";
 import { SITE_URL } from "@/lib/site";
 
@@ -48,9 +49,9 @@ export default function AboutPage() {
       <InfoSection heading="조사 방법">
         <p className={INFO_P}>
           병원 한 곳을 등록할 때 아래 순서를 그대로 밟습니다. 자세한 내용은{" "}
-          <a href="/guide#source" className="text-blue-600 hover:underline">
+          <Link href="/guide#source" className="text-blue-600 hover:underline">
             이용 안내의 「정보는 이렇게 모았습니다」
-          </a>
+          </Link>
           에 적어 두었습니다.
         </p>
         <ul className={INFO_LIST}>
