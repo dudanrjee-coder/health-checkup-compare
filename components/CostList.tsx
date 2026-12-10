@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { formatWon, formatWonRange } from "@/lib/formatWon";
 import { tierBadgeStyle } from "@/lib/tierColors";
 import { Tier, TIER_LIST } from "@/types/hospital";
@@ -11,6 +11,8 @@ import { Tier, TIER_LIST } from "@/types/hospital";
  * 첫 화면(금액순·남성 기준·전체)은 서버 HTML에 전부 들어가 JS가 없어도 읽을 수 있다.
  *
  * 거르기는 항목을 지우지 않고 hidden으로 감춘다. 정렬은 순서를 바꿔 그린다.
+ * 목록이 길면 JS가 켜진 뒤에 처음 15곳만 남기고 접는다. 서버 HTML에는 접힌 것이 없어
+ * JS가 없거나 검색엔진이 읽을 때는 전부 보인다.
  * 모바일은 카드, md 이상은 같은 요소를 한 줄로 늘어놓는다(가로 스크롤 없음).
  */
 
@@ -31,7 +33,7 @@ export interface CostRow {
   male: Won | null;
   female: Won | null;
   top: { name: string | null; male: Won | null; female: Won | null } | null;
-  caveats: string[];
+  notes: { label: string; text: string }[];
 }
 
 type SortKey = "price" | "name" | "sigungu";
@@ -45,6 +47,10 @@ const SORTS: { key: SortKey; label: string }[] = [
 
 /** 중앙값을 내는 최소 병원 수(lib/checkupPrices.ts의 MIN_SAMPLE과 같다) */
 const MIN_SAMPLE = 3;
+
+/** 처음에 펼쳐 둘 병원 수. 조금 넘는 정도면 접지 않는다 */
+const PAGE = 15;
+const FOLD_FROM = 20;
 
 const byName = (a: CostRow, b: CostRow) => a.name.localeCompare(b.name, "ko");
 
@@ -83,12 +89,30 @@ function PairAmount({ male, female }: { male: Won | null; female: Won | null }) 
   );
 }
 
+/** 문장 속 금액("47만 3천원", "20만~38만원")이 줄 끝에서 갈라지지 않게 묶는다 */
+function NoteText({ text }: { text: string }) {
+  const parts = text.split(/(\d[\d,.]*만?(?:~\d[\d,.]*)?만?(?:[ \u00a0]?\d[\d,]*천?)?원)/);
+  return (
+    <>
+      {parts.map((t, i) =>
+        i % 2 === 1 ? (
+          <span key={i} className="whitespace-nowrap">
+            {t}
+          </span>
+        ) : (
+          t
+        )
+      )}
+    </>
+  );
+}
+
 function Amount({ label, value, on }: { label: string; value: Won | null; on: boolean }) {
   return (
-    <div className={`rounded-lg px-2.5 py-1.5 ${on ? "bg-blue-50" : "bg-slate-50"}`}>
+    <div className={`rounded-lg px-2.5 py-1 ${on ? "bg-blue-50" : "bg-slate-50"}`}>
       <dt className="text-[12px] text-slate-500">{label}</dt>
       <dd
-        className={`m-0 break-keep text-[15px] font-bold tabular-nums ${
+        className={`m-0 whitespace-nowrap text-[15px] font-bold tracking-tight tabular-nums ${
           on ? "text-blue-700" : "text-slate-800"
         }`}
       >
@@ -122,6 +146,10 @@ export default function CostList({ rows }: { rows: CostRow[] }) {
   const visible = (r: CostRow) =>
     (sigungu === "all" || r.sigungu === sigungu) && (tier === "all" || r.tier === tier);
   const shown = sorted.filter(visible);
+  const [folded, setFolded] = useState(false);
+  useEffect(() => setFolded(true), []);
+  const fold = folded && shown.length >= FOLD_FROM;
+  const inView = new Set((fold ? shown.slice(0, PAGE) : shown).map((r) => r.id));
   const amounts = shown.flatMap((r) => (r[sex] ? [r[sex]!.min] : []));
   const sexLabel = sex === "male" ? "남성" : "여성";
 
@@ -181,21 +209,21 @@ export default function CostList({ rows }: { rows: CostRow[] }) {
         <p className="m-0 text-[13px] text-slate-600" role="status">
           {shown.length === 0
             ? "조건에 맞는 병원이 없습니다."
-            : `${shown.length}곳을 보고 있습니다.` +
+            : `조건에 맞는 병원 ${shown.length}곳입니다.` +
               (amounts.length >= MIN_SAMPLE
                 ? ` ${sexLabel} 기본 패키지 중앙값은 ${formatWon(median(amounts))}입니다(${amounts.length}곳 기준).`
                 : "")}
         </p>
       </div>
 
-      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+      <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
         {sorted.map((r) => (
           <li
             key={r.id}
-            hidden={!visible(r)}
-            className="rounded-2xl border border-slate-200 bg-white px-4 py-3.5"
+            hidden={!inView.has(r.id)}
+            className="break-keep rounded-2xl border border-slate-200 bg-white px-4 py-3"
           >
-            <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_300px] md:items-start md:gap-5">
+            <div className="flex flex-col gap-2 md:grid md:grid-cols-[minmax(0,1fr)_300px] md:items-start md:gap-x-5">
               <div className="min-w-0">
                 <h3 className="m-0 text-base font-bold leading-snug">
                   <Link
@@ -206,7 +234,7 @@ export default function CostList({ rows }: { rows: CostRow[] }) {
                     {r.name}
                   </Link>
                 </h3>
-                <p className="m-0 mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500">
+                <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-slate-500">
                   <span
                     className="whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-bold"
                     style={tierBadgeStyle(r.tier)}
@@ -214,29 +242,20 @@ export default function CostList({ rows }: { rows: CostRow[] }) {
                     {r.tier}
                   </span>
                   <span>{r.sigungu}</span>
-                  <span>{`확인일 ${r.verifiedAt}`}</span>
+                  {r.phone && (
+                    <a
+                      href={`tel:${r.phone.replace(/[^0-9+]/g, "")}`}
+                      aria-label={`${r.name} 전화 ${r.phone}`}
+                      className="relative whitespace-nowrap py-1 font-medium text-blue-600 before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] hover:underline"
+                    >
+                      {r.phone}
+                    </a>
+                  )}
+                  <span className="whitespace-nowrap">{`확인일 ${r.verifiedAt}`}</span>
                 </p>
-                {r.phone && (
-                  <a
-                    href={`tel:${r.phone.replace(/[^0-9+]/g, "")}`}
-                    className="inline-flex min-h-[40px] items-center text-[14px] font-medium text-blue-600 hover:underline"
-                  >
-                    {`전화 ${r.phone}`}
-                  </a>
-                )}
-                {r.caveats.length > 0 && (
-                  <div className="text-[13px] leading-relaxed text-slate-600">
-                    <p className="m-0 text-slate-500">금액과 함께 적힌 내용</p>
-                    <ul className="m-0 flex list-disc flex-col gap-0.5 pl-4 [overflow-wrap:anywhere]">
-                      {r.caveats.map((c) => (
-                        <li key={c}>{c}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
               </div>
               <div className="min-w-0">
-                <p className="m-0 mb-1.5 text-[13px] font-medium text-slate-700 [overflow-wrap:anywhere]">
+                <p className="m-0 mb-1 text-[13px] font-medium text-slate-700 [overflow-wrap:anywhere]">
                   {r.basicName ?? "종합검진"}
                 </p>
                 <dl className="m-0 grid grid-cols-2 gap-1.5">
@@ -244,16 +263,35 @@ export default function CostList({ rows }: { rows: CostRow[] }) {
                   <Amount label="여성" value={r.female} on={sex === "female"} />
                 </dl>
                 {r.top && (
-                  <p className="m-0 mt-2 text-[13px] leading-relaxed text-slate-500 [overflow-wrap:anywhere]">
+                  <p className="m-0 mt-1.5 text-[13px] leading-relaxed text-slate-500 [overflow-wrap:anywhere]">
                     {`상위 패키지${r.top.name ? ` ${r.top.name}` : ""} `}
                     <PairAmount male={r.top.male} female={r.top.female} />
                   </p>
                 )}
               </div>
+              {r.notes.length > 0 && (
+                <ul className="m-0 flex list-none flex-col gap-0.5 border-t border-slate-100 p-0 pt-2 text-[13px] leading-relaxed text-slate-600 [overflow-wrap:anywhere] md:col-span-2">
+                  {r.notes.map((n) => (
+                    <li key={`${n.label}-${n.text}`}>
+                      <span className="text-slate-500">{`${n.label}: `}</span>
+                      <NoteText text={n.text} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </li>
         ))}
       </ul>
+      {fold && (
+        <button
+          type="button"
+          onClick={() => setFolded(false)}
+          className="min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 text-[14px] font-semibold text-slate-700 hover:border-slate-400 hover:bg-slate-50"
+        >
+          {`나머지 ${shown.length - PAGE}곳 더 보기`}
+        </button>
+      )}
     </>
   );
 }

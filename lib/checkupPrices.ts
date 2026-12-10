@@ -1,4 +1,5 @@
 import rawPrices from "@/data/checkup-prices.json";
+import { formatWonRange } from "@/lib/formatWon";
 import { hospitals } from "@/lib/hospitals";
 import { SIDO_SLUG } from "@/lib/sidoSlugs";
 import { Hospital, Sido, SIDO_LIST, Tier, TIER_LIST } from "@/types/hospital";
@@ -38,7 +39,15 @@ export type ReasonCode =
   | "special"
   | "ambiguous"
   | "event"
-  | "outdated";
+  | "outdated"
+  | "discount"
+  | "source";
+
+/** 원문에서 글자 그대로 옮긴 근거와 그 필드 */
+interface Evidence {
+  quote: string;
+  source: "priceRange" | "publicNote" | "note";
+}
 
 interface Included {
   id: string;
@@ -46,10 +55,18 @@ interface Included {
   sourceHash: string;
   basic: PricePackage;
   top: PricePackage | null;
-  /** 금액을 읽을 때 같이 봐야 할 말. priceRange 원문 그대로 */
-  caveats: string[];
-  /** 수면내시경을 따로 더하는 금액을 병원이 적어 둔 경우 */
-  sedation?: Won & { quote: string };
+  /** 비교에는 정가를 썼고, 병원이 할인 금액을 따로 안내하는 경우 */
+  discount?: true;
+  /** 기본 패키지의 수면(진정)내시경 비용. 병원이 적어 둔 곳만 있고, 없으면 "모름"이다 */
+  sedation?: Evidence & { kind: "extra" | "included"; min?: number; max?: number };
+  /** 조직검사 비용이 따로라고 병원이 적어 둔 경우 */
+  biopsy?: Evidence;
+  /** 병원이 금액 옆에 적은 기준일·변경일 (YYYY, YYYY-MM, YYYY-MM-DD) */
+  priceDate?: Evidence & { date: string };
+  /** 같은 병원의 다른 안내에 다른 금액이 적혀 있는 경우 */
+  otherNotice?: Evidence;
+  /** 카드에 적는 말. 무엇에 대한 말인지(to)를 함께 둔다 */
+  notes: (Evidence & { to: "basic" | "top" | "other"; text: string })[];
 }
 
 interface Excluded {
@@ -90,6 +107,8 @@ const SHOWN_REASONS: ReadonlySet<ReasonCode> = new Set<ReasonCode>([
   "ambiguous",
   "event",
   "outdated",
+  "discount",
+  "source",
 ]);
 
 /** 이 지역에서 금액은 적혀 있지만 비교표에 넣지 않은 병원 */
@@ -180,31 +199,58 @@ export function statsByDistrict(list: PricedHospital[]): GroupStat[] {
     .sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, "ko"));
 }
 
-/** 가격 안내에 수면(진정) 비용을 따로 받는다고 적은 병원 */
+/** 기본 패키지에 수면(진정)내시경 비용이 따로 붙는다고 병원이 적은 곳 */
 export function sedationExtra(list: PricedHospital[]): PricedHospital[] {
-  return list.filter(
-    (p) =>
-      p.price.sedation ||
-      p.price.caveats.some((c) => /(수면|진정)[^,]*(별도|추가)/.test(c) && !/수면비 포함/.test(c))
-  );
+  return list.filter((p) => p.price.sedation?.kind === "extra");
 }
 
-/** 가격 안내에 조직검사 비용이 따로라고 적은 병원 */
+/** 조직검사 비용이 따로라고 병원이 적은 곳 */
 export function biopsyExtra(list: PricedHospital[]): PricedHospital[] {
-  return list.filter((p) =>
-    p.price.caveats.some((c) => c.includes("조직검사") && /별도|추가/.test(c))
-  );
+  return list.filter((p) => p.price.biopsy);
 }
 
 /** 병원이 금액으로 적어 둔 수면내시경 추가 비용의 범위 */
 export function sedationRange(list: PricedHospital[]): { n: number; low: number; high: number } | null {
-  const xs = list.flatMap((p) => (p.price.sedation ? [p.price.sedation] : []));
+  const xs = sedationExtra(list).flatMap(({ price: { sedation: x } }) =>
+    x?.min !== undefined && x.max !== undefined ? [{ min: x.min, max: x.max }] : []
+  );
   if (xs.length < MIN_SAMPLE) return null;
   return {
     n: xs.length,
     low: Math.min(...xs.map((x) => x.min)),
     high: Math.max(...xs.map((x) => x.max)),
   };
+}
+
+/** "2023-12-18" → "2023년 12월 18일", "2025-01" → "2025년 1월", "2026" → "2026년" */
+function formatPriceDate(date: string): string {
+  const [y, m, d] = date.split("-").map(Number);
+  return [`${y}년`, m && `${m}월`, d && `${d}일`].filter(Boolean).join(" ");
+}
+
+const NOTE_LABEL = { basic: "기본", top: "상위", other: "다른 패키지" } as const;
+
+/** 카드의 금액 아래에 적는 줄들. 무엇에 대한 말인지를 앞에 붙인다 */
+export function cardNotes(price: Included): { label: string; text: string }[] {
+  const out: { label: string; text: string }[] = [];
+  const { sedation: s, biopsy } = price;
+  const basic = price.notes.filter((n) => n.to === "basic").map((n) => n.text);
+  out.push(...basic.map((text) => ({ label: NOTE_LABEL.basic, text })));
+  if (s?.kind === "included") out.push({ label: NOTE_LABEL.basic, text: "수면내시경 비용 포함" });
+  if (s?.kind === "extra")
+    out.push({
+      label: NOTE_LABEL.basic,
+      text:
+        s.min !== undefined && s.max !== undefined
+          ? `수면내시경 추가 비용 ${formatWonRange({ min: s.min, max: s.max })}`
+          : "수면내시경 비용 별도",
+    });
+  if (biopsy && !basic.some((t) => t.includes("조직검사"))) out.push({ label: NOTE_LABEL.basic, text: "조직검사 비용 별도" });
+  for (const n of price.notes) if (n.to !== "basic") out.push({ label: NOTE_LABEL[n.to], text: n.text });
+  if (price.priceDate) out.push({ label: "금액 기준", text: formatPriceDate(price.priceDate.date) });
+  if (price.discount) out.push({ label: "참고", text: "정가 기준이며, 홈페이지에 할인 금액이 따로 안내돼 있음" });
+  if (price.otherNotice) out.push({ label: "참고", text: "병원의 다른 안내에는 금액이 다르게 적혀 있음" });
+  return out;
 }
 
 /** 이 목록의 병원 정보를 확인한 날짜의 처음과 끝 (YYYY-MM-DD) */

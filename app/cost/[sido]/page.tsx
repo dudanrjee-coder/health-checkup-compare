@@ -8,6 +8,7 @@ import { StatPill } from "@/components/RegionBits";
 import { articlePath } from "@/lib/articles";
 import {
   basicStat,
+  cardNotes,
   costPath,
   costSidos,
   hasCostPage,
@@ -52,7 +53,7 @@ export async function generateMetadata({
   const male = basicStat(list, "male")!;
   const female = basicStat(list, "female")!;
   const title = `${short} 건강검진 비용 비교 — 병원 ${list.length}곳${year ? ` (${year})` : ""}`;
-  const description = `${short} 병원 ${list.length}곳이 홈페이지에 게시한 기본 종합검진 금액입니다. 중앙값은 남성 ${formatWon(male.median)}, 여성 ${formatWon(female.median)}이고, 병원별 금액과 따로 붙는 비용, 전화번호를 함께 볼 수 있습니다.`;
+  const description = `${short} 병원 ${list.length}곳이 홈페이지에 게시한 기본 종합검진 금액입니다. 중앙값은 남성 ${formatWon(male.median)}, 여성 ${formatWon(female.median)}이고, 병원별 금액과 따로 붙는 비용, 전화번호를 함께 볼 수 있습니다.`.replace(/\u00a0/g, " ");
   const canonical = costPath(sido);
   return {
     title: { absolute: title },
@@ -92,7 +93,7 @@ function summary(sido: Sido, list: PricedHospital[]): string[] {
   const sedation = sedationExtra(list).length;
   if (sedation > 0) {
     out.push(
-      `금액 옆에 수면 비용이 별도이거나 추가된다고 적힌 병원은 ${sedation}곳입니다. 적혀 있지 않은 병원도 따로 받을 수 있으니 예약할 때 확인하세요.`
+      `기본 패키지에 수면내시경 비용이 따로 붙는다고 안내한 병원은 ${sedation}곳입니다. 안내가 없는 병원도 따로 받을 수 있으니 예약할 때 확인하세요.`
     );
   }
   return out;
@@ -126,11 +127,11 @@ export default async function SidoCostPage({ params }: { params: Promise<{ sido:
     male: price.basic.male,
     female: price.basic.female,
     top: price.top && { name: price.top.name, male: price.top.male, female: price.top.female },
-    caveats: price.caveats,
+    notes: cardNotes(price),
   }));
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-slate-50 px-4 pb-16 text-[15px] leading-relaxed text-slate-900">
+    <main className="min-h-screen overflow-x-hidden break-keep bg-slate-50 px-4 pb-16 text-[15px] leading-relaxed text-slate-900">
       <div className="mx-auto flex max-w-[960px] flex-col gap-5 pt-5">
         <SiteNav />
 
@@ -175,7 +176,8 @@ export default async function SidoCostPage({ params }: { params: Promise<{ sido:
                       <span className="text-[13px] tabular-nums text-slate-500">{`${d.n}곳`}</span>
                     </span>
                     <span className="tabular-nums text-slate-600">
-                      {`중앙값 남 ${formatWon(d.male.median)} · 여 ${formatWon(d.female.median)}`}
+                      중앙값 <span className="whitespace-nowrap">{`남 ${formatWon(d.male.median)}`}</span> ·{" "}
+                      <span className="whitespace-nowrap">{`여 ${formatWon(d.female.median)}`}</span>
                     </span>
                   </li>
                 ))}
@@ -188,8 +190,8 @@ export default async function SidoCostPage({ params }: { params: Promise<{ sido:
           <div>
             <h2 className="m-0 text-lg font-bold">병원별 기본 종합검진 금액</h2>
             <p className="m-0 mt-1 max-w-[72ch] text-[13px] leading-relaxed text-slate-500">
-              처음에는 남성 금액이 낮은 병원부터 나옵니다. 금액이 범위로 적힌 곳은 낮은
-              쪽으로 정렬합니다. 상위 패키지는 그 병원이 금액을 공개한 종합·숙박 패키지 가운데
+              처음에는 남성 금액이 낮은 병원부터 나옵니다. 금액이 범위인 곳은 낮은 쪽으로
+              정렬하고, 할인 금액이 있어도 정가로 비교합니다. 상위 패키지는 그 병원이 금액을 공개한 종합·숙박 패키지 가운데
               금액이 높은 쪽 하나입니다. 순서는 평가가 아니고, 광고나 제휴와도 관계없습니다.
             </p>
           </div>
