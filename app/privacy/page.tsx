@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import InfoPage, { INFO_FINE, INFO_P, InfoSection } from "@/components/InfoPage";
-import { SITE_URL } from "@/lib/site";
-import { CONTACT_EMAIL } from "@/lib/useCopyEmail";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 /**
  * 개인정보처리방침. 2번(쿠키)은 app/api/visit/route.ts의 hc_visited 쿠키

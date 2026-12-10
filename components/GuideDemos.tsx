@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Tier } from "@/types/hospital";
 import { TIER_COLORS, tierBadgeStyle } from "@/lib/tierColors";
-import { CONTACT_EMAIL, useCopyEmail } from "@/lib/useCopyEmail";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { useCopyEmail } from "@/lib/useCopyEmail";
 
 /**
  * 이용 안내(/guide) 페이지의 움직이는 실연 부분. **본문 글은 서버 컴포넌트에

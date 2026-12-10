@@ -18,7 +18,7 @@ import { sidoPath } from "@/lib/sidoSlugs";
 import { splitAccessInfo } from "@/lib/noteChips";
 import { nationalExtras, nationalStatement } from "@/lib/nationalStatement";
 import { articlePath, relatedArticles } from "@/lib/articles";
-import { SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import { tierBadgeStyle } from "@/lib/tierColors";
 import BoldText from "@/components/BoldText";
 import { displayAddress } from "@/lib/displayAddress";
@@ -500,12 +500,12 @@ export default async function HospitalDetailPage({
             <p className="mt-1.5">
               정보가 다르면 알려주세요 —{" "}
               <a
-                href={`mailto:youngmukjee@gmail.com?subject=${encodeURIComponent(
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                   `[정보 정정] ${hospital.name}`
                 )}`}
                 className="text-blue-600 hover:underline"
               >
-                youngmukjee@gmail.com
+                {CONTACT_EMAIL}
               </a>
             </p>
           </section>

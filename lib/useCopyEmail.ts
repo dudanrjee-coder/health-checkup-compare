@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-/** 오류 제보·제휴 문의 이메일. 홈 화면과 이용 안내 페이지가 같이 쓴다. */
-export const CONTACT_EMAIL = "youngmukjee@gmail.com";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 /**
  * 문의 이메일 클립보드 복사. 원래 홈 화면(app/page.tsx) 안에 있던 로직을 그대로
