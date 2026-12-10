@@ -4037,7 +4037,7 @@ node scripts/build-public-note.mjs --all            # 전체 적용
 
 같은 날 사용자 결정으로 페이지 아무 곳을 눌러도 음악이 시작되던 동작을 없애고 재생 버튼으로만 시작하게 했다(`components/BgmPlayer.tsx`, `f7b7b18`).
 
-### 82. Cloudflare Pages로 옮길 준비 (2026-12-10)
+### 82. Cloudflare Pages로 이전 (2026-12-10)
 
 Vercel Hobby(무료)는 비상업적 개인 용도만 허용해 광고를 실을 수 없다. 광고를 시작하기 전에 Cloudflare Pages(무료)로 옮긴다.
 
@@ -4045,4 +4045,6 @@ Vercel Hobby(무료)는 비상업적 개인 용도만 허용해 광고를 실을
 - **방문자 수:** `functions/api/visit.js` + D1(바인딩 이름 `DB`, 표는 `migrations/0001_visitors.sql`). 비밀 키가 필요 없다. 옮기는 날 Vercel 쪽 누적 값을 `key='total'`로, 그날 값을 `key='YYYY-MM-DD'`로 넣는다.
 - **Vercel용 API**는 `app/api/visit/route.vercel.ts`다. 이름의 `.vercel.ts`는 정적 빌드에서 빼기 위한 것이다(`next.config.mjs`의 `pageExtensions`). 동작을 바꾸면 두 파일을 같이 고친다.
 - **임시 주소**(`*.pages.dev`)는 `public/_headers`로 noindex 처리한다.
-- **남은 설정(Cloudflare 화면):** `.com` → `www`, `.net` → `.com` 이동 규칙. 지금은 Vercel이 하고 있어 코드에는 없다.
+- **전환(2026-12-10 14:30쯤):** `.com` 네임서버를 Cloudflare로 바꿨다. **`master`에 push하면 Cloudflare Pages가 빌드해 본 사이트에 반영한다.** `cloudflare-move` 브랜치는 `master`에 합쳤고 더 쓰지 않는다.
+- **이동 규칙:** `.com` → `www`는 Cloudflare Redirect Rule("root to www")이 한다. `.net` → `.com`은 아직 Vercel이 하므로 Vercel 프로젝트를 지우면 안 된다. 도메인 두 개의 등록처도 Vercel이다.
+- **되돌리기:** Vercel → Domains → `.com` → Nameservers → Restore Original Nameservers.
