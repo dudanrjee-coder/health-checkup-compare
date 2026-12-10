@@ -17,6 +17,7 @@ export const INFO_ICONS = {
   address: "📍",
   reserved: "➕",
   /** 아래는 상세 페이지에만 있는 항목 */
+  reservation: "🗓️",
   duration: "⏱️",
   parking: "🅿️",
   transit: "🚌",

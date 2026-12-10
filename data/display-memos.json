@@ -1,0 +1,198 @@
+{
+ "reservationMethod": {
+  "gyeonggi-bucheon-sejong": [
+   ", 확정 방식은 확인하지 못함"
+  ],
+  "gyeongnam-masan-medical-center": [
+   ", 홈페이지에 프로그램별 '예약하기' 버튼이 있으나 이후 단계는 확인하지 못해 온라인 예약의 실제 방식(자율예약/예약신청)은 판단하지 못했다"
+  ],
+  "ulsan-boram-hospital": [
+   "(검진 전용 예약 번호는 확인 안 됨)"
+  ],
+  "wonju-yonsei-hospital": [
+   ", 검진센터 전용 번호는 별도로 확인 안 됨"
+  ],
+  "wonju-jung-hospital": [
+   "(신청 폼 내용은 확인 못함)"
+  ],
+  "asan-sindosi-ijin-hospital": [
+   ", 자율예약/예약신청 구분은 미확인"
+  ],
+  "suwon-bedesda-rehab-hospital": [
+   " — 외부 의료정보사이트 기준, 공식 홈페이지 원문에서는 확인 못함"
+  ],
+  "anyang-bombit-hospital": [
+   "(건강검진 절차 안내 기준)"
+  ],
+  "suwon-samsunggrand-hospital": [
+   ". 온라인 예약 경로는 확인되지 않음(온라인 상담 게시판만 있음)"
+  ],
+  "hanam-saesol-childrens-hospital": [
+   " (날짜·시간을 직접 선택하는 자율예약 캘린더는 확인되지 않음)"
+  ],
+  "bucheon-saeul-hospital": [
+   " — 공식 홈페이지를 찾지 못해 검진센터 전용 예약 채널 확인 불가"
+  ],
+  "seongnam-sarang-hospital": [
+   "(접속 확인 못함, note 참고)"
+  ],
+  "namyangju-samsungbarun-hospital": [
+   ", 대표번호로 추정, 검진 전용 번호 확인 못함"
+  ],
+  "seongnam-sungmowil-hospital": [
+   "는 있으나 실제 폼 구조 확인 못함"
+  ],
+  "pyeongtaek-sungsimjungang-hospital": [
+   "(접속 확인 못해 방식 판별 불가)"
+  ],
+  "suwon-saintmary-womens-hospital": [
+   "(폼인지 상담채팅인지 확인 못함)"
+  ],
+  "suwon-icomfy-hospital": [
+   "해 실제 항목 확인 못함"
+  ],
+  "osan-sejong-hospital": [
+   ", 지역번호 없는 전국대표번호 체계, HIRA 등록은 031-1670-8971"
+  ],
+  "icheon-fatima-hospital": [
+   " 표기"
+  ],
+  "uijeongbu-stpeter-hospital": [
+   "(실제 흐름 미확인)"
+  ],
+  "bucheon-inbone-hospital": [
+   "(실제 입력 항목 미확인)"
+  ],
+  "paju-inbon-hospital": [
+   "(진료 전반 예약으로 보이며 검진 전용 여부 미확인)"
+  ],
+  "suwon-js-hospital": [
+   "(자율예약/예약신청 미확인)"
+  ],
+  "hanam-cheongbong-hospital": [
+   ", 검진 전용 예약 번호는 확인 안 됨"
+  ],
+  "pyeongtaek-woori-hospital": [
+   "도 있으나 실제 입력폼은 확인하지 못함"
+  ],
+  "namyangju-hyeseong-hospital": [
+   ", 온라인 예약 링크 존재하나 실제 방식은 접속 확인 불가로 미확인"
+  ],
+  "gimpo-hismedi-hospital": [
+   ". 온라인예약(reservationAll.asp)은 접속 시 회원 이용약관 동의 화면만 나와 회원가입이 필요한 경로로 판단, 비회원이 쓸 수 있는 예약 경로는 확인 안 됨"
+  ],
+  "hwaseong-hope-hospital": [
+   ". 온라인 예약 경로는 홈페이지에서 확인되지 않음(전화예약만 가능)"
+  ],
+  "namyangju-hero-hospital": [
+   "(/location)"
+  ],
+  "osan-joeun-hospital": [
+   ", 국민건강보험공단 검진기관 정보 기준"
+  ],
+  "ansan-hanbit-womens-hospital": [
+   ", 검진 전용 번호 확인 안 됨",
+   " — 온라인 예약 경로는 확인 못함"
+  ],
+  "anseong-heoripyeonhan-hospital": [
+   " — 온라인 예약 경로는 확인 못함"
+  ],
+  "ulsan-childrens-hospital": [
+   "확인 필요(공식 홈페이지를 찾지 못해 예약 경로를 확인하지 못함)"
+  ],
+  "ulsan-haetsal-childrens-hospital": [
+   "확인 필요(공식 홈페이지를 찾지 못해 예약 경로를 확인하지 못함)"
+  ],
+  "gwangju-bitgoeul-sun-hospital": [
+   ". 공단 예약방법란의 모바일 앱·홈페이지·전화·현장접수가 전부 미등록이고 온라인 예약 경로도 확인되지 않음"
+  ],
+  "gwangju-hanil-hospital": [
+   ". 공식 홈페이지가 없어 예약 방법을 확인하지 못함"
+  ],
+  "gwangju-somang-hanaro-hospital": [
+   ". 공식 홈페이지를 찾지 못해 예약 방법을 확인하지 못함"
+  ],
+  "gwangju-moa-womens-hospital": [
+   ". 공식 홈페이지를 찾지 못해 예약 방법을 확인하지 못함"
+  ],
+  "daegu-seongseo-hospital": [
+   "확인 필요 — 공식 홈페이지가 없어 예약 경로를 확인하지 못함"
+  ],
+  "daegu-jincheon-silla-hospital": [
+   "확인 필요 — 공식 홈페이지가 없어 예약 경로를 확인하지 못함"
+  ],
+  "daegu-yeollin-jungang-hospital": [
+   "확인 필요 — 공식 홈페이지가 없어 예약 경로를 확인하지 못함"
+  ],
+  "daegu-hangaram-hospital": [
+   "확인 필요 — 공식 홈페이지가 없어 예약 경로를 확인하지 못함"
+  ],
+  "daegu-w-women-hospital": [
+   "확인 필요 — 공식 홈페이지를 찾지 못해 예약 경로를 확인하지 못함"
+  ],
+  "daegu-woori-hospital": [
+   "확인 필요 — ",
+   "로 추정되나 명시된 예약 경로를 찾지 못함"
+  ],
+  "daegu-gyeongsang-hospital": [
+   "확인 필요 — ",
+   "로 추정되나 명시된 예약 경로를 찾지 못함"
+  ],
+  "daegu-haengbokhan-hospital": [
+   "확인 필요 — 전화(053-210-8000) 외에 예약 안내 페이지를 사이트 전수에서 찾지 못함"
+  ],
+  "daegu-kmadi-hospital": [
+   "확인 필요 — 전화(053-341-0119) 외에 예약 안내나 온라인 예약 경로를 사이트에서 찾지 못함"
+  ],
+  "daegu-keunsarang-hospital": [
+   "확인 필요 — 홈페이지에 예약 안내가 없어 전화(053-951-9119)로 추정되나 명시된 경로를 찾지 못함"
+  ],
+  "daegu-kang-hospital": [
+   "확인 필요 — 홈페이지의 예약 안내는 입원예약(053-350-5012)뿐이고 검진 예약 경로를 찾지 못함"
+  ],
+  "daegu-thephil-hospital": [
+   "폼이 렌더링되지 않아 "
+  ],
+  "daegu-chamtunteun-hospital": [
+   " — 공단검진 페이지에 세 경로가 모두 명시돼 있음"
+  ],
+  "incheon-ildeung-hospital": [
+   "이며 검진 예약 가능 여부는 확인 못 함"
+  ],
+  "incheon-ain-hospital": [
+   ", 확정 방식은 확인하지 못함"
+  ],
+  "incheon-godbaro-hospital": [
+   ", 확정 방식은 확인하지 못함"
+  ],
+  "busan-kyunghee-hospital-janglim": [
+   ". 검진 예약 방법은 공식 홈페이지가 확인되지 않아 미확인"
+  ],
+  "busan-haengbokhan-hospital-jeonpo": [
+   ". 검진 예약 방법은 공식 홈페이지가 확인되지 않아 미확인"
+  ],
+  "busan-bareungil-hospital": [
+   ". 검진 예약 방법은 공식 홈페이지가 확인되지 않아 미확인"
+  ],
+  "busan-centum-sokpyeonhan-hospital": [
+   ". 검진 예약 방법은 공식 홈페이지가 확인되지 않아 미확인"
+  ],
+  "busan-hanse-hospital": [
+   ". 검진 예약 방법은 공식 홈페이지가 확인되지 않아 미확인"
+  ],
+  "busan-ilgwang-childrens-hospital": [
+   ". 성인 국가건강검진 예약 방법은 공식 홈페이지가 확인되지 않아 미확인"
+  ],
+  "busan-minam-hospital": [
+   "(검진 항목 유무는 확인 못 함)"
+  ],
+  "busan-keunsol-2-hospital": [
+   ", 홈페이지 표기 그대로"
+  ],
+  "seoul-hosan-womens-hospital": [
+   ", 여성암 검진 페이지 '예약' 표기",
+   "(여성암 검진·여성암 종합검진 페이지)"
+  ]
+ },
+ "publicNote": {}
+}

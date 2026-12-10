@@ -23,6 +23,7 @@ import { tierBadgeStyle } from "@/lib/tierColors";
 import BoldText from "@/components/BoldText";
 import { displayAddress } from "@/lib/displayAddress";
 import { publicFieldText } from "@/lib/publicField";
+import { publicReservationText } from "@/lib/displayMemo";
 import { Hospital, hasCoords, toMapHospital } from "@/types/hospital";
 
 /**
@@ -55,6 +56,42 @@ function findHospital(id: string): Hospital | undefined {
   return hospitals.find((h) => h.id === id);
 }
 
+/**
+ * 검진 정보 표에 실제로 나가는 값. **표와 메타 설명이 같은 값을 본다** — 따로 계산하면
+ * 표에는 "병원문의"인 항목을 메타 설명이 있다고 말하게 된다(README 81번).
+ */
+function displayFields(hospital: Hospital) {
+  // 주차·교통은 accessInfo 한 필드에 합쳐져 있다. 카드와 같은 함수로 나눠야
+  // 두 화면이 같은 문장을 같은 칸에 넣는다.
+  const { parking, transit } = splitAccessInfo(
+    publicFieldText(hospital.accessInfo)
+  );
+  return {
+    reservation: publicReservationText(hospital),
+    price: publicFieldText(hospital.priceRange),
+    result: publicFieldText(hospital.resultNotice),
+    duration: hospital.examDuration,
+    meal: publicFieldText(hospital.mealProvided),
+    parking,
+    transit,
+  };
+}
+
+/** 메타 설명의 마지막 문장. 표에 값이 있는 항목만 말한다. 목적격 조사는 마지막 낱말에 맞춘다. */
+function descriptionItems(hospital: Hospital): string {
+  const f = displayFields(hospital);
+  const items: [string, string | undefined, "을" | "를"][] = [
+    ["검진비용", f.price, "을"],
+    ["결과통보", f.result, "를"],
+    ["주차", f.parking, "를"],
+    ["교통", f.transit, "을"],
+    ["예약 방법", f.reservation, "을"],
+  ];
+  const filled = items.filter(([, value]) => value && value.trim());
+  if (filled.length === 0) return "주소와 전화번호를";
+  return filled.map(([label]) => label).join("·") + filled[filled.length - 1][2];
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -73,7 +110,7 @@ export async function generateMetadata({
         : "국가건강검진 지정 여부 미확인";
 
   const title = detailTitle(hospital);
-  const description = `${sido} ${sigungu} ${hospital.tier}, ${designation}. ${hospital.name}의 검진비용·결과통보·주차·교통·예약 방법을 한눈에 확인하세요.`;
+  const description = `${sido} ${sigungu} ${hospital.tier}, ${designation}. ${hospital.name}의 ${descriptionItems(hospital)} 한눈에 확인하세요.`;
   const canonical = detailPath(hospital.id);
 
   return {
@@ -139,11 +176,7 @@ export default async function HospitalDetailPage({
   if (!hospital) notFound();
 
   const { sido, sigungu } = hospital.region;
-  // 주차·교통은 accessInfo 한 필드에 합쳐져 있다. 카드와 같은 함수로 나눠야
-  // 두 화면이 같은 문장을 같은 칸에 넣는다.
-  const { parking, transit } = splitAccessInfo(
-    publicFieldText(hospital.accessInfo)
-  );
+  const fields = displayFields(hospital);
 
   // 화면용 문장(publicNote)은 note에서 방문자용 문장만 그대로 옮겨 둔 필드다.
   // 아직 만들지 않은 병원은 값이 없고, 그러면 아래 섹션이 그려지지 않는다.
@@ -266,30 +299,37 @@ export default async function HospitalDetailPage({
               검진 정보
             </h2>
             <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+              {/* 예약 방법이 먼저다 — 방문자가 가장 먼저 해야 할 일이다(README 81번).
+                  번호별 용도·상담 시간·온라인 가능 여부가 들어 있어 위의 전화 버튼과 다르다. */}
+              <InfoRow
+                icon={INFO_ICONS.reservation}
+                label="예약 방법"
+                value={fields.reservation}
+              />
               <InfoRow
                 icon={INFO_ICONS.price}
                 label="검진비용"
-                value={publicFieldText(hospital.priceRange)}
+                value={fields.price}
               />
               <InfoRow
                 icon={INFO_ICONS.result}
                 label="결과통보"
-                value={publicFieldText(hospital.resultNotice)}
+                value={fields.result}
               />
               {/* 검진 소요시간은 examDuration 필드다. waitingPeriod("예약 대기
                   기간")와는 다른 개념이라 섞어 쓰지 않는다. */}
               <InfoRow
                 icon={INFO_ICONS.duration}
                 label="소요시간"
-                value={hospital.examDuration}
+                value={fields.duration}
               />
               <InfoRow
                 icon={INFO_ICONS.meal}
                 label="식사제공"
-                value={publicFieldText(hospital.mealProvided)}
+                value={fields.meal}
               />
-              <InfoRow icon={INFO_ICONS.parking} label="주차" value={parking} />
-              <InfoRow icon={INFO_ICONS.transit} label="교통" value={transit} />
+              <InfoRow icon={INFO_ICONS.parking} label="주차" value={fields.parking} />
+              <InfoRow icon={INFO_ICONS.transit} label="교통" value={fields.transit} />
             </dl>
             <p className="mt-2 text-xs leading-relaxed text-slate-400">
               「{EMPTY_TEXT}」는 병원 홈페이지에서 확인하지 못한 항목입니다.
