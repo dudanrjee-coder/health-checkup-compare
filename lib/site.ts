@@ -17,4 +17,4 @@ export const CONTACT_EMAIL = "cspjym2024@gmail.com";
  * **비어 있으면 연결 상자가 화면에 아예 안 나온다.** 그 사이트를 공개한 뒤에 여기에 주소를
  * 넣으면(끝에 / 없이) 아래 글들에 상자가 나타난다. README 84번.
  */
-export const SENIOR_SITE_URL = process.env.NEXT_PUBLIC_SENIOR_SITE_URL ?? "";
+export const SENIOR_SITE_URL = process.env.NEXT_PUBLIC_SENIOR_SITE_URL ?? "https://xn--jj0bp0t0rhy0cwub5yi.com";
