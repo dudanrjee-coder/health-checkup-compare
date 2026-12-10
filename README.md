@@ -4036,3 +4036,13 @@ node scripts/build-public-note.mjs --all            # 전체 적용
 #### 배경음악
 
 같은 날 사용자 결정으로 페이지 아무 곳을 눌러도 음악이 시작되던 동작을 없애고 재생 버튼으로만 시작하게 했다(`components/BgmPlayer.tsx`, `f7b7b18`).
+
+### 82. Cloudflare Pages로 옮길 준비 (2026-12-10)
+
+Vercel Hobby(무료)는 비상업적 개인 용도만 허용해 광고를 실을 수 없다. 광고를 시작하기 전에 Cloudflare Pages(무료)로 옮긴다.
+
+- **빌드:** `npm run build:cloudflare` → `out/`(2,278개 파일, 117MB. 무료 한도는 2만 개·파일당 25MiB). `npm run build`(Vercel)는 그대로 된다.
+- **방문자 수:** `functions/api/visit.js` + D1(바인딩 이름 `DB`, 표는 `migrations/0001_visitors.sql`). 비밀 키가 필요 없다. 옮기는 날 Vercel 쪽 누적 값을 `key='total'`로, 그날 값을 `key='YYYY-MM-DD'`로 넣는다.
+- **Vercel용 API**는 `app/api/visit/route.vercel.ts`다. 이름의 `.vercel.ts`는 정적 빌드에서 빼기 위한 것이다(`next.config.mjs`의 `pageExtensions`). 동작을 바꾸면 두 파일을 같이 고친다.
+- **임시 주소**(`*.pages.dev`)는 `public/_headers`로 noindex 처리한다.
+- **남은 설정(Cloudflare 화면):** `.com` → `www`, `.net` → `.com` 이동 규칙. 지금은 Vercel이 하고 있어 코드에는 없다.

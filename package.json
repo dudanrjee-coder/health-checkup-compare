@@ -7,7 +7,8 @@
     "prebuild": "node scripts/check-display-memos.mjs && node scripts/validate-checkup-prices.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:cloudflare": "npm run prebuild && DEPLOY_TARGET=cloudflare next build"
   },
   "dependencies": {
     "@vercel/kv": "^3.0.0",

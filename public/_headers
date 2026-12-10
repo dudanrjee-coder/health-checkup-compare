@@ -1,0 +1,5 @@
+# Cloudflare Pages 전용. 임시 주소(*.pages.dev)가 검색에 잡혀 본 사이트와 겹치지 않게 한다.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
