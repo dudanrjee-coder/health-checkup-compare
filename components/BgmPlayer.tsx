@@ -164,7 +164,6 @@ export default function BgmPlayer({ className = "" }: { className?: string }) {
   const rootRef = useRef<HTMLButtonElement | null>(null);
 
   const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
   /** 지금 몇 번째 곡인지. 처음 재생은 항상 0번(1번 곡)에서 시작한다. */
   const [trackIndex, setTrackIndex] = useState(0);
   /**
@@ -173,8 +172,6 @@ export default function BgmPlayer({ className = "" }: { className?: string }) {
    * 자동 전환일 때만 true다.
    */
   const advancingRef = useRef(false);
-  // 문서 클릭 리스너가 state 갱신을 기다리지 않고 바로 볼 수 있어야 한다.
-  const startedRef = useRef(false);
 
   const stopLoop = useCallback(() => {
     if (frameRef.current !== null) {
@@ -414,23 +411,10 @@ export default function BgmPlayer({ className = "" }: { className?: string }) {
   }, []);
 
   /**
-   * 재생 버튼을 못 보고 지나치는 사람을 위해, 첫 재생 전에는 페이지
-   * 아무 곳이나 클릭해도 음악이 시작된다. 클릭 자체는 가로채지 않으므로
-   * 검색·필터 같은 원래 동작은 그대로 일어난다. 한 번 시작되면 이 리스너는
-   * 사라져서, 이후의 클릭은 음악에 아무 영향도 주지 않는다.
+   * **음악은 이 버튼을 눌렀을 때만 시작한다.** 예전에는 첫 재생 전에 페이지
+   * 아무 곳이나 클릭해도 시작됐는데, 검색하려고 누른 방문자에게 갑자기 소리가
+   * 나는 문제가 있어 그 문서 클릭 리스너를 없앴다(2026-12-10 사용자 지시).
    */
-  useEffect(() => {
-    if (started) return;
-
-    const handleFirstClick = () => {
-      if (startedRef.current) return;
-      startPlayback();
-    };
-
-    document.addEventListener("click", handleFirstClick);
-    return () => document.removeEventListener("click", handleFirstClick);
-  }, [started, startPlayback]);
-
   function handleToggle() {
     const audio = audioRef.current;
     if (!audio) return;
@@ -447,8 +431,6 @@ export default function BgmPlayer({ className = "" }: { className?: string }) {
    * 클릭 시점에 미리 감추면, 재생이 막혔을 때 누를 곳이 사라져 버린다.
    */
   function handlePlay() {
-    startedRef.current = true;
-    setStarted(true);
     setPlaying(true);
     playingRef.current = true;
     stopLoop();
