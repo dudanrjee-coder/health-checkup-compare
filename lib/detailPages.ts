@@ -1,6 +1,9 @@
+import { sidoShort } from "@/lib/detailPath";
 import { hospitals } from "@/lib/hospitals";
 import { splitAccessInfo } from "@/lib/noteChips";
-import { Hospital, Sido } from "@/types/hospital";
+import { Hospital } from "@/types/hospital";
+
+export { detailPath, sidoShort } from "@/lib/detailPath";
 
 /**
  * 상세 페이지(`/hospital/[id]`)가 만들어져 있는 병원 id 목록.
@@ -20,11 +23,6 @@ const DETAIL_PAGE_ID_SET: ReadonlySet<string> = new Set(DETAIL_PAGE_IDS);
 /** 이 병원에 상세 페이지가 있는지. 카드가 링크를 붙일지 정할 때 쓴다. */
 export function hasDetailPage(id: string): boolean {
   return DETAIL_PAGE_ID_SET.has(id);
-}
-
-/** 상세 페이지 경로. 링크를 만드는 곳이 여러 군데라 문자열을 흩지 않는다. */
-export function detailPath(id: string): string {
-  return `/hospital/${id}`;
 }
 
 /**
@@ -57,39 +55,9 @@ export function isIndexable(hospital: Hospital): boolean {
   return count >= 2;
 }
 
-/**
- * 제목에 넣는 시·도 약칭. Record<Sido, …>라 시·도가 늘면 컴파일 단계에서 걸린다.
- * 전남광주통합특별시는 제목용으로 "전남광주"를 쓴다. README 9번의 공식 약칭은
- * "광주특별시"지만, 순천·광양 같은 옛 전남 지역 병원 제목에 "광주"만 붙으면
- * 오해를 부를 수 있어 제목에서만 이 표기를 쓴다(공식 약칭 규칙은 그대로).
- */
-const SIDO_SHORT: Record<Sido, string> = {
-  서울특별시: "서울",
-  부산광역시: "부산",
-  대구광역시: "대구",
-  인천광역시: "인천",
-  전남광주통합특별시: "전남광주",
-  대전광역시: "대전",
-  울산광역시: "울산",
-  세종특별자치시: "세종",
-  경기도: "경기",
-  강원특별자치도: "강원",
-  충청북도: "충북",
-  충청남도: "충남",
-  전북특별자치도: "전북",
-  경상북도: "경북",
-  경상남도: "경남",
-  제주특별자치도: "제주",
-};
-
-/** 시·도 약칭(예: 충청북도 → 충북). 병원 찾기 페이지의 지도 링크 문구도 쓴다. */
-export function sidoShort(sido: Sido): string {
-  return SIDO_SHORT[sido];
-}
-
 /** 제목용 지역 표기. 예: "인천 남동구". 시군구가 없으면 시·도 약칭만. */
 export function regionLabel(hospital: Hospital): string {
-  const short = SIDO_SHORT[hospital.region.sido];
+  const short = sidoShort(hospital.region.sido);
   const sigungu = hospital.region.sigungu?.trim();
   return sigungu ? `${short} ${sigungu}` : short;
 }

@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 const COUNT_UP_MS = 900;
 
 interface HeroStatValueProps {
-  /** 실제 데이터에서 계산된 최종값. 하드코딩하지 않는다(lib/hospitals.ts의 getHeaderStats). */
+  /** 실제 데이터에서 계산된 최종값. 하드코딩하지 않는다(lib/hospitalSearch.ts의 getHeaderStats). */
   value: number;
 }
 

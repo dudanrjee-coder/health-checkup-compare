@@ -9,7 +9,7 @@ interface TierFilterProps {
   selected: Tier | null;
   onSelect: (tier: Tier) => void;
   tiersWithData: Set<Tier>;
-  /** 버튼 옆에 표시할 실제 개수(hospitals.json 기준, lib/hospitals.ts의 getTierCounts) */
+  /** 버튼 옆에 표시할 실제 개수(hospitals.json 기준, lib/hospitalSearch.ts의 getTierCounts) */
   tierCounts: Record<Tier, number>;
   /** "전체" 버튼에 표시할 합계(tierCounts 총합) */
   allCount: number;

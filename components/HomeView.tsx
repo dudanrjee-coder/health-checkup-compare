@@ -17,8 +17,7 @@ import SiteNav from "@/components/SiteNav";
 import { CONTACT_EMAIL, useCopyEmail } from "@/lib/useCopyEmail";
 import { sidoFromSlug, sidoPath } from "@/lib/sidoSlugs";
 import { articlePath, articlesByRecency } from "@/lib/articles";
-import { sidoShort } from "@/lib/detailPages";
-import { sidosWithHospitals } from "@/lib/regionStats";
+import { sidoShort } from "@/lib/detailPath";
 import BgmPlayer from "@/components/BgmPlayer";
 import HeroVideo from "@/components/HeroVideo";
 import HeroBackdrop from "@/components/HeroBackdrop";
@@ -29,7 +28,7 @@ import HospitalCardChips from "@/components/HospitalCardChips";
 import SearchBox from "@/components/SearchBox";
 import DateTimeClock from "@/components/DateTimeClock";
 import VisitorCounter from "@/components/VisitorCounter";
-import { hasCoords, Sido, Tier, TIER_LIST } from "@/types/hospital";
+import { hasCoords, Sido, SIDO_LIST, Tier, TIER_LIST } from "@/types/hospital";
 import {
   filterHospitals,
   findUniqueSidoMatch,
@@ -38,7 +37,7 @@ import {
   getTierCounts,
   getTiersWithData,
   SortOption,
-} from "@/lib/hospitals";
+} from "@/lib/hospitalSearch";
 
 /**
  * 홈에 거는 검진 안내 글 4편. 글에 작성일 필드가 없어 "최신순"을 만들 수 없으므로
@@ -47,7 +46,8 @@ import {
 const HOME_ARTICLES = articlesByRecency().slice(0, 4);
 
 /** 홈에 거는 시·도 링크 — 병원이 한 곳이라도 있는 시·도만 */
-const HOME_SIDOS = sidosWithHospitals();
+const SIDOS_WITH_DATA = getSidosWithData();
+const HOME_SIDOS = SIDO_LIST.filter((sido) => SIDOS_WITH_DATA.has(sido));
 
 /** 유휴 자동 순환이 도는 등급 필터 순서. null은 "전체"다. */
 const IDLE_CYCLE_SEQUENCE: (Tier | null)[] = [null, ...TIER_LIST];
@@ -548,7 +548,7 @@ export default function HomeView() {
               </p>
 
               {/*
-                정렬 드롭다운 — 기본값은 "가나다순"(병원명 오름차순, lib/hospitals.ts의
+                정렬 드롭다운 — 기본값은 "가나다순"(병원명 오름차순, lib/hospitalSearch.ts의
                 SortOption "name"). "추천순"은 filterHospitals의 등급 우선순위 정렬이다.
               */}
               <select

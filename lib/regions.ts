@@ -1,5 +1,5 @@
-import { hasCoords, Sido } from "@/types/hospital";
-import { hospitals } from "@/lib/hospitals";
+import bounds from "@/data/hospitals.json?bounds";
+import { Sido } from "@/types/hospital";
 
 export interface MapView {
   center: [number, number];
@@ -24,23 +24,10 @@ export const NATIONWIDE_VIEW: MapView = {
  * 구간에서 보이던 범위와 같고, 병원이 늘어도 따라 넓어진다. 값이 상수라
  * 등급 필터가 바뀌어도 결과가 변하지 않는다 — 이것이 순환 중 줌이 고정되는 근거다.
  */
-export const NATIONWIDE_BOUNDS: [[number, number], [number, number]] = (() => {
-  const coords = hospitals.filter(hasCoords);
+export const NATIONWIDE_BOUNDS: [[number, number], [number, number]] =
+  // 빌드할 때 계산한 값이다(lib/clientData.ts의 coordsBounds).
   // 데이터가 비어 있는 경우(이론상)엔 기존 전국 뷰 중심을 그대로 쓴다.
-  if (!coords.length) {
-    const [lat, lng] = NATIONWIDE_VIEW.center;
-    return [
-      [lat, lng],
-      [lat, lng],
-    ];
-  }
-  const lats = coords.map((h) => h.lat);
-  const lngs = coords.map((h) => h.lng);
-  return [
-    [Math.min(...lats), Math.min(...lngs)],
-    [Math.max(...lats), Math.max(...lngs)],
-  ];
-})();
+  bounds ?? [NATIONWIDE_VIEW.center, NATIONWIDE_VIEW.center];
 
 /**
  * 시/도를 선택했는데 그 지역에 좌표가 등록된 병원이 아직 없을 때

@@ -131,6 +131,8 @@ export function toMapHospital(hospital: MappableHospital): MapHospital {
   };
 }
 
-export function hasCoords(hospital: Hospital): hospital is MappableHospital {
+export function hasCoords<T extends Pick<Hospital, "lat" | "lng">>(
+  hospital: T
+): hospital is T & { lat: number; lng: number } {
   return typeof hospital.lat === "number" && typeof hospital.lng === "number";
 }

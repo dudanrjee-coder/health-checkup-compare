@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { Hospital } from "@/types/hospital";
-import { Chip, deriveChips, splitAccessInfo } from "@/lib/noteChips";
-import { detailPath, hasDetailPage } from "@/lib/detailPages";
+import type { CardHospital } from "@/lib/clientData";
+import type { Chip } from "@/lib/noteChips";
+import { detailPath } from "@/lib/detailPath";
 import BoldText from "@/components/BoldText";
 import { displayAddress } from "@/lib/displayAddress";
-import { publicFieldText } from "@/lib/publicField";
 import { INFO_ICONS } from "@/lib/infoIcons";
 import { tierBadgeStyle } from "@/lib/tierColors";
 
@@ -16,6 +15,7 @@ import { tierBadgeStyle } from "@/lib/tierColors";
  * HospitalCard는 2026-09 전체 전환 후 삭제됨).
  *
  * **이 카드는 hospital.note를 렌더링하지 않는다.** 요약은 칩, 상세는 6줄 표다.
+ * 칩과 표 값은 빌드할 때 계산해 둔 것을 받는다(lib/clientData.ts, README 81번).
  */
 
 const CHIP_BASE =
@@ -63,7 +63,7 @@ const DETAIL_ROWS: DetailRow[] = [
 ];
 
 interface Props {
-  hospital: Hospital;
+  hospital: CardHospital;
   /** 목록에서의 순서(0부터). 왼쪽 원형 번호 배지에 01, 02... 로 표시한다 */
   index: number;
   selected?: boolean;
@@ -83,21 +83,17 @@ export default function HospitalCardChips({
   const [tipKey, setTipKey] = useState<string | null>(null);
   const detailId = useId();
 
-  const chips = deriveChips(hospital);
-  const { parking, transit } = splitAccessInfo(
-    publicFieldText(hospital.accessInfo)
-  );
+  const { chips, parking, transit } = hospital;
   /**
-   * 상세 페이지가 만들어진 병원에만 링크를 붙인다(지금은 전체 병원).
-   * 판단 기준은 lib/detailPages.ts 하나뿐이라, 페이지가 없는 병원에 링크가
-   * 생겨 404가 나는 일이 없다.
+   * 상세 페이지는 hospitals.json의 전체 병원에 만들어지고(lib/detailPages.ts의
+   * DETAIL_PAGE_IDS) 카드 목록도 같은 파일에서 나오므로 링크가 404가 나지 않는다.
    */
-  const detailUrl = hasDetailPage(hospital.id) ? detailPath(hospital.id) : null;
+  const detailUrl: string | null = detailPath(hospital.id);
 
   const values: Record<string, string | undefined> = {
-    price: publicFieldText(hospital.priceRange),
-    result: publicFieldText(hospital.resultNotice),
-    meal: publicFieldText(hospital.mealProvided),
+    price: hospital.price,
+    result: hospital.result,
+    meal: hospital.meal,
     address: displayAddress(hospital.address),
   };
 
