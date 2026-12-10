@@ -22,8 +22,12 @@ import { SITE_URL } from "@/lib/site";
 import { tierBadgeStyle } from "@/lib/tierColors";
 import BoldText from "@/components/BoldText";
 import { displayAddress } from "@/lib/displayAddress";
-import { publicFieldText } from "@/lib/publicField";
-import { publicNoteParagraphs, publicReservationText } from "@/lib/displayMemo";
+import {
+  publicCell,
+  publicNoteParagraphs,
+  publicReservationText,
+} from "@/lib/displayMemo";
+import { hospitalSiteUrl } from "@/lib/hospitalLink";
 import { Hospital, hasCoords, toMapHospital } from "@/types/hospital";
 
 /**
@@ -64,14 +68,14 @@ function displayFields(hospital: Hospital) {
   // 주차·교통은 accessInfo 한 필드에 합쳐져 있다. 카드와 같은 함수로 나눠야
   // 두 화면이 같은 문장을 같은 칸에 넣는다.
   const { parking, transit } = splitAccessInfo(
-    publicFieldText(hospital.accessInfo)
+    publicCell(hospital, "accessInfo")
   );
   return {
     reservation: publicReservationText(hospital),
-    price: publicFieldText(hospital.priceRange),
-    result: publicFieldText(hospital.resultNotice),
-    duration: hospital.examDuration,
-    meal: publicFieldText(hospital.mealProvided),
+    price: publicCell(hospital, "priceRange"),
+    result: publicCell(hospital, "resultNotice"),
+    duration: publicCell(hospital, "examDuration"),
+    meal: publicCell(hospital, "mealProvided"),
     parking,
     transit,
   };
@@ -177,6 +181,7 @@ export default async function HospitalDetailPage({
 
   const { sido, sigungu } = hospital.region;
   const fields = displayFields(hospital);
+  const siteUrl = hospitalSiteUrl(hospital);
 
   // 화면용 문장(publicNote)은 note에서 방문자용 문장만 그대로 옮겨 둔 필드다.
   // 아직 만들지 않은 병원은 값이 없고, 그러면 아래 섹션이 그려지지 않는다.
@@ -278,9 +283,9 @@ export default async function HospitalDetailPage({
                   📞 {hospital.phone}
                 </a>
               )}
-              {hospital.sourceUrl && (
+              {siteUrl && (
                 <a
-                  href={hospital.sourceUrl}
+                  href={siteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-12 flex-1 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50"

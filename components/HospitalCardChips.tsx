@@ -144,9 +144,9 @@ export default function HospitalCardChips({
           >
             {hospital.tier}
           </span>
-          {hospital.sourceUrl && (
+          {hospital.siteUrl && (
             <a
-              href={hospital.sourceUrl}
+              href={hospital.siteUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={stop}

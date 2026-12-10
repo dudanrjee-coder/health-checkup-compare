@@ -76,8 +76,8 @@ export default function HomeView() {
    */
   const [submittedNoMatch, setSubmittedNoMatch] = useState(false);
   /**
-   * "국가검진 지정만" 토글의 시각적 상태만 들고 있다. 아직 results 필터링에는
-   * 연결하지 않았다 — 실제 필터 로직은 다음 작업에서 붙일 예정이다.
+   * "국가검진 지정만" 토글. 지역·등급·검색과 **함께** 적용되고, 그것들을 바꿔도
+   * 켜진 채로 남는다 — 끄는 것은 토글(과 결과 0건 안내의 "끄기" 버튼)뿐이다.
    */
   const [nationalOnly, setNationalOnly] = useState(false);
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -167,13 +167,13 @@ export default function HomeView() {
     useCopyEmail();
   // 검색 중에는 지역 선택을 무시하므로 등급 목록도 전국 기준으로 계산한다.
   const tiersWithData = useMemo(
-    () => getTiersWithData(isSearching ? null : selectedSido),
-    [isSearching, selectedSido]
+    () => getTiersWithData(isSearching ? null : selectedSido, nationalOnly),
+    [isSearching, selectedSido, nationalOnly]
   );
   // 등급 필터 옆 개수 배지도 같은 범위(검색 중엔 전국)로 맞춘다.
   const tierCounts = useMemo(
-    () => getTierCounts(isSearching ? null : selectedSido),
-    [isSearching, selectedSido]
+    () => getTierCounts(isSearching ? null : selectedSido, nationalOnly),
+    [isSearching, selectedSido, nationalOnly]
   );
   // "전체" 버튼 숫자는 tierCounts 총합과 항상 같은 범위로 맞춘다.
   const allCount = useMemo(
@@ -188,8 +188,9 @@ export default function HomeView() {
 
   // 지역을 고르지 않았으면 전국 목록을 보여준다.
   const results = useMemo(
-    () => filterHospitals(selectedSido, selectedTier, query, sortBy),
-    [selectedSido, selectedTier, query, sortBy]
+    () =>
+      filterHospitals(selectedSido, selectedTier, query, sortBy, nationalOnly),
+    [selectedSido, selectedTier, query, sortBy, nationalOnly]
   );
 
   const mappableResults = useMemo(() => results.filter(hasCoords), [results]);
@@ -265,9 +266,10 @@ export default function HomeView() {
     // 디바운스를 기다리지 않고 이 검색어로 즉시 확정한다.
     setQuery(trimmed);
     setSelectedHospitalId(null);
-    // 결과 판정은 results와 같은 기준(전국 + 등급 필터)으로 계산한다.
+    // 결과 판정은 results와 같은 기준(전국 + 등급 + 국가검진 토글)으로 계산한다.
     setSubmittedNoMatch(
-      filterHospitals(null, selectedTier, trimmed).length === 0
+      filterHospitals(null, selectedTier, trimmed, sortBy, nationalOnly)
+        .length === 0
     );
   }
 
@@ -317,6 +319,22 @@ export default function HomeView() {
     stopIdleCycle();
     setSelectedHospitalId(null);
     setSelectedTier(null);
+  }
+
+  /**
+   * "국가검진 지정만" 토글. 직접 고른 조건이므로 등급 자동 순환을 멈춘다. 순환이
+   * 돌고 있었다면 화면의 등급은 사용자가 고른 것이 아니므로 "전체"로 맞춘다
+   * (switchToSido와 같은 이유).
+   *
+   * 켠 상태에서 고른 등급의 병원이 0곳이 되어도 등급을 바꾸지 않는다 — 대신 0건
+   * 안내에서 토글을 끌 수 있게 한다.
+   */
+  function handleNationalOnlyChange(next: boolean) {
+    if (idleCycleActive) setSelectedTier(null);
+    stopIdleCycle();
+    setSelectedHospitalId(null);
+    setSubmittedNoMatch(false);
+    setNationalOnly(next);
   }
 
   /** 지도 마커 클릭. 카드 목록 클릭(별도 핸들러)과 달리 유휴 순환을 멈춘다. */
@@ -479,24 +497,20 @@ export default function HomeView() {
               onClearAll={handleClearTiers}
             />
 
-            {/*
-              "국가검진 지정만" 토글 — 지금은 시각적 상태만 켜고 끈다.
-              results 필터링에는 아직 연결하지 않았다. 다음 작업에서
-              nationalOnly 값을 filterHospitals 쪽 조건에 실제로 반영할 예정이다.
-            */}
+            {/* 목록·지도·등급 개수에 모두 적용된다(handleNationalOnlyChange) */}
             <label className="ml-auto flex shrink-0 cursor-pointer select-none items-center gap-2 text-xs font-medium text-slate-500">
               국가검진 지정만
               <button
                 type="button"
                 role="switch"
                 aria-checked={nationalOnly}
-                onClick={() => setNationalOnly((prev) => !prev)}
+                onClick={() => handleNationalOnlyChange(!nationalOnly)}
                 className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
                   nationalOnly ? "bg-blue-600" : "bg-slate-300"
                 }`}
               >
                 <span
-                  className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${
+                  className={`absolute left-0 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${
                     nationalOnly ? "translate-x-4" : "translate-x-0.5"
                   }`}
                 />
@@ -506,8 +520,8 @@ export default function HomeView() {
 
           {isSearching && (
             <p className="text-xs text-slate-500">
-              검색 중에는 지역 선택을 무시하고 전국에서 찾습니다. 등급 필터는
-              함께 적용됩니다.
+              검색 중에는 지역 선택을 무시하고 전국에서 찾습니다. 등급 필터
+              {nationalOnly && "와 국가검진 지정만 보기"}는 함께 적용됩니다.
             </p>
           )}
         </section>
@@ -577,6 +591,20 @@ export default function HomeView() {
               results.length === 0 && (
                 <p className="text-sm text-slate-500">검색 결과가 없습니다.</p>
               )
+            )}
+
+            {/* 토글 때문에 0곳일 수 있으므로 어떤 조건이 켜져 있는지 알리고 바로 끌 수 있게 한다 */}
+            {nationalOnly && results.length === 0 && !isPreparingRegion && (
+              <p className="text-sm text-slate-500">
+                「국가검진 지정만」이 켜져 있습니다.{" "}
+                <button
+                  type="button"
+                  onClick={() => handleNationalOnlyChange(false)}
+                  className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-700"
+                >
+                  끄고 보기
+                </button>
+              </p>
             )}
 
             {!isSearching && isPreparingRegion && (

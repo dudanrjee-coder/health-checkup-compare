@@ -11,26 +11,35 @@ export function getSidosWithData(): Set<Sido> {
   return new Set(cardHospitals.map((h) => h.region.sido));
 }
 
-export function getTiersWithData(sido: Sido | null): Set<Tier> {
-  const scoped = sido
-    ? cardHospitals.filter((h) => h.region.sido === sido)
-    : cardHospitals;
-  return new Set(scoped.map((h) => h.tier));
+/** "국가검진 지정만" 토글. 미확인(값 없음)은 지정으로 치지 않는다 */
+function isNational(h: CardHospital): boolean {
+  return h.nationalScreeningDesignated === true;
+}
+
+/** 지역·국가검진 조건으로 좁힌 목록. 등급 버튼의 활성 여부와 개수가 같은 범위를 보게 한다 */
+function scopeOf(sido: Sido | null, nationalOnly: boolean): CardHospital[] {
+  return cardHospitals.filter(
+    (h) => (!sido || h.region.sido === sido) && (!nationalOnly || isNational(h))
+  );
+}
+
+export function getTiersWithData(sido: Sido | null, nationalOnly = false): Set<Tier> {
+  return new Set(scopeOf(sido, nationalOnly).map((h) => h.tier));
 }
 
 /**
  * 등급 필터 버튼 옆에 붙일 실제 개수. 하드코딩 없이 매번 hospitals.json에서
- * 계산한다. sido를 주면 그 지역으로 좁혀서 센다(tiersWithData와 같은 범위).
+ * 계산한다. sido와 국가검진 조건으로 좁혀서 센다(tiersWithData와 같은 범위).
  */
-export function getTierCounts(sido: Sido | null): Record<Tier, number> {
-  const scoped = sido
-    ? cardHospitals.filter((h) => h.region.sido === sido)
-    : cardHospitals;
+export function getTierCounts(
+  sido: Sido | null,
+  nationalOnly = false
+): Record<Tier, number> {
   const counts = Object.fromEntries(TIER_LIST.map((t) => [t, 0])) as Record<
     Tier,
     number
   >;
-  for (const h of scoped) counts[h.tier] += 1;
+  for (const h of scopeOf(sido, nationalOnly)) counts[h.tier] += 1;
   return counts;
 }
 
@@ -39,9 +48,7 @@ export function getHeaderStats() {
   return {
     totalHospitals: cardHospitals.length,
     sidoCount: new Set(cardHospitals.map((h) => h.region.sido)).size,
-    nationalDesignatedCount: cardHospitals.filter(
-      (h) => h.nationalScreeningDesignated === true
-    ).length,
+    nationalDesignatedCount: cardHospitals.filter(isNational).length,
   };
 }
 
@@ -110,17 +117,20 @@ export type SortOption = "name" | "recommended";
  * 검색어가 있으면 지역 선택은 무시하고 전국에서 찾는다. 등급 필터는 함께 적용된다.
  *
  * 등급 필터는 단일 선택이다(라디오 버튼처럼) — tier가 null이면 "전체"다.
+ * nationalOnly면 국가검진 지정기관만 남긴다. 지역·검색·등급과 모두 함께 적용된다.
  */
 export function filterHospitals(
   sido: Sido | null,
   tier: Tier | null,
   query = "",
-  sortBy: SortOption = "name"
+  sortBy: SortOption = "name",
+  nationalOnly = false
 ): CardHospital[] {
   const q = query.trim().toLowerCase();
 
   const filtered = cardHospitals.filter((h) => {
     if (tier && h.tier !== tier) return false;
+    if (nationalOnly && !isNational(h)) return false;
     if (q) return matchesQuery(h, q);
     return !sido || h.region.sido === sido;
   });

@@ -60,8 +60,9 @@ export default function TierFilter({
       </button>
 
       {TIER_LIST.map((tier) => {
-        const hasData = tiersWithData.has(tier);
         const isActive = selected === tier;
+        // 고른 등급이 "국가검진 지정만" 때문에 0곳이 되어도 고른 상태는 그대로 보여 준다.
+        const hasData = isActive || tiersWithData.has(tier);
         const color = TIER_COLORS[tier];
 
         // 데이터가 없는 등급은 지도에 마커도 없으므로 등급 색을 쓰지 않고

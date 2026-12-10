@@ -11,7 +11,7 @@ const ts = require("typescript");
 
 const ROOT = path.resolve(__dirname, "..");
 
-/** 프로젝트의 .ts 파일을 CommonJS로 바꿔 실행한다. `@/` 경로만 지원한다. */
+/** 프로젝트의 .ts 파일을 CommonJS로 바꿔 실행한다. `@/` 경로의 .ts와 .json만 지원한다. */
 function loadTs(file, onRead, cache = new Map()) {
   if (cache.has(file)) return cache.get(file).exports;
   onRead(file);
@@ -20,12 +20,18 @@ function loadTs(file, onRead, cache = new Map()) {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
       target: ts.ScriptTarget.ES2020,
+      esModuleInterop: true,
     },
   });
   const mod = { exports: {} };
   cache.set(file, mod);
   const req = (id) => {
     if (!id.startsWith("@/")) throw new Error(`${file}: 지원하지 않는 import ${id}`);
+    if (id.endsWith(".json")) {
+      const json = path.join(ROOT, id.slice(2));
+      onRead(json);
+      return { __esModule: true, default: JSON.parse(fs.readFileSync(json, "utf8")) };
+    }
     return loadTs(path.join(ROOT, `${id.slice(2)}.ts`), onRead, cache);
   };
   new Function("module", "exports", "require", outputText)(mod, mod.exports, req);

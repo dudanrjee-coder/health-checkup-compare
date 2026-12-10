@@ -377,10 +377,8 @@ export default function HospitalMap({
       {!hospitals.length && (
         <p className="pointer-events-none absolute inset-x-0 top-3 z-[1000] mx-auto w-fit rounded-full bg-slate-900/75 px-3 py-1.5 text-xs text-white">
           {searchActive
-            ? "검색 결과 중 지도에 표시할 좌표가 있는 곳이 없습니다"
-            : selectedSido
-              ? `${selectedSido}은(는) 아직 지도에 표시할 좌표가 없습니다`
-              : "지도에 표시할 좌표가 없습니다"}
+            ? "지도에 표시할 검색 결과가 없습니다"
+            : "지도에 표시할 병원이 없습니다"}
         </p>
       )}
 
