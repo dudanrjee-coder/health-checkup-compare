@@ -108,7 +108,7 @@ export default async function SidoPage({ params }: { params: Promise<{ sido: str
               href={costPath(sido)}
               className="mt-2.5 inline-block text-[14px] font-bold text-blue-600 hover:underline"
             >
-              {`${sidoShort(sido)} 병원 ${pricedHospitals(sido).length}곳 검진 비용 비교 →`}
+              {`${sidoShort(sido)} 기본 종합검진 비용 비교 — 병원 ${pricedHospitals(sido).length}곳 →`}
             </Link>
           )}
         </section>

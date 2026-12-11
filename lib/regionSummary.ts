@@ -1,3 +1,4 @@
+import { hasCostPage, pricedHospitals } from "@/lib/checkupPrices";
 import { hospitals } from "@/lib/hospitals";
 import { countByTier, districtsOf, hospitalsInSido } from "@/lib/regionStats";
 import { Sido, TIER_LIST } from "@/types/hospital";
@@ -17,7 +18,8 @@ import { Sido, TIER_LIST } from "@/types/hospital";
  * - 국가검진: `nationalScreeningDesignated` — true(공단 명단에서 지정 확인) /
  *   false(명단에서 확인되지 않음) / 값 없음(아직 확인하지 못함)을 따로 센다
  * - 가격 공개: `priceRange`에 **원 단위 금액**(숫자 뒤 "원"·"만원")이 있는 병원.
- *   "본인부담 없음"처럼 금액이 없는 값은 세지 않는다
+ *   "본인부담 없음"처럼 금액이 없는 값은 세지 않는다. 같은 문장에 그 가운데 기본
+ *   종합검진 금액을 비교할 수 있는 병원 수(`pricedHospitals`)를 따로 적는다
  * - 온라인 예약: `bookingUrl`(검진 예약·신청 페이지 주소)이 있는 병원
  */
 
@@ -88,12 +90,24 @@ export function regionSummary(sido: Sido): string[] {
   }
 
   // ④ 가격 공개
+  //   두 숫자는 일부러 다르다. 앞은 금액이 하나라도 적힌 병원 전부, 뒤는 그 가운데
+  //   기본 종합검진 금액을 나란히 놓을 수 있는 병원(`pricedHospitals`, /cost 페이지와
+  //   그 링크의 "병원 N곳"과 같은 수)이다. 같은 말로 적으면 서로 틀려 보여 구분해 적는다.
   const priced = list.filter((h) => h.priceRange && PRICE_RE.test(h.priceRange)).length;
-  out.push(
-    priced > 0
-      ? `병원 홈페이지에 검진 가격이 금액으로 게시돼 있어 검진비용을 적어 둔 병원은 ${priced}곳(${pct(priced, n)})입니다.`
-      : `병원 홈페이지에서 검진 가격을 금액으로 확인한 병원은 아직 없습니다.`
-  );
+  const comparable = pricedHospitals(sido).length;
+  if (priced === 0) {
+    out.push(`병원 홈페이지에서 검진 가격을 금액으로 확인한 병원은 아직 없습니다.`);
+  } else {
+    let s4 = `병원 홈페이지에 게시된 금액으로 검진비용을 적어 둔 병원은 ${priced}곳(${pct(priced, n)})이고,`;
+    if (comparable === 0) {
+      s4 += ` 이 가운데 기본 종합검진 금액을 나란히 비교할 수 있는 곳은 아직 없습니다.`;
+    } else if (hasCostPage(sido)) {
+      s4 += ` 이 가운데 ${comparable}곳은 기본 종합검진 금액을 나란히 비교할 수 있습니다.`;
+    } else {
+      s4 += ` 이 가운데 기본 종합검진 금액을 비교할 수 있는 곳은 ${comparable}곳이라 따로 비교 페이지는 두지 않았습니다.`;
+    }
+    out.push(s4);
+  }
 
   // ⑤ 온라인 예약
   const online = list.filter((h) => h.bookingUrl).length;
