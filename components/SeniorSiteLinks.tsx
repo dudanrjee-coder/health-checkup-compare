@@ -20,6 +20,8 @@ const LINKS: Record<string, { path: string; label: string }[]> = {
   "bone-density-test": [DEMENTIA, FLU],
   "six-cancer-screenings": [CAP, CATASTROPHIC],
   "reading-checkup-results": [CAP, DEMENTIA],
+  "senior-function-tests": [DEMENTIA, FLU],
+  "checkup-cost-differences": [CAP, CATASTROPHIC],
 };
 
 const LINK_CLASS =

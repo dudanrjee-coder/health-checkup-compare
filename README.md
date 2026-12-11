@@ -4062,7 +4062,7 @@ Vercel Hobby(무료)는 비상업적 개인 용도만 허용해 광고를 실을
 
 ### 84. 어르신지원금 사이트 연결 준비 (2026-12-11)
 
-같은 운영자의 어르신 복지 안내 사이트 「어르신지원금」으로 가는 상자를 검진 안내 글 9편에 넣어 두었다(`components/SeniorSiteLinks.tsx`). **2026-12-11 어르신지원금.com 공개를 확인하고 켰다(`50ac2fb`).**
+같은 운영자의 어르신 복지 안내 사이트 「어르신지원금」으로 가는 상자를 검진 안내 글 11편에 넣어 두었다(`components/SeniorSiteLinks.tsx`). **2026-12-11 어르신지원금.com 공개를 확인하고 켰다(`50ac2fb`).**
 
 - **켜는 법:** 그 사이트를 공개한 뒤 `lib/site.ts`의 `SENIOR_SITE_URL`에 주소를 넣는다. 끝에 `/`를 붙이지 않고, 한글 주소는 퓨니코드로 적는다. 비어 있으면 화면에 아무것도 안 나온다.
 - **켜기 전 확인:** 글마다 이어지는 쪽이 실제로 열리는지 본다. 목록은 컴포넌트의 `LINKS`에 있다.
@@ -4077,3 +4077,13 @@ Vercel Hobby(무료)는 비상업적 개인 용도만 허용해 광고를 실을
 - **0곳인 등급:** 머리의 등급 알약과 등급 거르기 버튼에서 뺀다(`TierStatPills`·`SidoDistrictList`). 등급 분류는 그대로다
 - **세종:** 구가 없어 동으로 묶는다. 머리말·메타 설명·아래 안내도 "동별"이라고 쓴다
 - **청주시·부천시:** `region.sigungu`가 "청주시"/"청주시 서원구"처럼 섞여 있어 `districtsOf`에서만 이 두 시를 주소의 구로 묶는다(`lib/regionStats.ts`의 `SPLIT_CITIES`). 주소에도 구가 없는 순천향대학교 부천병원(중동)은 `GU_BY_ID`로 원미구에 넣었다. 다른 시에 넓히지 않는다(화성시 등은 주소에 구가 일부만 있어 잘못 갈라진다). 병원 상세 페이지·비용 페이지는 `region.sigungu` 그대로다
+
+### 86. 검진 안내 글 3편 추가 (2026-12-11)
+
+검수를 통과한 초안 3편을 그대로 넣었다. `data/`는 바꾸지 않았다. 사실 확인표는 `docs/checkup-drafts-factcheck-6.md`.
+
+- **국가건강검진 묶음 끝:** 「66세부터 받는 인지기능장애검사와 노인신체기능검사」(`/checkup/senior-function-tests`)
+- **검진 전후 묶음 끝:** 「건강검진 비용은 왜 병원마다 다를까」(`/checkup/checkup-cost-differences`), 「검진 결과지의 혈압·혈당·콜레스테롤, 판정 기준은?」(`/checkup/checkup-result-numbers`)
+- **어르신지원금 상자(84번):** `senior-function-tests` → 치매 검사·독감 주사, `checkup-cost-differences` → 병원비 돌려받기·큰 병원비 지원. `checkup-result-numbers`는 나이와 관계없는 주제라 넣지 않았다
+- **`/cost`의 「함께 읽으면 좋은 글」** 맨 앞에 `checkup-cost-differences`를 넣었다. 이 글의 병원 수·중앙값 같은 숫자는 `lib/checkupPrices.ts`로 매번 계산하므로 비용 데이터가 바뀌면 함께 바뀐다
+- 세 글 모두 질병관리청 포털 문장을 인용하지 않아 `scripts/check-quote-overlap.mjs`의 `TARGETS`에는 넣지 않았다

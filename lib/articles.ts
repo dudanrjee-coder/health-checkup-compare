@@ -114,6 +114,14 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         publishedAt: "2026-11-28",
         updatedAt: "2026-11-28",
       },
+      // 2026-12-11 공개
+      {
+        title: "66세부터 받는 인지기능장애검사와 노인신체기능검사",
+        summary: "66세 이상 2년마다 KDSQ-C 설문(보호자 작성), 66·70·80세 낙상검사, 점수·초 단위 판정 기준",
+        slug: "senior-function-tests",
+        publishedAt: "2026-12-11",
+        updatedAt: "2026-12-11",
+      },
     ],
   },
   {
@@ -189,6 +197,21 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         slug: "reading-checkup-results",
         publishedAt: "2026-10-02",
         updatedAt: "2026-11-18", // 404 근거 링크 교체 + 판정 구분 뜻 보강
+      },
+      // 2026-12-11 공개
+      {
+        title: "건강검진 비용은 왜 병원마다 다를까",
+        summary: "국가검진은 고시가 정해 어디서나 같고, 공단이 내지 않는 비용은 병원이 정한다. 견줄 때 확인할 여섯 가지",
+        slug: "checkup-cost-differences",
+        publishedAt: "2026-12-11",
+        updatedAt: "2026-12-11",
+      },
+      {
+        title: "검진 결과지의 혈압·혈당·콜레스테롤, 판정 기준은?",
+        summary: "보건복지부 고시 판정표로 보는 정상A·정상B(경계)·질환의심 숫자, 측정 방법과 HDL만 방향이 반대인 점",
+        slug: "checkup-result-numbers",
+        publishedAt: "2026-12-11",
+        updatedAt: "2026-12-11",
       },
     ],
   },

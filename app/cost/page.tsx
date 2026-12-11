@@ -48,6 +48,7 @@ const BODY = "mt-2 flex max-w-[68ch] flex-col gap-2 text-[14px] leading-relaxed 
 const A = "text-blue-600 hover:underline";
 
 const READ_MORE = [
+  "checkup-cost-differences",
   "national-vs-comprehensive",
   "endoscopy-vs-upper-gi",
   "checkup-preparation",
