@@ -55,11 +55,17 @@ export default function SidoDistrictList({
 
   const visible = (h: DistrictItem) => tier === "all" || h.tier === tier;
 
+  // 이 시·도에 0곳인 등급은 버튼을 만들지 않는다. 누르면 빈 화면만 나오기 때문이다
+  // (머리의 등급 알약도 0곳은 빼고 보여 준다).
+  const presentTiers = TIER_LIST.filter((t) =>
+    districts.some((d) => d.hospitals.some((h) => h.tier === t))
+  );
+
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-1.5">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="등급으로 거르기">
-          {(["all", ...TIER_LIST] as const).map((t) => {
+          {(["all", ...presentTiers] as const).map((t) => {
             const on = tier === t;
             return (
               <button

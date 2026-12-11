@@ -31,10 +31,12 @@ export function StatPill({ children }: { children: React.ReactNode }) {
   return <span className={STAT}>{children}</span>;
 }
 
+/** 0곳인 등급은 알약을 그리지 않는다("의료원 0"처럼 보이면 그 지역 의료원이 없는
+ *  것으로 읽히는데, 이름에 '의료원'이 든 병원이 다른 등급으로 들어 있기도 하다). */
 export function TierStatPills({ counts }: { counts: Record<Tier, number> }) {
   return (
     <>
-      {TIER_LIST.map((t) => (
+      {TIER_LIST.filter((t) => counts[t] > 0).map((t) => (
         <StatPill key={t}>
           <TierDot tier={t} />
           {TIER_SHORT[t]} {counts[t]}
