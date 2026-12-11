@@ -27,6 +27,12 @@ import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
 
+/** 세종은 구가 없어 목록을 동(region.sigungu에 동 이름이 들어 있다)으로 묶는다.
+ *  묶음은 그대로 두고 그 단위를 부르는 말만 바꾼다. */
+function districtUnit(sido: string): string {
+  return sido === "세종특별자치시" ? "동" : "시·군·구";
+}
+
 export function generateStaticParams() {
   return sidosWithHospitals().map((sido) => ({ sido: SIDO_SLUG[sido] }));
 }
@@ -41,7 +47,7 @@ export async function generateMetadata({
   if (!sido) return {};
   const n = hospitalsInSido(sido).length;
   const title = `${sido} 건강검진 병원 ${n}곳 | 전국 건강검진 병원`;
-  const description = `${sido}의 건강검진 병원 ${n}곳을 시·군·구별로 모았습니다. 등급과 국가검진 지정 여부를 보고 병원별 검진 정보로 이동할 수 있습니다.`;
+  const description = `${sido}의 건강검진 병원 ${n}곳을 ${districtUnit(sido)}별로 모았습니다. 등급과 국가검진 지정 여부를 보고 병원별 검진 정보로 이동할 수 있습니다.`;
   const canonical = sidoPath(sido);
   return {
     title: { absolute: title },
@@ -83,7 +89,7 @@ export default async function SidoPage({ params }: { params: Promise<{ sido: str
             {`${sido} 건강검진 병원 ${list.length}곳`}
           </h1>
           <p className="m-0 max-w-[60ch] text-slate-600">
-            {`${sido}의 검진 병원을 시·군·구별로 모았습니다. 병원 이름을 누르면 병원별 안내로 이동합니다.`}
+            {`${sido}의 검진 병원을 ${districtUnit(sido)}별로 모았습니다. 병원 이름을 누르면 병원별 안내로 이동합니다.`}
           </p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             <TierStatPills counts={countByTier(list)} />
@@ -147,7 +153,7 @@ export default async function SidoPage({ params }: { params: Promise<{ sido: str
         </section>
 
         <p className="m-0 text-[13px] text-slate-500">
-          시·군·구는 병원이 많은 순서로 보여줍니다. 병원 정보가 다르면{" "}
+          {`${districtUnit(sido)}${sido === "세종특별자치시" ? "은" : "는"} 병원이 많은 순서로 보여줍니다. 병원 정보가 다르면`}{" "}
           <Link href="/guide#contact" className="text-blue-600 hover:underline">
             이용 안내의 오류 제보
           </Link>
