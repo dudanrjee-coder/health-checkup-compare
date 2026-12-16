@@ -3,6 +3,7 @@ import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import SiteFooter from "@/components/SiteFooter";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import SourcePing from "@/components/SourcePing";
 
 const KEYWORDS = [
   "건강검진",
@@ -86,6 +87,8 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <GoogleAnalytics />
+        {/* 들어온 길(AI·검색 등) 갈래별 숫자만 센다 — components/SourcePing.tsx */}
+        <SourcePing />
       </body>
     </html>
   );

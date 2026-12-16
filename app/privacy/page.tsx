@@ -3,7 +3,7 @@ import InfoPage, { INFO_FINE, INFO_P, InfoSection } from "@/components/InfoPage"
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 /**
- * 개인정보처리방침. 2번(쿠키)은 app/api/visit/route.ts의 hc_visited 쿠키
+ * 개인정보처리방침. 2번(쿠키)은 app/api/visit/route.js의 hc_visited 쿠키
  * (값은 KST 날짜뿐, 2일 뒤 만료)와 맞춰 쓴 문장이다 — 카운터가 바뀌면 같이 고친다.
  * 5번(애널리틱스)은 components/GoogleAnalytics.tsx와 맞춰 쓴 문장이다 — 측정 도구를
  * 바꾸거나 빼면 같이 고친다.
@@ -40,12 +40,18 @@ export default function PrivacyPage() {
           한 번만 세려는 용도이며, 쿠키에는 이름이나 연락처가 담기지 않습니다. 브라우저
           설정에서 쿠키를 거부할 수 있고, 거부해도 사이트 이용에는 문제가 없습니다.
         </p>
+        <p className={INFO_P}>
+          또 어디를 거쳐 들어오셨는지(네이버·구글 같은 검색, ChatGPT 같은 AI 서비스, 직접 입력
+          등)를 갈래별 날짜별 숫자로만 셉니다. 이때는 쿠키를 쓰지 않고, 앞 사이트의 주소 전체나
+          검색어는 저장하지 않습니다. 같은 창에서 여러 번 세지 않도록, 창을 닫으면 지워지는 표시
+          하나를 브라우저에 남깁니다(이름·연락처 없음).
+        </p>
       </InfoSection>
 
       <InfoSection heading="3. 접속 기록">
         <p className={INFO_P}>
-          사이트는 Vercel(미국) 서버에서 운영됩니다. 서비스 운영 과정에서 접속 IP,
-          브라우저 종류, 접속 시각 같은 기록이 Vercel에 자동으로 남을 수 있습니다. 또한
+          사이트는 Cloudflare(미국 회사) 서버에서 운영됩니다. 서비스 운영 과정에서 접속 IP,
+          브라우저 종류, 접속 시각 같은 기록이 Cloudflare에 자동으로 남을 수 있습니다. 또한
           지도를 보여주기 위해 OpenStreetMap 서버에서 지도 이미지를 불러오며, 이때 접속
           IP가 OpenStreetMap 측에 전달됩니다.
         </p>
@@ -117,7 +123,7 @@ export default function PrivacyPage() {
         </p>
       </InfoSection>
 
-      <p className={INFO_FINE}>시행일 2026년 10월 1일 · 개정 2026년 11월 21일(4. 광고) · 개정 2026년 12월 3일(애널리틱스 추가) · 내용이 바뀌면 이 페이지에 공지합니다.</p>
+      <p className={INFO_FINE}>시행일 2026년 10월 1일 · 개정 2026년 11월 21일(4. 광고) · 개정 2026년 12월 3일(애널리틱스 추가) · 개정 2026년 12월 17일(들어온 길 숫자 세기, 서버 Cloudflare로 바뀜) · 내용이 바뀌면 이 페이지에 공지합니다.</p>
     </InfoPage>
   );
 }
