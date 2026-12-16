@@ -1,6 +1,8 @@
+import { isStaff } from "./staff.js";
 /**
  * 방문자 수 API — Cloudflare Pages용. `app/api/visit/route.js`와 같은 일을 한다:
  * KST 날짜 기준으로 한 사람을 하루 한 번만 세고, `hc_visited` 쿠키로 중복을 막는다.
+ * 운영자 기기(`functions/api/staff.js`로 표시한 브라우저)는 올리지 않고 읽기만 한다.
  * 저장소는 D1(바인딩 이름 `DB`)이라 비밀 키가 필요 없다. 표는 `migrations/`에 있다.
  */
 const COOKIE_NAME = "hc_visited";
@@ -16,7 +18,8 @@ function todayKST() {
 export async function onRequestGet({ request, env }) {
   const today = todayKST();
   const cookie = request.headers.get("Cookie") ?? "";
-  const seen = cookie.split(/;\s*/).includes(`${COOKIE_NAME}=${today}`);
+  const seen =
+    isStaff(request) || cookie.split(/;\s*/).includes(`${COOKIE_NAME}=${today}`);
   const headers = { "Cache-Control": "no-store" };
 
   try {
