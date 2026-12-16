@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import HomeBreadcrumb from "@/components/HomeBreadcrumb";
 import HospitalDetailMap from "@/components/HospitalDetailMap";
+import JsonLd from "@/components/JsonLd";
+import { hospitalLd } from "@/lib/structuredData";
 import SiteNav from "@/components/SiteNav";
 import { hospitals } from "@/lib/hospitals";
 import {
@@ -208,6 +210,10 @@ export default async function HospitalDetailPage({
 
   return (
     <main className="min-h-screen bg-slate-50 pb-12">
+      {/* 구조화 데이터 — 색인 대상 쪽에만, 화면과 같은 값으로(lib/structuredData.ts) */}
+      {isIndexable(hospital) && (
+        <JsonLd data={hospitalLd(hospital, { siteUrl, national: national || undefined })} />
+      )}
       {/* 1) 상단 메뉴 — 다른 하위 페이지와 같은 위치(pt-5)·간격(아래 20px) */}
       <div className="mx-auto max-w-[1120px] px-4 pt-5">
         <SiteNav />

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import HomeBreadcrumb from "@/components/HomeBreadcrumb";
+import JsonLd from "@/components/JsonLd";
+import { sidoListLd } from "@/lib/structuredData";
 import SiteNav from "@/components/SiteNav";
 import SidoDistrictList, { type DistrictData } from "@/components/SidoDistrictList";
 import { DesignatedPill, TierStatPills } from "@/components/RegionBits";
@@ -81,6 +83,14 @@ export default async function SidoPage({ params }: { params: Promise<{ sido: str
     <main className="min-h-screen overflow-x-hidden bg-slate-50 px-4 pb-16 text-[15px] leading-relaxed text-slate-900">
       <div className="mx-auto flex max-w-[960px] flex-col gap-5 pt-5">
         <SiteNav />
+        {/* 구조화 데이터: 화면 목록과 같은 순서(시·군·구별)의 병원 목록 */}
+        <JsonLd
+          data={sidoListLd(
+            sido,
+            `${sido} 건강검진 병원 ${list.length}곳`,
+            districts.flatMap((d) => d.hospitals)
+          )}
+        />
 
         <HomeBreadcrumb trail={[{ label: "병원 찾기", href: "/hospitals" }, { label: sido }]} />
 

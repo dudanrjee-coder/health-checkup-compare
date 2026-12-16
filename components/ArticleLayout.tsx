@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import SeniorSiteLinks from "@/components/SeniorSiteLinks";
+import JsonLd from "@/components/JsonLd";
+import { articleLd } from "@/lib/structuredData";
 import InfoPage, { INFO_ARTICLE, INFO_FINE, InfoSection } from "@/components/InfoPage";
 import { ARTICLE_GROUPS, articleBySlug, articlePath, formatArticleDate } from "@/lib/articles";
 
@@ -48,6 +50,16 @@ export default function ArticleLayout({
     >
       <div className="flex flex-col gap-10 md:grid md:grid-cols-[minmax(0,1fr)_240px] md:items-start">
         <article className={INFO_ARTICLE}>
+          {/* 구조화 데이터: 제목·게시일·수정일·작성자는 화면에 보이는 값 그대로 */}
+          <JsonLd
+            data={articleLd({
+              slug,
+              title,
+              crumb,
+              publishedAt: meta?.publishedAt,
+              updatedAt: meta?.updatedAt,
+            })}
+          />
           <div className="flex flex-col gap-1.5 rounded-[18px] border border-emerald-200 bg-emerald-50 px-5 py-4">
             <p className="m-0 text-sm font-bold text-emerald-800">한 줄 요약</p>
             <p className="m-0 text-emerald-950">{summary}</p>

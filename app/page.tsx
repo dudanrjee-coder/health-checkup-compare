@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import HomeView from "@/components/HomeView";
+import JsonLd from "@/components/JsonLd";
+import { homeLd } from "@/lib/structuredData";
 import { LANGUAGE_ALTERNATES } from "@/lib/intlLocales";
 
 /**
@@ -18,5 +20,11 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <HomeView />;
+  return (
+    <>
+      {/* 구조화 데이터: 사이트 소개(lib/structuredData.ts) */}
+      <JsonLd data={homeLd()} />
+      <HomeView />
+    </>
+  );
 }
