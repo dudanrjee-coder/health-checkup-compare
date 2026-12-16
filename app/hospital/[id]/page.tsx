@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import HomeBreadcrumb from "@/components/HomeBreadcrumb";
 import HospitalDetailMap from "@/components/HospitalDetailMap";
 import JsonLd from "@/components/JsonLd";
+import { hospitalSummary } from "@/lib/hospitalSummary";
 import { hospitalLd } from "@/lib/structuredData";
 import SiteNav from "@/components/SiteNav";
 import { hospitals } from "@/lib/hospitals";
@@ -261,6 +262,8 @@ export default async function HospitalDetailPage({
                 📍 {displayAddress(hospital.address)}
               </p>
             )}
+            {/* 한눈에 보기 — 이 쪽에 있는 값만 문장으로 이은 요약(lib/hospitalSummary.ts) */}
+            <p className="text-sm leading-relaxed text-slate-500">{hospitalSummary(hospital)}</p>
           </section>
 
           {/* 4) 버튼 — 모두 높이 44px 이상 */}
