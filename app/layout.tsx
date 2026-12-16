@@ -4,6 +4,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import SiteFooter from "@/components/SiteFooter";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import SourcePing from "@/components/SourcePing";
+import SiteVisitPing from "@/components/SiteVisitPing";
 
 const KEYWORDS = [
   "건강검진",
@@ -89,6 +90,8 @@ export default function RootLayout({
         <GoogleAnalytics />
         {/* 들어온 길(AI·검색 등) 갈래별 숫자만 센다 — components/SourcePing.tsx */}
         <SourcePing />
+        {/* 방문 수를 모든 쪽에서 센다(홈·외국어 홈은 그 쪽이 셈) — components/SiteVisitPing.tsx */}
+        <SiteVisitPing />
       </body>
     </html>
   );
