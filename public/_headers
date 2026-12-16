@@ -3,3 +3,7 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# AI용 안내 파일(app/llms.txt/route.ts)은 한글이라 문자 집합을 밝혀 준다
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
