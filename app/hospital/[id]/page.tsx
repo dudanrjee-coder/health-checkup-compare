@@ -43,12 +43,22 @@ import { Hospital, hasCoords, toMapHospital } from "@/types/hospital";
  *
  * 데이터가 고르지 않은 병원도 같은 페이지로 그린다 — 좌표가 없으면 지도 대신
  * 주소만, 시군구가 없으면 위치 표시에서 그 단계만, 같은 시군구 병원이 없으면
- * 그 섹션을 숨긴다. 검진 정보 표는 항목이 전부 비어도 그대로 둔다(병원문의).
+ * 그 섹션을 숨긴다. 검진 정보 표는 값이 있는 칸만 그리고,
+ * 확인 못 한 항목은 표 아래 한 줄에 이름을 모아 알린다(2026-12-20 사장님 결정).
  */
 
-/** 값이 없는 칸 표기. 기존 카드(HospitalCardChips)와 같은 문구를 쓴다 — 두 화면이
- *  다른 말을 쓰면 "병원이 공개하지 않았다"는 같은 뜻이 다르게 읽힌다. */
-const EMPTY_TEXT = "병원문의";
+/** 실제로 적힌 값만 돌려준다. 데이터에 "병원문의"라고 글자로 적힌 칸(2곳)도 빈 칸으로 본다. */
+function filledValue(value?: string): string | undefined {
+  const v = value?.trim();
+  return v && v !== "병원문의" ? v : undefined;
+}
+
+/** 마지막 글자 받침에 맞춘 보조사(은/는). 한글이 아니면 "은(는)". */
+function topicJosa(word: string): string {
+  const c = word.charCodeAt(word.length - 1);
+  if (c < 0xac00 || c > 0xd7a3) return "은(는)";
+  return (c - 0xac00) % 28 === 0 ? "는" : "은";
+}
 
 /** 목록 아래 "다른 검진병원"에 최대 몇 곳까지 보여줄지 */
 const NEARBY_LIMIT = 5;
@@ -65,7 +75,7 @@ function findHospital(id: string): Hospital | undefined {
 
 /**
  * 검진 정보 표에 실제로 나가는 값. **표와 메타 설명이 같은 값을 본다** — 따로 계산하면
- * 표에는 "병원문의"인 항목을 메타 설명이 있다고 말하게 된다(README 81번).
+ * 표에 없는 항목을 메타 설명이 있다고 말하게 된다(README 81번).
  */
 function displayFields(hospital: Hospital) {
   // 주차·교통은 accessInfo 한 필드에 합쳐져 있다. 카드와 같은 함수로 나눠야
@@ -140,7 +150,7 @@ export async function generateMetadata({
   };
 }
 
-/** 검진 정보 표의 한 줄. 값이 없어도 행을 숨기지 않는다(카드와 같은 규칙). */
+/** 검진 정보 표의 한 줄. 값이 있는 항목에만 쓴다. */
 function InfoRow({
   icon,
   label,
@@ -148,9 +158,8 @@ function InfoRow({
 }: {
   icon: string;
   label: string;
-  value?: string;
+  value: string;
 }) {
-  const filled = Boolean(value && value.trim());
   return (
     <div className="flex gap-3 px-4 py-3">
       {/* 아이콘 배치는 카드 표와 같은 방식(flex + gap-1 + whitespace-nowrap).
@@ -162,12 +171,8 @@ function InfoRow({
       {/* min-w-0 + overflow-wrap:anywhere: "340·350·3314·…"처럼 띄어쓰기 없이 이어진
           버스 번호가 한 덩어리로 남아 375px에서 가로 스크롤을 만들었다(59곳, 2026-11-21 점검).
           줄을 넘칠 때만 끊으므로 보통 문장의 줄바꿈은 그대로다. */}
-      <dd
-        className={`min-w-0 text-sm leading-relaxed [overflow-wrap:anywhere] ${
-          filled ? "text-slate-800" : "text-slate-400"
-        }`}
-      >
-        {filled ? <BoldText text={value as string} /> : EMPTY_TEXT}
+      <dd className="min-w-0 text-sm leading-relaxed text-slate-800 [overflow-wrap:anywhere]">
+        <BoldText text={value} />
       </dd>
     </div>
   );
@@ -184,6 +189,18 @@ export default async function HospitalDetailPage({
 
   const { sido, sigungu } = hospital.region;
   const fields = displayFields(hospital);
+  // 순서: 예약 방법이 먼저다 — 방문자가 가장 먼저 해야 할 일이다(README 81번).
+  // 소요시간은 examDuration 필드다. waitingPeriod("예약 대기 기간")와 섞어 쓰지 않는다.
+  const infoRows = [
+    { icon: INFO_ICONS.reservation, label: "예약 방법", value: filledValue(fields.reservation) },
+    { icon: INFO_ICONS.price, label: "검진비용", value: filledValue(fields.price) },
+    { icon: INFO_ICONS.result, label: "결과통보", value: filledValue(fields.result) },
+    { icon: INFO_ICONS.duration, label: "소요시간", value: filledValue(fields.duration) },
+    { icon: INFO_ICONS.meal, label: "식사제공", value: filledValue(fields.meal) },
+    { icon: INFO_ICONS.parking, label: "주차", value: filledValue(fields.parking) },
+    { icon: INFO_ICONS.transit, label: "교통", value: filledValue(fields.transit) },
+  ];
+  const emptyLabels = infoRows.filter((r) => !r.value).map((r) => r.label);
   const siteUrl = hospitalSiteUrl(hospital);
 
   // 화면용 문장(publicNote)은 note에서 방문자용 문장만 그대로 옮겨 둔 필드다.
@@ -310,43 +327,28 @@ export default async function HospitalDetailPage({
             <h2 className="mb-2 text-base font-semibold text-slate-900">
               검진 정보
             </h2>
-            <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
-              {/* 예약 방법이 먼저다 — 방문자가 가장 먼저 해야 할 일이다(README 81번).
-                  번호별 용도·상담 시간·온라인 가능 여부가 들어 있어 위의 전화 버튼과 다르다. */}
-              <InfoRow
-                icon={INFO_ICONS.reservation}
-                label="예약 방법"
-                value={fields.reservation}
-              />
-              <InfoRow
-                icon={INFO_ICONS.price}
-                label="검진비용"
-                value={fields.price}
-              />
-              <InfoRow
-                icon={INFO_ICONS.result}
-                label="결과통보"
-                value={fields.result}
-              />
-              {/* 검진 소요시간은 examDuration 필드다. waitingPeriod("예약 대기
-                  기간")와는 다른 개념이라 섞어 쓰지 않는다. */}
-              <InfoRow
-                icon={INFO_ICONS.duration}
-                label="소요시간"
-                value={fields.duration}
-              />
-              <InfoRow
-                icon={INFO_ICONS.meal}
-                label="식사제공"
-                value={fields.meal}
-              />
-              <InfoRow icon={INFO_ICONS.parking} label="주차" value={fields.parking} />
-              <InfoRow icon={INFO_ICONS.transit} label="교통" value={fields.transit} />
-            </dl>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">
-              「{EMPTY_TEXT}」는 병원 홈페이지에서 확인하지 못한 항목입니다.
-              정확한 내용은 병원에 문의해 주세요.
-            </p>
+            {/* 빈 칸을 줄줄이 "병원문의"로 채우지 않는다. 대신 확인 못 한 항목은
+                아래 한 줄로 반드시 알린다 — 없는 정보를 숨기지 않는다. */}
+            {emptyLabels.length < infoRows.length && (
+              <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+                {infoRows.map((r) =>
+                  r.value ? (
+                    <InfoRow key={r.label} icon={r.icon} label={r.label} value={r.value} />
+                  ) : null
+                )}
+              </dl>
+            )}
+            {emptyLabels.length > 0 &&
+              (emptyLabels.length < infoRows.length ? (
+                <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                  {`${emptyLabels.join("·")}${topicJosa(emptyLabels[emptyLabels.length - 1])} 병원 홈페이지에서 확인하지 못했어요. 병원에 문의해 주세요.`}
+                </p>
+              ) : (
+                <p className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-relaxed text-slate-500">
+                  검진 정보(예약 방법·비용·결과통보 등)는 병원 홈페이지에서 확인하지
+                  못했어요. 병원에 전화로 문의해 주세요.
+                </p>
+              ))}
             {/* 금액이 있는 병원이면 같은 시·도의 비용 비교로(README 80번) */}
             {isOnCostPage(hospital) && (
               <Link
