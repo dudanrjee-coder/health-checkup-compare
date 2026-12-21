@@ -45,7 +45,7 @@ export function publicCell(hospital: Hospital, field: MemoField): string | undef
   return publicFieldText(applyCuts(hospital[field], cuts));
 }
 
-/** 예약 방법 칸에 보여 줄 글. 메모뿐이면 undefined(화면은 "병원문의") */
+/** 예약 방법 칸에 보여 줄 글. 메모뿐이면 undefined(목록 카드는 "병원문의", 상세는 칸 생략) */
 export function publicReservationText(
   hospital: Pick<Hospital, "id" | "reservationMethod">
 ): string | undefined {

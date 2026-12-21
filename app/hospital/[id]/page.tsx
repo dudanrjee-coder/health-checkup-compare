@@ -47,7 +47,7 @@ import { Hospital, hasCoords, toMapHospital } from "@/types/hospital";
  * 확인 못 한 항목은 표 아래 한 줄에 이름을 모아 알린다(2026-12-20 사장님 결정).
  */
 
-/** 실제로 적힌 값만 돌려준다. 데이터에 "병원문의"라고 글자로 적힌 칸(2곳)도 빈 칸으로 본다. */
+/** 실제로 적힌 값만 돌려준다. 데이터에 "병원문의"라고 글자로 적힌 칸(3곳)도 빈 칸으로 본다. */
 function filledValue(value?: string): string | undefined {
   const v = value?.trim();
   return v && v !== "병원문의" ? v : undefined;
@@ -341,12 +341,12 @@ export default async function HospitalDetailPage({
             {emptyLabels.length > 0 &&
               (emptyLabels.length < infoRows.length ? (
                 <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                  {`${emptyLabels.join("·")}${topicJosa(emptyLabels[emptyLabels.length - 1])} 병원 홈페이지에서 확인하지 못했어요. 병원에 문의해 주세요.`}
+                  {`${emptyLabels.join("·")}${topicJosa(emptyLabels[emptyLabels.length - 1])} 확인하지 못했거나 아직 정리하지 못했어요. 병원에 문의해 주세요.`}
                 </p>
               ) : (
                 <p className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-relaxed text-slate-500">
-                  검진 정보(예약 방법·비용·결과통보 등)는 병원 홈페이지에서 확인하지
-                  못했어요. 병원에 전화로 문의해 주세요.
+                  검진 정보(예약 방법·비용·결과통보 등)는 아직 확인하지 못했어요.
+                  병원에 전화로 문의해 주세요.
                 </p>
               ))}
             {/* 금액이 있는 병원이면 같은 시·도의 비용 비교로(README 80번) */}
