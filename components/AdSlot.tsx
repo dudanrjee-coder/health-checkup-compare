@@ -67,10 +67,10 @@ function BannerItem({ banner: b }: { banner: AdBanner }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={b.image}
-          alt={b.title || `${b.advertiser} 광고`}
+          alt={`${b.title || `${b.advertiser} 광고`} (새 창)`}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
       ) : (
         <span className="flex h-full flex-col justify-center gap-1 px-4 pr-12">
@@ -81,6 +81,7 @@ function BannerItem({ banner: b }: { banner: AdBanner }) {
             <span className="line-clamp-2 text-[13px] leading-snug text-slate-700">{b.text}</span>
           )}
           <span className="line-clamp-1 text-[11px] text-slate-500">{b.advertiser}</span>
+          <span className="sr-only">(새 창)</span>
         </span>
       )}
       <span className="absolute right-1.5 top-1.5 rounded bg-white/90 px-1.5 py-px text-[10px] font-bold leading-4 text-slate-600 ring-1 ring-slate-300">

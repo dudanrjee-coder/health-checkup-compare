@@ -29,7 +29,7 @@ export default function AdvertisePage() {
   const s = getHeaderStats();
   const stats = [
     { label: "비교 병원", value: `${s.totalHospitals.toLocaleString("ko-KR")}곳` },
-    { label: "시·도", value: `${s.sidoCount}곳` },
+    { label: "시·도", value: `${s.sidoCount}개` },
     { label: "국가검진 지정", value: `${s.nationalDesignatedCount.toLocaleString("ko-KR")}곳` },
   ];
 
@@ -77,7 +77,7 @@ export default function AdvertisePage() {
           </table>
         </div>
         <p className="m-0 text-[13px] text-slate-500">
-          가격은 부가세 별도이며, 월 단위로 기간을 정해 싣는 광고입니다.
+          가격은 부가세 별도이며, 월 단위로 기간을 정해 싣는 광고입니다. 이미지 배너는 가로 1200×300px(4:1)을 권장합니다.
         </p>
       </InfoSection>
 

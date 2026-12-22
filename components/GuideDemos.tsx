@@ -431,14 +431,10 @@ export function CopyEmail() {
         onClick={copy}
         className="h-11 rounded-[10px] bg-slate-900 px-4 font-bold text-white hover:bg-slate-800"
       >
-        주소 복사
+        {copied ? "복사됨 ✓" : "주소 복사"}
       </button>
-      <span
-        className={`text-xs text-emerald-600 transition-opacity ${
-          copied ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        복사됨
+      <span className="sr-only" aria-live="polite">
+        {copied ? "주소를 복사했어요" : ""}
       </span>
     </div>
   );
