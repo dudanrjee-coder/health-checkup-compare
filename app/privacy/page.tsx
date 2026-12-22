@@ -81,6 +81,22 @@ export default function PrivacyPage() {
           </a>
           )에서 끌 수 있습니다.
         </p>
+        <p className={INFO_P}>
+          첫 화면을 아주 넓은 컴퓨터 화면으로 보시면 오른쪽 여백에 쿠팡 파트너스 상품
+          배너가 나옵니다. 이 배너는 쿠팡(ads-partners.coupang.com)에서 불러오며, 쿠팡이
+          쿠키 같은 기술로 배너를 보거나 누른 기록을 남길 수 있습니다. 배너를 눌러 물건을
+          사시면 운영자가 수수료를 받을 수 있으며, 이 사이트는 그 기록을 받지 않습니다.
+          쿠팡의 처리 방식은 쿠팡 개인정보 처리방침(
+          <a
+            href="https://privacy.coupang.com/ko/center/coupang/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#2563eb] underline underline-offset-2 hover:text-blue-700"
+          >
+            privacy.coupang.com
+          </a>
+          )을 따릅니다.
+        </p>
       </InfoSection>
 
       <InfoSection heading="5. 방문 통계(Google 애널리틱스)">
@@ -123,7 +139,7 @@ export default function PrivacyPage() {
         </p>
       </InfoSection>
 
-      <p className={INFO_FINE}>시행일 2026년 10월 1일 · 개정 2026년 11월 21일(4. 광고) · 개정 2026년 12월 3일(애널리틱스 추가) · 개정 2026년 12월 17일(들어온 길 숫자 세기, 서버 Cloudflare로 바뀜) · 내용이 바뀌면 이 페이지에 공지합니다.</p>
+      <p className={INFO_FINE}>시행일 2026년 10월 1일 · 개정 2026년 11월 21일(4. 광고) · 개정 2026년 12월 3일(애널리틱스 추가) · 개정 2026년 12월 17일(들어온 길 숫자 세기, 서버 Cloudflare로 바뀜) · 개정 2026년 12월 22일(4. 광고에 쿠팡 배너 추가) · 내용이 바뀌면 이 페이지에 공지합니다.</p>
     </InfoPage>
   );
 }

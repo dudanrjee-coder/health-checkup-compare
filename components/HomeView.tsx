@@ -30,6 +30,7 @@ import SearchBox from "@/components/SearchBox";
 import DateTimeClock from "@/components/DateTimeClock";
 import VisitorCounter from "@/components/VisitorCounter";
 import AdSlot from "@/components/AdSlot";
+import CoupangSideBanner from "@/components/CoupangSideBanner";
 import { hasCoords, Sido, SIDO_LIST, Tier, TIER_LIST } from "@/types/hospital";
 import {
   filterHospitals,
@@ -531,7 +532,9 @@ export default function HomeView() {
         {/* 홈 메인 배너 광고(data/ads.json, 비면 "광고 문의" 한 줄). 칸 높이 고정 */}
         <AdSlot slot="home" emptyHint className="-mt-3 mb-6" />
 
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+        <div className="relative grid gap-6 lg:grid-cols-2 lg:items-start">
+          {/* 쿠팡 배너: 1720px 이상 화면의 오른쪽 여백에만(지도 칸 바깥). 쪽과 함께 스크롤 */}
+          <CoupangSideBanner />
           {/* 모바일에서는 지도가 위, 데스크톱에서는 리스트가 왼쪽 */}
           {/* data-back-to-top-dock: 공용 "맨 위로" 버튼이 이 칸 안으로 들어와 데스크톱에서 리스트 칸 오른쪽 아래에 온다 */}
           <div className="relative order-2 lg:order-1" data-back-to-top-dock="">
