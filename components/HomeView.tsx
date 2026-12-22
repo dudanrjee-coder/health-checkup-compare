@@ -29,6 +29,7 @@ import HospitalCardChips from "@/components/HospitalCardChips";
 import SearchBox from "@/components/SearchBox";
 import DateTimeClock from "@/components/DateTimeClock";
 import VisitorCounter from "@/components/VisitorCounter";
+import AdSlot from "@/components/AdSlot";
 import { hasCoords, Sido, SIDO_LIST, Tier, TIER_LIST } from "@/types/hospital";
 import {
   filterHospitals,
@@ -527,6 +528,9 @@ export default function HomeView() {
           )}
         </section>
 
+        {/* 홈 메인 배너 광고(data/ads.json, 비면 "광고 문의" 한 줄). 칸 높이 고정 */}
+        <AdSlot slot="home" emptyHint className="-mt-3 mb-6" />
+
         <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
           {/* 모바일에서는 지도가 위, 데스크톱에서는 리스트가 왼쪽 */}
           {/* data-back-to-top-dock: 공용 "맨 위로" 버튼이 이 칸 안으로 들어와 데스크톱에서 리스트 칸 오른쪽 아래에 온다 */}
@@ -759,6 +763,15 @@ export default function HomeView() {
           >
             복사됨
           </span>
+          <span aria-hidden="true" className="text-slate-300">
+            ·
+          </span>
+          <Link
+            href="/advertise"
+            className="font-medium text-sky-600 underline underline-offset-2 hover:text-sky-700"
+          >
+            광고 문의
+          </Link>
         </div>
       </div>
     </main>

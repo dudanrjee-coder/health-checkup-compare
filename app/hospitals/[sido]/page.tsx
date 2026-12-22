@@ -5,6 +5,7 @@ import HomeBreadcrumb from "@/components/HomeBreadcrumb";
 import JsonLd from "@/components/JsonLd";
 import { sidoListLd } from "@/lib/structuredData";
 import SiteNav from "@/components/SiteNav";
+import AdSlot from "@/components/AdSlot";
 import SidoDistrictList, { type DistrictData } from "@/components/SidoDistrictList";
 import { DesignatedPill, TierStatPills } from "@/components/RegionBits";
 import { articlePath, basicArticles } from "@/lib/articles";
@@ -128,6 +129,8 @@ export default async function SidoPage({ params }: { params: Promise<{ sido: str
             </Link>
           )}
         </section>
+        {/* 지역 배너 광고 — 이 시·도에 광고가 있을 때만 보인다(data/ads.json) */}
+        <AdSlot slot="region" sido={sido} />
         <SidoDistrictList
           districts={districts}
           mapHref={homeWithSidoPath(sido)}

@@ -51,8 +51,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    // 운영 안내(사이트 소개·개인정보처리방침·문의)
-    ...["/about", "/privacy", "/contact"].map((path) => ({
+    // 운영 안내(사이트 소개·개인정보처리방침·문의·광고 문의)
+    ...["/about", "/privacy", "/contact", "/advertise"].map((path) => ({
       url: `${SITE_URL}${path}`,
       changeFrequency: "yearly" as const,
       priority: 0.3,

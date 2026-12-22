@@ -24,6 +24,7 @@ const FOOTER_LINKS = [
   { label: "사이트 소개", href: "/about" },
   { label: "개인정보처리방침", href: "/privacy" },
   { label: "문의", href: "/contact" },
+  { label: "광고 문의", href: "/advertise" },
 ];
 
 export default function SiteFooter() {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CopyEmail } from "@/components/GuideDemos";
 import InfoPage, { INFO_FINE, INFO_P, InfoSection } from "@/components/InfoPage";
 import { SITE_URL } from "@/lib/site";
@@ -20,10 +21,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
 };
 
-const TOPICS: { title: string; desc: string }[] = [
+const TOPICS: { title: string; desc: string; link?: { href: string; label: string } }[] = [
   { title: "정보 오류 제보", desc: "검진비용·전화번호·주소가 실제와 다를 때" },
   { title: "병원 정보 수정·추가", desc: "병원 관계자의 정보 갱신이나 등록 요청" },
-  { title: "제휴 문의", desc: "사이트 운영 관련 제안" },
+  {
+    title: "제휴 문의",
+    desc: "사이트 운영 관련 제안",
+    link: { href: "/advertise", label: "배너 광고 안내 보기 ›" },
+  },
 ];
 
 export default function ContactPage() {
@@ -38,6 +43,14 @@ export default function ContactPage() {
             <li key={t.title} className="rounded-[14px] border border-slate-200 bg-white px-4 py-3.5">
               <p className="m-0 text-[15px] font-bold text-slate-900">{t.title}</p>
               <p className="m-0 mt-1 text-sm leading-relaxed text-slate-600">{t.desc}</p>
+              {t.link && (
+                <Link
+                  href={t.link.href}
+                  className="mt-1 inline-block text-sm font-bold text-[#2563eb] hover:underline"
+                >
+                  {t.link.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>

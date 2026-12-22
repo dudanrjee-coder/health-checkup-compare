@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import SeniorSiteLinks from "@/components/SeniorSiteLinks";
+import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
 import { articleLd } from "@/lib/structuredData";
 import InfoPage, { INFO_ARTICLE, INFO_FINE, InfoSection } from "@/components/InfoPage";
@@ -82,6 +83,9 @@ export default function ArticleLayout({
           </div>
 
           <SeniorSiteLinks slug={slug} />
+
+          {/* 검진 안내 글 아래 배너 광고(data/ads.json, 비면 "광고 문의" 한 줄) */}
+          <AdSlot slot="guide" emptyHint />
 
           <div className={`${INFO_FINE} flex flex-col gap-1`}>
             <p className="m-0">출처: {sources}</p>

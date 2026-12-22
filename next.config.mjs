@@ -8,8 +8,15 @@ import { fileURLToPath } from "node:url";
  */
 const forCloudflare = process.env.DEPLOY_TARGET === "cloudflare";
 
+/**
+ * 빌드한 날(한국 시간, YYYY-MM-DD). 배너 광고(lib/ads.ts)가 서버 HTML을 그릴 기준일이다.
+ * 브라우저에서는 오늘 날짜로 한 번 더 거른다.
+ */
+const AD_BUILD_DAY = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { NEXT_PUBLIC_AD_BUILD_DAY: AD_BUILD_DAY },
   pageExtensions: forCloudflare ? ["tsx", "ts"] : ["tsx", "ts", "js"],
   ...(forCloudflare ? { output: "export" } : {}),
   webpack(config) {

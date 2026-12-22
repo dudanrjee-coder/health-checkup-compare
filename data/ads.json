@@ -1,0 +1,32 @@
+{
+  "stats": {
+    "visitors": "하루 방문 약 300~400명 (2026년 12월 기준, 계절에 따라 달라짐)"
+  },
+  "products": [
+    {
+      "slot": "home",
+      "name": "홈 메인 배너",
+      "place": "첫 화면 검색창 아래, 전국 노출",
+      "price": 250000,
+      "maxSlots": 2,
+      "limitLabel": "최대 2곳"
+    },
+    {
+      "slot": "region",
+      "name": "지역 배너",
+      "place": "시·도별 병원 목록 위쪽",
+      "price": 100000,
+      "maxSlots": 1,
+      "limitLabel": "시·도당 1곳"
+    },
+    {
+      "slot": "guide",
+      "name": "검진 안내 글 아래 배너",
+      "place": "검진 안내 글 본문 아래",
+      "price": 100000,
+      "maxSlots": 2,
+      "limitLabel": "최대 2곳"
+    }
+  ],
+  "banners": []
+}
