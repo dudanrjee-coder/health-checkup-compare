@@ -99,7 +99,7 @@ export default function PrivacyPage() {
         </p>
       </InfoSection>
 
-      <InfoSection heading="5. 방문 통계(Google 애널리틱스)">
+      <InfoSection heading="5. 방문 통계(Google 애널리틱스, Cloudflare 웹 분석)">
         <p className={INFO_P}>
           어느 페이지를 얼마나 보는지 파악해 사이트를 고쳐 나가기 위해 Google
           애널리틱스(GA4)를 사용합니다. Google 애널리틱스는 쿠키를 사용해 방문한 페이지,
@@ -127,6 +127,12 @@ export default function PrivacyPage() {
           </a>
           )에서 볼 수 있습니다.
         </p>
+        <p className={INFO_P}>
+          이와 따로, 사이트 서버 회사인 Cloudflare의 웹 분석(Cloudflare Web Analytics)도
+          사용합니다. 페이지를 본 횟수, 거쳐 온 사이트, 나라, 브라우저와 기기 종류, 페이지가
+          열리는 속도를 Cloudflare가 모아 통계로 보여 줍니다. 이 통계는 쿠키를 쓰지 않습니다.
+          2026년 12월 10일부터 사용해 왔는데 이 안내에 빠져 있어 12월 25일에 적었습니다.
+        </p>
       </InfoSection>
 
       <InfoSection heading="6. 제3자 제공">
@@ -139,7 +145,7 @@ export default function PrivacyPage() {
         </p>
       </InfoSection>
 
-      <p className={INFO_FINE}>시행일 2026년 10월 1일 · 개정 2026년 11월 21일(4. 광고) · 개정 2026년 12월 3일(애널리틱스 추가) · 개정 2026년 12월 17일(들어온 길 숫자 세기, 서버 Cloudflare로 바뀜) · 개정 2026년 12월 22일(4. 광고에 쿠팡 배너 추가) · 내용이 바뀌면 이 페이지에 공지합니다.</p>
+      <p className={INFO_FINE}>시행일 2026년 10월 1일 · 개정 2026년 11월 21일(4. 광고) · 개정 2026년 12월 3일(애널리틱스 추가) · 개정 2026년 12월 17일(들어온 길 숫자 세기, 서버 Cloudflare로 바뀜) · 개정 2026년 12월 22일(4. 광고에 쿠팡 배너 추가) · 개정 2026년 12월 25일(5. 방문 통계에 Cloudflare 웹 분석 추가) · 내용이 바뀌면 이 페이지에 공지합니다.</p>
     </InfoPage>
   );
 }
