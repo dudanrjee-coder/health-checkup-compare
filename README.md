@@ -4148,3 +4148,12 @@ Vercel Hobby(무료)는 비상업적 개인 용도만 허용해 광고를 실을
 - 화면 쪽(`SiteVisitPing`·`SourcePing`·`useVisitCount`)은 자동 조종 브라우저(`navigator.webdriver`)면 부르지 않는다
 - **한계:** 보통 브라우저 이름을 달고 오는 봇은 거르지 못한다. 12/26 이전 누적에는 봇이 섞여 있고 골라낼 수 없으므로, 광고 제안에는 네이버·구글에서 들어온 숫자를 쓴다
 - 시험: `node scripts/test-visit-bot.mjs`
+
+### 90. 예약 전 체크리스트 (2026-12-26)
+
+병원 상세 쪽의 예약·전화 버튼 바로 아래에 `components/BookingChecklist.tsx`를 둔다. **예약을 대신하지 않는 안내**다.
+
+- 글을 적는 칸을 두지 않는다. 체크 표시는 저장·전송하지 않는다(`/privacy`의 개인정보 미수집 원칙).
+- 예약 방식은 `lib/bookingWays.ts`가 `bookingUrl`·`bookingType`·`reservationMethod`에서만 고른다. 못 고르면 "병원 확인 필요".
+- 규칙으로 가르면 틀리는 병원은 `BY_HAND`·`ONLINE_UNSURE`에 id로 적는다. 그 병원의 `reservationMethod`를 고치면 여기도 함께 본다.
+- 약은 끊으라거나 먹으라고 쓰지 않고 병원에 묻게 한다.

@@ -38,7 +38,7 @@ export function hospitalSummary(h: Hospital): string {
   if (h.bookingUrl && h.bookingType === "자율예약") {
     parts.push("온라인에서 날짜를 골라 바로 예약할 수 있습니다.");
   } else if (h.bookingUrl && h.bookingType === "예약신청") {
-    parts.push("온라인으로 예약을 신청하면 병원이 전화로 확정해 줍니다.");
+    parts.push("온라인으로 예약을 신청하면 병원이 확인한 뒤 연락해 확정해 줍니다.");
   }
   if (h.phone) parts.push(`전화번호는 ${h.phone}입니다.`);
 

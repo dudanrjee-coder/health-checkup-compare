@@ -24,6 +24,7 @@ import { articlePath, relatedArticles } from "@/lib/articles";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import { tierBadgeStyle } from "@/lib/tierColors";
 import BoldText from "@/components/BoldText";
+import BookingChecklist from "@/components/BookingChecklist";
 import { displayAddress } from "@/lib/displayAddress";
 import {
   publicCell,
@@ -321,6 +322,9 @@ export default async function HospitalDetailPage({
               )}
             </div>
           </section>
+
+          {/* 4-2) 예약 전 체크리스트 — 안내만, 입력 칸·저장·전송 없음 */}
+          <BookingChecklist hospital={hospital} />
 
           {/* 5) 검진 정보 표 */}
           <section>
