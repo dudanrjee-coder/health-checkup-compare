@@ -25,6 +25,13 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
     name: "국가건강검진",
     articles: [
       {
+        title: "2027년 건강검진 대상과 바뀌는 점",
+        summary: "홀수년생 대상, 흉부 엑스레이 50세 이상으로 변경, 2026년에 못 받은 분",
+        slug: "2027-national-checkup",
+        publishedAt: "2026-12-26",
+        updatedAt: "2026-12-26",
+      },
+      {
         title: "올해 내가 국가건강검진 대상일까?",
         summary: "대상 기준, 홀짝 출생연도 규칙, 3분 만에 확인하는 방법",
         slug: "national-checkup-eligibility",
