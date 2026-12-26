@@ -36,21 +36,21 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         summary: "대상 기준, 홀짝 출생연도 규칙, 3분 만에 확인하는 방법",
         slug: "national-checkup-eligibility",
         publishedAt: "2026-10-02",
-        updatedAt: "2026-10-02",
+        updatedAt: "2026-12-26",
       },
       {
         title: "일반검진에서 받는 검사 항목",
         summary: "문진부터 혈액·소변 검사까지 무엇을 하는지",
         slug: "general-checkup-items",
         publishedAt: "2026-10-02",
-        updatedAt: "2026-10-02",
+        updatedAt: "2026-12-26",
       },
       {
         title: "검진을 미뤘다면? 추가 수검 안내",
         summary: "기한을 넘겼을 때 받을 수 있는 방법",
         slug: "missed-checkup",
         publishedAt: "2026-10-02",
-        updatedAt: "2026-10-02",
+        updatedAt: "2026-12-26",
       },
       // 2026-11-09 초안 3편 — 2026-11-10 공개(사실 확인 반영 후 push)
       // (사용자 사실 확인 후 push. 지금 값은 초안을 쓴 날이다).
@@ -74,14 +74,14 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         summary: "두 제도의 관계, 사무직 2년·비사무직 1년 주기, 채용 신체검사 대체",
         slug: "workplace-checkup",
         publishedAt: "2026-11-12",
-        updatedAt: "2026-11-12",
+        updatedAt: "2026-12-26",
       },
       {
         title: "학생 건강검진과 학교 밖 청소년 건강검진",
         summary: "초1~고1 학년별 시기와 검사 항목, 학교 밖 청소년 신청 방법",
         slug: "student-checkup",
         publishedAt: "2026-11-12",
-        updatedAt: "2026-11-12",
+        updatedAt: "2026-12-26",
       },
       // 2026-11-15 공개
       {
@@ -89,14 +89,14 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         summary: "일반검진에 들어 있는 구강검진, 40세 치면세균막검사, 구강 검진기관 찾기",
         slug: "oral-checkup",
         publishedAt: "2026-11-15",
-        updatedAt: "2026-11-18", // 질병관리청 인용 축소·재작성
+        updatedAt: "2026-12-26", // 2027년 흉부 방사선 대상 변경 반영
       },
       {
         title: "의료급여 생애전환기검진, 누가 무엇을 받나",
-        summary: "66세 이상 의료급여수급권자 2년마다, 검사 항목과 일반검진과 다른 점",
+        summary: "2027년부터 일반검진과 통합, 2026년까지의 대상과 검사 항목",
         slug: "medicaid-transition-checkup",
         publishedAt: "2026-11-15",
-        updatedAt: "2026-11-15",
+        updatedAt: "2026-12-26",
       },
       // 2026-11-18 공개
       {
@@ -104,14 +104,14 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         summary: "20~34세 2년마다 두 검사, 35세 이후 연령대별 1회, 질환의심 때 받는 확진검사",
         slug: "mental-health-checkup",
         publishedAt: "2026-11-18",
-        updatedAt: "2026-11-18",
+        updatedAt: "2026-12-26",
       },
       {
         title: "장애인 건강검진기관, 어떻게 지정되고 무엇이 다른가",
         summary: "지정 근거와 절차, 지참하는 증명서, 안전·편의관리비, 기관 목록 두 곳",
         slug: "disability-checkup",
         publishedAt: "2026-11-18",
-        updatedAt: "2026-11-18",
+        updatedAt: "2026-12-26",
       },
       // 2026-11-28 공개 (사용자 사실 확인 후 push)
       {
@@ -119,7 +119,7 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         summary: "54·60·66세 여성, 고시가 정한 검사 방법 다섯 가지, 정상A·정상B(경계)·질환의심 기준",
         slug: "bone-density-test",
         publishedAt: "2026-11-28",
-        updatedAt: "2026-11-28",
+        updatedAt: "2026-12-26",
       },
       // 2026-12-11 공개
       {
@@ -127,7 +127,7 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         summary: "66세 이상 2년마다 KDSQ-C 설문(보호자 작성), 66·70·80세 낙상검사, 점수·초 단위 판정 기준",
         slug: "senior-function-tests",
         publishedAt: "2026-12-11",
-        updatedAt: "2026-12-11",
+        updatedAt: "2026-12-26",
       },
     ],
   },
@@ -154,7 +154,7 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         summary: "54~74세 고위험군 기준, 갑년 계산, 저선량 흉부 CT",
         slug: "lung-cancer-screening",
         publishedAt: "2026-11-12",
-        updatedAt: "2026-11-12",
+        updatedAt: "2026-12-26",
       },
       // 2026-11-15 공개
       {
@@ -196,7 +196,7 @@ export const ARTICLE_GROUPS: ArticleGroup[] = [
         summary: "비용, 검사 범위, 함께 받는 방법",
         slug: "national-vs-comprehensive",
         publishedAt: "2026-10-02",
-        updatedAt: "2026-10-02",
+        updatedAt: "2026-12-26",
       },
       {
         title: "검진 결과 읽는 법과 재검 안내",
