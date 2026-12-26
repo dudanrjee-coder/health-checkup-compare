@@ -25,6 +25,7 @@ const SELF_COUNTING = new Set<string>([
 
 export default function SiteVisitPing() {
   useEffect(() => {
+    if (navigator.webdriver) return; // 자동 조종 브라우저는 세지 않는다
     const path = location.pathname.replace(/\/+$/, "") || "/";
     if (SELF_COUNTING.has(path)) return;
     fetch("/api/visit", { cache: "no-store" }).catch(() => {});

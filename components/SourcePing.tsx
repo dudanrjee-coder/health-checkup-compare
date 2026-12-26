@@ -14,6 +14,7 @@ import { useEffect } from "react";
  */
 export default function SourcePing() {
   useEffect(() => {
+    if (navigator.webdriver) return; // 자동 조종 브라우저는 세지 않는다
     try {
       if (sessionStorage.getItem("hc_src")) return;
       sessionStorage.setItem("hc_src", "1");

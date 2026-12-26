@@ -26,6 +26,7 @@ export function useVisitCount(): VisitCounts | null {
   const [counts, setCounts] = useState<VisitCounts | null>(null);
 
   useEffect(() => {
+    if (navigator.webdriver) return; // 자동 조종 브라우저는 세지 않는다
     fetch("/api/visit", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
