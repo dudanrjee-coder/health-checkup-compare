@@ -27,6 +27,13 @@ const FOOTER_LINKS = [
   { label: "광고 문의", href: "/advertise" },
 ];
 
+/** 함께 운영하는 사이트. 이 사이트는 빼고 다른 세 곳만 넣는다(2026-12-31) */
+const FAMILY_SITES = [
+  { name: "어르신지원금.com", desc: "부모님이 받을 수 있는 혜택", href: "https://xn--jj0bp0t0rhy0cwub5yi.com/" },
+  { name: "사장님지원금.com", desc: "소상공인 지원금·입찰", href: "https://xn--jj0b74goxoy3fn4ap0g.com/" },
+  { name: "소왓시네마", desc: "단편 영상·옛날이야기", href: "https://sowhatcinema.com/" },
+];
+
 export default function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white px-4 pb-20 pt-6">
@@ -55,6 +62,27 @@ export default function SiteFooter() {
           검진 비용과 운영 방식은 병원 사정에 따라 바뀔 수 있으니, 예약 전에 병원에 직접
           확인해 주세요.
         </p>
+        <nav
+          aria-label="함께 운영하는 사이트"
+          className="mt-4 w-full break-keep border-t border-slate-200 pt-4"
+        >
+          <p className="m-0 mb-2 text-sm font-semibold text-slate-700">함께 운영하는 사이트</p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {FAMILY_SITES.map((site) => (
+              <a
+                key={site.href}
+                href={site.href}
+                target="_blank"
+                rel="noopener"
+                className="flex min-h-[56px] flex-col justify-center rounded-lg border border-slate-300 px-3 py-2 text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+              >
+                <span className="text-base font-semibold">{site.name}</span>
+                <span className="text-sm text-slate-600">{site.desc}</span>
+                <span className="sr-only"> (새 창)</span>
+              </a>
+            ))}
+          </div>
+        </nav>
       </div>
       <BackToTop intl={BACK_TO_TOP_INTL} />
     </footer>
